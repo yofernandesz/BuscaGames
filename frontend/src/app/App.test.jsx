@@ -97,6 +97,17 @@ it("preserva a aceitação ao reabrir, respeita recusa e permite revisar a escol
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
 });
 
+it("interrompe o player quando outra aba revoga a permissão", async () => {
+  const key = "buscagames:cookie-choice";
+  localStorage.setItem(key, "accepted");
+  render(<MemoryRouter><App /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole("button", { name: /Ouvir a música/ }));
+  expect(screen.getByTitle("Flower In A Hurricane — YouTube")).toBeInTheDocument();
+  localStorage.setItem(key, "rejected");
+  fireEvent(window, new StorageEvent("storage", { key, storageArea: localStorage }));
+  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+});
+
 it("aguarda a sessão e não exibe aviso automático nem autoriza opcionais para usuário conectado", async () => {
   let resolveSession;
   vi.mocked(communityApi).mockImplementationOnce(() => new Promise(resolve => { resolveSession = resolve; }));

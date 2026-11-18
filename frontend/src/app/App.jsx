@@ -19,14 +19,27 @@ export default function App() {
   return <GamesProvider><AppContent /></GamesProvider>;
 }
 
+const cookieChoiceKey = "buscagames:cookie-choice";
+
+function readCookieChoice() {
+  try {
+    const stored = localStorage.getItem(cookieChoiceKey);
+    return stored === "accepted" || stored === "rejected" ? stored : null;
+  } catch { return null; }
+}
+
 function AppContent() {
   const { user, accountLoading } = useGames();
-  const [cookieChoice, setCookieChoice] = useState(() => {
-    try {
-      const stored = localStorage.getItem("buscagames:cookie-choice");
-      return stored === "accepted" || stored === "rejected" ? stored : null;
-    } catch { return null; }
-  });
+  const [cookieChoice, setCookieChoice] = useState(readCookieChoice);
+  useEffect(() => {
+    function syncChoice(event) {
+      if (event.storageArea === window.localStorage && (event.key === cookieChoiceKey || event.key === null)) {
+        setCookieChoice(readCookieChoice());
+      }
+    }
+    window.addEventListener("storage", syncChoice);
+    return () => window.removeEventListener("storage", syncChoice);
+  }, []);
   const [reviewingCookies, setReviewingCookies] = useState(false);
   const showCookieNotice = reviewingCookies || (!accountLoading && !user && cookieChoice === null);
   const cookieSettings = useRef(null);
@@ -43,7 +56,7 @@ function AppContent() {
   function chooseCookies(choice) {
     setCookieChoice(choice);
     setReviewingCookies(false);
-    try { localStorage.setItem("buscagames:cookie-choice", choice); }
+    try { localStorage.setItem(cookieChoiceKey, choice); }
     catch { /* Com armazenamento bloqueado, a escolha vale nesta página. */ }
     cookieSettings.current?.focus({ preventScroll: true });
   }
