@@ -42,6 +42,18 @@ html:has(.cookie-notice) { scroll-padding-bottom: calc(var(--cookie-space, 0px) 
 }
 .music-consent { display: grid; justify-items: start; gap: .75rem; }
 
+.page-masthead {
+  padding: clamp(16px, 3.4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    linear-gradient(90deg, var(--neon-purple), color-mix(in srgb, var(--neon-cyan) 60%, transparent), transparent) top left / 42% 1px no-repeat,
+    radial-gradient(ellipse at top right, color-mix(in srgb, var(--neon-purple) 14%, transparent), transparent 68%),
+    var(--surface-raised);
+}
+
+.page-masthead > p, .page-masthead > div > p { max-width: 65ch; }
+
 .btn-details {
   font-family: var(--font-body);
   font-weight: 700;
@@ -60,14 +72,10 @@ html:has(.cookie-notice) { scroll-padding-bottom: calc(var(--cookie-space, 0px) 
   text-align: center;
   flex: 0 1 auto;
   max-width: 100%;
-  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
-.btn-details:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 0 20px rgba(155, 92, 255, 0.45);
-}
-.btn-details:active {
-  transform: scale(0.96);
+.btn-details:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--neon-purple) 31%, transparent);
 }
 
 /* ---------- EMPTY STATE ---------- */
@@ -117,8 +125,18 @@ html:has(.cookie-notice) { scroll-padding-bottom: calc(var(--cookie-space, 0px) 
   justify-content: center;
 }
 
-.btn-ghost:hover {
+.btn-ghost:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, :active) {
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-details {
+    transition: filter .18s ease, box-shadow .24s var(--motion-ease), scale .15s var(--motion-ease);
+  }
+  .btn-ghost, .cookie-notice-close {
+    transition: color .16s ease, background-color .18s ease, border-color .18s ease, scale .15s var(--motion-ease);
+  }
+  :is(.btn-details, .btn-ghost, .cookie-notice-close):not(:disabled, [aria-disabled="true"]):active { scale: .98; }
 }
 

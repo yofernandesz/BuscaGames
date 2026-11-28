@@ -41,7 +41,7 @@ export default function Perfil({ onCookieSettings }) {
   return <>
     <Header />
     <main className="profile-page">
-      <div className="profile-heading">
+      <div className="profile-heading page-masthead">
         <div><p className="profile-eyebrow">SEU ESPAÇO NO BUSCAGAMES</p><h1 ref={heading} tabIndex={-1}>Perfil<span aria-hidden="true">.</span></h1></div>
         <span className="profile-preview">{accountLoading ? "Consultando sessão…" : user ? "Sessão iniciada" : "Sem sessão iniciada"}</span>
       </div>

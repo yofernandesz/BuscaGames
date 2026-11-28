@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checks": [
+    "desktop",
+    "320px",
+    "keyboard",
+    "read persistence",
+    "email preference",
+    "conversation link",
+    "error recovery",
+    "loading",
+    "empty",
+    "visitor privacy"
+  ],
+  "errors": []
+}

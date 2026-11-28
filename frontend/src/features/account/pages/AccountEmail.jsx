@@ -124,7 +124,7 @@ function AccountEmailForm({ mode, initialState, token }) {
   return <>
     <Header />
     <main className="auth-page">
-      <section className="auth-form auth-page-card" aria-labelledby="account-email-title">
+      <section className="auth-form auth-page-card page-masthead" aria-labelledby="account-email-title">
         <div className="auth-heading">
           <h1 id="account-email-title" tabIndex={-1} ref={heading}>{title}</h1>
           <p>{description}</p>

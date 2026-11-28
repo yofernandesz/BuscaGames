@@ -30,7 +30,7 @@ export default function Privacidade({ onCookieSettings }) {
     <Header />
     <main className="privacy-page">
       <Link className="back-link" to="/">← Voltar ao catálogo</Link>
-      <header className="privacy-heading">
+      <header className="privacy-heading page-masthead">
         <p className="privacy-eyebrow">BuscaGames · Transparência</p>
         <h1 ref={title} tabIndex={-1}>Política de Privacidade</h1>
         <p>Entenda quais dados são usados, o que fica no seu navegador e como controlar suas escolhas.</p>

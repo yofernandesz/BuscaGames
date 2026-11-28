@@ -75,7 +75,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       return { horizontal: Math.abs(segment.x + segment.width / 2 - wheel.x - wheel.width / 2), vertical: segment.y + segment.height / 2 - wheel.y - wheel.height / 2 };
     }, selected);
     assert.ok(alignment.horizontal < 1 && alignment.vertical < 0, JSON.stringify(alignment));
-    assert.equal(await result.getByRole('link', { name: 'Ver detalhes' }).getAttribute('href'), `/jogo/${games.find((game) => game.title === selected).id}`);
+    assert.equal(await page.getByRole('link', { name: `Abrir ficha de ${selected}` }).getAttribute('href'), `/jogo/${games.find((game) => game.title === selected).id}`);
     await result.locator('img').waitFor();
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.roulette-result')).opacity === '1');
     await capture('roulette-desktop-result.png');
@@ -83,6 +83,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const width of [768, 390, 320]) {
       await page.setViewportSize({ width, height: 750 });
+      const resultBox = await result.boundingBox();
+      assert.ok(resultBox.x >= 0 && resultBox.x + resultBox.width <= width && resultBox.height >= 44);
       const layout = await page.locator('.roulette-wheel').evaluate((wheel) => {
         const box = wheel.getBoundingClientRect();
         return { square: Math.abs(box.width - box.height) < 1, fits: box.left >= 0 && box.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth };

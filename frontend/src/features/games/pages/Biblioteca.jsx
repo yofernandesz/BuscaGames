@@ -76,7 +76,7 @@ export default function Biblioteca() {
   return <>
     <Header />
     <main className="library">
-      <section className="library-heading" aria-labelledby="library-title">
+      <section className="library-heading page-masthead" aria-labelledby="library-title">
         <div>
           <p className="catalog-eyebrow">SEU ESPAÇO NO BUSCAGAMES</p>
           <h1 id="library-title">Minha <span>biblioteca</span></h1>
@@ -117,7 +117,7 @@ export default function Biblioteca() {
           !visible.length ? <EmptyState glyph="⌕" title="Nenhum jogo nesta seleção." hint="Experimente outro nome ou veja todos os seus jogos." action={<button className="btn-ghost" onClick={() => setParams({})}>Limpar filtros</button>} /> :
             <div className="library-grid" aria-busy={loading}>
               {visible.map(({ id, game, rating }) => <article className="library-card" key={id}>
-                <Link className="library-cover" to={`/jogo/${id}`} aria-label={`Ver detalhes de ${game?.title || id}`}>
+                <Link className="library-cover" to={`/jogo/${id}`} aria-label={`Abrir ficha de ${game?.title || `Jogo ${id}`}`}>
                   {game?.cover ? <GameImage src={game.cover} alt={`Capa de ${game.title}`} loading="lazy" /> : <span>{loading ? "Carregando capa…" : "Sem capa"}</span>}
                 </Link>
                 <div className="library-card-body">
@@ -125,7 +125,6 @@ export default function Biblioteca() {
                   <p className="library-platform">{game?.platforms?.join(" · ") || (game ? "Plataforma não informada" : "Detalhes aguardando consulta")}</p>
                   <StarRating disabled={accountLoading} label="Sua avaliação" name={`library-${id}`} value={rating} onChange={(value) => rateGame(id, value)} />
                   <Comments gameId={id} compact />
-                  <Link className="library-details" to={`/jogo/${id}`}>Ver detalhes <span aria-hidden="true">↗</span></Link>
                 </div>
               </article>)}
             </div>}

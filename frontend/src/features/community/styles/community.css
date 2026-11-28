@@ -14,7 +14,8 @@
 .community-search input::-webkit-search-cancel-button { display: none; }
 .community-search:has(input:placeholder-shown) .community-search-clear { display: none; }
 .community-players { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
-.community-player { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); padding: 22px; }
+.community-player { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); padding: 22px; }
+.community-player:focus-within { border-color: var(--neon-purple); }
 .community-player-link { display: flex; gap: 14px; align-items: center; text-decoration: none; }
 .community-player-link:hover h2 { color: var(--neon-cyan); }
 .community-player-link > div { min-width: 0; }
@@ -35,6 +36,9 @@
 .community-tabs a { min-height: 44px; padding: 12px 4px; text-decoration: none; border-bottom: 2px solid transparent; }
 .community-tabs a[aria-current] { color: var(--neon-cyan); border-color: var(--neon-cyan); }
 .community-tabs a:hover { background: var(--bg-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .community-tabs a, .community-player-link h2 { transition: color .18s ease, background-color .18s ease, border-color .22s var(--motion-ease); }
+}
 .community-library { margin-top: 24px; }
 .community-rating { color: var(--neon-cyan); overflow-wrap: anywhere; }
 .community-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; }

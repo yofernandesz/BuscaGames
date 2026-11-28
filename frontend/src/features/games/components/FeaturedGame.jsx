@@ -58,7 +58,7 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
       </div>
     </div>
     <div className="gta-media">
-      <GameImage className="gta-poster" src={cover} size="1080p" alt="Capa de Grand Theft Auto VI" fetchPriority="high" />
+      <GameImage className="gta-poster" src={cover} size="1080p" alt="Capa de Grand Theft Auto VI" loading="lazy" />
       <div className="gta-music">
         <span className="gta-eyebrow">A TRILHA DO DESTAQUE</span>
         <h3>Flower In A Hurricane</h3>

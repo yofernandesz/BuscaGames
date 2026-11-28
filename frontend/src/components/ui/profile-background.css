@@ -4,7 +4,6 @@
 .profile-cover-header { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; width: 100%; min-height: 9rem; }
 .profile-cover-header .profile-avatar-wrap { flex-shrink: 0; }
 .profile-identity:has(.profile-background) { background: var(--bg-1); }
-.profile-identity:has(.profile-background)::before { display: none; }
 .profile-background-tools { z-index: 2; max-width: 100%; margin-left: auto; }
 .profile-background-tools summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-1); color: var(--text-hi); font: 500 .7rem/1.3 var(--font-display); cursor: pointer; list-style: none; }
 .profile-background-tools summary::-webkit-details-marker { display: none; }

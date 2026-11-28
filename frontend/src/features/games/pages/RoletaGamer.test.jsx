@@ -77,7 +77,7 @@ it('consulta o gênero, pagina quando necessário, filtra duplicatas e reutiliza
   expect(readCatalog).toHaveBeenCalledTimes(2);
   vi.mocked(window.matchMedia).mockReturnValue({ matches: true });
   fireEvent.click(button('Girar roleta'));
-  expect(screen.getByRole('link', { name: 'Ver detalhes' })).toHaveAttribute('href', '/jogo/igdb-1');
+  expect(screen.getByRole('link', { name: 'Abrir ficha de Jogo 1' })).toHaveAttribute('href', '/jogo/igdb-1');
 });
 
 it('oferece recuperação de erro e distingue resultados vazios e insuficientes', async () => {
@@ -131,7 +131,7 @@ it('trava sorteios simultâneos, revela o nome apontado, gira de novo e encerra 
   expect(disc.querySelector('[data-segment="1"]')).toHaveTextContent('Hades');
   expect(screen.getByRole('heading', { name: 'Hades' })).toBeInTheDocument();
   expect(screen.getByText('O jogo escolhido foi Hades.')).toHaveAttribute('role', 'status');
-  expect(screen.queryByRole('link', { name: 'Ver detalhes' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'Abrir ficha de Hades' })).not.toBeInTheDocument();
   fireEvent.click(button('Girar novamente'));
   expect(disc.animate).toHaveBeenCalledTimes(2);
   unmount();
@@ -149,8 +149,8 @@ it('mostra o resultado sem animar em movimento reduzido e vincula títulos exato
   disc.animate = vi.fn();
   fireEvent.click(button('Girar roleta'));
   expect(screen.getByRole('heading', { name: 'Celeste' })).toBeInTheDocument();
-  expect(await screen.findByRole('link', { name: 'Ver detalhes' })).toHaveAttribute('href', '/jogo/igdb-1');
+  expect(await screen.findByRole('link', { name: 'Abrir ficha de Celeste' })).toHaveAttribute('href', '/jogo/igdb-1');
   expect(disc.animate).not.toHaveBeenCalled();
   fireEvent.click(button('Girar novamente'));
-  expect(await screen.findByRole('link', { name: 'Ver detalhes' })).toHaveAttribute('href', '/jogo/igdb-1');
+  expect(await screen.findByRole('link', { name: 'Abrir ficha de Celeste' })).toHaveAttribute('href', '/jogo/igdb-1');
 });

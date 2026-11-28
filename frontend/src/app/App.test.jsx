@@ -153,6 +153,22 @@ describe("Catálogo sincronizado", () => {
   const titles = ["Interesse da semana", "Em alta", "Retrô", "Clássicos", "Lançamentos", "Próximos lançamentos"];
   const sectionIds = ["weekly", "trending", "retro", "classics", "new", "upcoming"];
 
+  it("apresenta capas com links para os jogos e mantém a busca focada nos resultados", async () => {
+    const featured = { ...remoteGame, cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg" };
+    vi.mocked(fetch).mockImplementation(async (url) => ({ ok: true, json: async () => url === "/api/home" ? {
+      status: { configured: true }, catalog: { ...emptyPage, games: [featured] },
+      sections: [{ ...emptyPage, id: "weekly", title: titles[0], games: [featured] }],
+    } : emptyPage }));
+    render(<MemoryRouter><App /></MemoryRouter>);
+
+    expect(await screen.findByRole("link", { name: featured.title })).toHaveAttribute("href", "/jogo/igdb-42");
+    expect(screen.getByRole("link", { name: "Explorar categorias" })).toHaveAttribute("href", "#catalogo");
+    expect(screen.getByRole("link", { name: "Experimentar a roleta" })).toHaveAttribute("href", "/roleta-gamer");
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar jogos" }), { target: { value: "Aventura" } });
+    expect(screen.getByRole("heading", { name: "Busca no catálogo" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: featured.title })).not.toBeInTheDocument();
+  });
+
   it("desloca a categoria nos dois sentidos e desativa as setas nos limites", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({
@@ -166,18 +182,20 @@ describe("Catálogo sincronizado", () => {
     fireEvent.scroll(shelf);
     const previous = screen.getByRole("button", { name: `Jogos anteriores em ${titles[0]}` });
     const next = screen.getByRole("button", { name: `Próximos jogos em ${titles[0]}` });
-    expect(previous).toBeDisabled();
+    expect(previous.matches(':disabled, [aria-disabled="true"]')).toBe(true);
+    fireEvent.click(previous);
+    expect(shelf.scrollBy).not.toHaveBeenCalled();
     fireEvent.click(next);
     expect(shelf.scrollBy).toHaveBeenLastCalledWith({ left: 300, behavior: "instant" });
     shelf.scrollLeft = 600;
     fireEvent.scroll(shelf);
-    expect(next).toBeDisabled();
-    expect(previous).toBeEnabled();
+    expect(next.matches(':disabled, [aria-disabled="true"]')).toBe(true);
+    expect(previous.matches(':disabled, [aria-disabled="true"]')).toBe(false);
     fireEvent.click(previous);
     expect(shelf.scrollBy).toHaveBeenLastCalledWith({ left: -300, behavior: "instant" });
     shelf.scrollLeft = 0;
     fireEvent.scroll(shelf);
-    expect(previous).toBeDisabled();
+    expect(previous.matches(':disabled, [aria-disabled="true"]')).toBe(true);
   });
 
   it("mostra as seis seções, pagina os resultados e mantém notas pessoais separadas da fonte", async () => {
@@ -318,6 +336,33 @@ describe("Catálogo sincronizado", () => {
     expect(await screen.findByText(/aguarda a renovação da cota diária/)).toBeInTheDocument();
     expect(screen.getByText("Memória: 8 GB")).toBeInTheDocument();
     expect(screen.queryByText(/Volte em instantes/)).not.toBeInTheDocument();
+  });
+
+  it("abre a ficha pela capa e permite percorrer a galeria", async () => {
+    const cover = "https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg";
+    const screenshot = "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc123.jpg";
+    const game = { ...remoteGame, cover, images: [cover, screenshot] };
+    vi.mocked(fetch).mockImplementation(async (url) => ({
+      ok: true, json: async () => url === "/api/home"
+        ? { status: {}, sections: [], catalog: { ...emptyPage, games: [game], total: 1 } }
+        : game,
+    }));
+    render(<MemoryRouter><App /></MemoryRouter>);
+
+    const shelf = await screen.findByRole("region", { name: "Todos os jogos, DLCs e expansões" });
+    const coverLink = within(shelf).getByRole("link", { name: `Abrir ficha de ${game.title}` });
+    expect(coverLink).toHaveAttribute("href", `/jogo/${game.id}`);
+    expect(within(shelf).queryByRole("link", { name: "Ver detalhes" })).not.toBeInTheDocument();
+    expect(within(coverLink).queryByRole("button")).not.toBeInTheDocument();
+    fireEvent.click(coverLink);
+    expect(await screen.findByRole("heading", { level: 1, name: game.title })).toHaveFocus();
+
+    const gallery = screen.getByRole("group", { name: "Imagens do jogo" });
+    fireEvent.click(within(gallery).getByRole("button", { name: "Próxima imagem" }));
+    expect(within(gallery).getByText("Imagem 2 de 2")).toBeInTheDocument();
+    expect(within(gallery).getByRole("button", { name: `Ver imagem 2 de ${game.title}` })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(within(gallery).getByRole("button", { name: "Próxima imagem" }));
+    expect(within(gallery).getByText("Imagem 1 de 2")).toBeInTheDocument();
   });
 
   it("ignora cadastros e edições antigos, preservando notas e favoritos após reabrir", async () => {

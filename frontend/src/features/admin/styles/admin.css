@@ -16,6 +16,7 @@
 .is-compact .admin-identity {margin-left:.45rem}.is-compact nav+nav {border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
 .admin-top {justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
 .admin-work header {margin:2rem 0 1.5rem}
+.admin-login-card {background:var(--surface-raised)}
 .admin-work h1,.admin-login h1 {font:700 clamp(1.8rem,4vw,3rem)/1.12 var(--font-display);margin:.4rem 0}
 .admin-work header>p:last-child,.admin-login-card>p {color:var(--text-lo)}
 .admin-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;gap:1px;background:var(--line);margin:0 0 1.2rem}
@@ -41,6 +42,10 @@
 .dash-switch button {font:600 .85rem var(--font-body);padding:.4rem .65rem;border:0;background:var(--bg-0);color:var(--text-lo);cursor:pointer}
 .dash-switch button:hover,.dash-switch button[aria-pressed=true] {background:var(--bg-2);color:var(--neon-cyan)}
 .dash-switch button:focus-visible {outline-offset:-2px}
+@media (prefers-reduced-motion: no-preference) {
+  .dash-switch button { transition: color .16s ease, background-color .16s ease, scale .14s ease; }
+  .dash-switch button:active { scale: .97; }
+}
 .dash-legend,.dash-dates,.dash-chart small,.dash-chart>p {color:var(--text-lo);font-size:.85rem}
 .dash-legend {margin:1rem 0 .45rem;flex-wrap:wrap}
 .dash-legend span::before,.dash-breakdown dt::before {content:'';display:inline-block;width:.8rem;margin-right:.4rem;vertical-align:middle;border-top:3px solid var(--neon-cyan)}

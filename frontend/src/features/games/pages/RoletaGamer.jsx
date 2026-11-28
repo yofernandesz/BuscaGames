@@ -38,6 +38,7 @@ export default function RoletaGamer() {
   const celebration = winner?.celebration;
   const winnerInfo = winner?.game ?? null;
   const catalogGame = hasDetails(winnerInfo) ? winnerInfo : manualMatch?.title === winnerTitle ? manualMatch?.game : null;
+  const ResultCard = catalogGame ? Link : 'div';
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -197,7 +198,7 @@ export default function RoletaGamer() {
   return <>
     <Header />
     <main className="roulette-page">
-      <div className="roulette-intro">
+      <div className="roulette-intro page-masthead">
         <h1 tabIndex={-1} ref={heading}>Roleta <span>Gamer</span></h1>
         <p>Descubra qual vai ser seu próximo jogo.</p>
       </div>
@@ -264,14 +265,16 @@ export default function RoletaGamer() {
             </button>
             {!winner && <p className="roulette-muted">{spinning ? 'A roleta está escolhendo um jogo.' : ready ? 'Todos os jogos têm a mesma chance.'
               : manualMode ? 'A roleta precisa de pelo menos 2 jogos.' : 'Gere 6 jogos para girar a roleta.'}</p>}
-            {winner && <div className="roulette-result" key={winner.celebration}>
+            {winner && <ResultCard className="roulette-result" key={winner.celebration}
+              to={catalogGame ? `/jogo/${catalogGame.id}` : undefined}
+              aria-label={catalogGame ? `Abrir ficha de ${winnerTitle}` : undefined}>
               {catalogGame?.cover && <GameImage className="roulette-cover" src={catalogGame.cover} alt="" width="72" height="96" />}
               <div>
                 <p>O jogo escolhido foi...</p>
                 <h2>{winnerTitle}</h2>
-                {catalogGame && <Link className="btn-ghost" to={`/jogo/${catalogGame.id}`}>Ver detalhes</Link>}
               </div>
-            </div>}
+              {catalogGame && <span className="roulette-result-arrow" aria-hidden="true">↗</span>}
+            </ResultCard>}
           </div>
         </section>
       </div>

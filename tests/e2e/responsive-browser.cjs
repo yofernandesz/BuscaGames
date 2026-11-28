@@ -57,11 +57,20 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       if (path.startsWith('/jogo')) await page.locator('.details-title').waitFor();
     }
     const routes = [['catalogo', '/'], ['busca', '/?q=aventura'], ['biblioteca', '/biblioteca'], ['detalhes', '/jogo/igdb-1'], ['perfil', '/perfil'], ['privacidade', '/privacidade']];
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
+    for (const width of [320, 375, 390, 768, 812, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width === 812 ? 375 : 900 });
       for (const [label, path] of routes) {
         await open(path);
         await inspect(`${label}-${width}`, width === 320 && ['biblioteca', 'perfil'].includes(label));
+        if (label === 'catalogo' || label === 'busca') {
+          const card = page.locator('.card').first();
+          assert.equal(await card.getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);
+          assert.ok(await card.locator('.game-offer').evaluate(offer =>
+            Math.abs(offer.getBoundingClientRect().width - offer.parentElement.querySelector('.card-title').getBoundingClientRect().width) < 1));
+        }
+        if (label === 'biblioteca') {
+          assert.equal(await page.locator('.library-card').getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);
+        }
         if (label === 'biblioteca' && [320, 768].includes(width)) {
           await page.getByRole('button', { name: 'Visualizar estatísticas' }).click();
           await inspect(`estatisticas-${width}`);
@@ -78,6 +87,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         }
       }
     }
+    await page.setViewportSize({ width: 320, height: 800 });
+    await open('/');
+    await page.getByRole('link', { name: `Abrir ficha de ${game.title}`, exact: true }).first().tap();
+    await page.waitForURL('**/jogo/igdb-1');
+    await open('/biblioteca');
+    await page.getByRole('link', { name: game.title, exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/jogo/igdb-1');
     signedIn = false;
     for (const size of [{ width: 320, height: 640 }, { width: 768, height: 1024 }, { width: 812, height: 375 }]) {
       await page.setViewportSize(size);

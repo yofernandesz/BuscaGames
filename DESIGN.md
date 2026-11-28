@@ -133,9 +133,19 @@ Acima de 900px as setas ficam ao lado dos cards; até 900px ocupam uma linha
 acima da lista, nas extremidades, preservando a largura de leitura. Até 650px
 os cards ocupam 88% da faixa, sugerindo continuidade; até 380px ocupam 100%
 para preservar os controles internos. Títulos e contagens podem quebrar linha.
-As setas ficam fora dos cards, usam tokens existentes em `games.css`, foco ciano
-e nomes acessíveis em português. Movimento reduzido usa deslocamento instantâneo;
-rolagem por toque, teclado e barra continua disponível. Listas vazias não têm setas.
+As setas ficam fora dos cards. Sua superfície circular combina reflexo superior,
+borda iluminada, desfoque e um toque de roxo, com fundo sólido como fallback.
+Hover e foco avançam discretamente o ícone na direção indicada; pressionar
+comprime o botão. No limite, a seta mantém o foco se já o tinha e fica fora da
+ordem de tabulação. O foco ciano e os nomes acessíveis em português continuam
+visíveis para navegação por teclado. Movimento reduzido usa deslocamento
+instantâneo e dispensa a escala e o movimento do ícone. Rolagem por toque,
+teclado e barra continua disponível. Listas vazias não têm setas.
+
+Botões secundários, filtros, controles de conta e alternadores do painel usam
+transições de 140 a 160ms e uma leve compressão ao pressionar. Cores de intenção,
+foco e estados ativos continuam definidos pelos componentes. Ao limpar uma
+categoria, o foco volta ao seletor no painel ou ao campo de busca no resumo.
 
 ### Confirmação de e-mail e recuperação de senha
 
@@ -242,11 +252,18 @@ de 8px e brilho ciano discreto; resultados filtrados entram em 450 ms.
 A curva é `cubic-bezier(.22, 1, .36, 1)`, sem alterar a geometria do documento.
 Esses movimentos só são habilitados em `prefers-reduced-motion: no-preference`.
 
-O destaque editorial continua primeiro, com espaçamento e tipografia mais
-compactos e um atalho visível para as categorias antes dele. Em telas de até
-480px, as seis categorias formam uma grade de duas colunas com ícone, título
-e contagem; textos auxiliares saem para evitar rolagem excessiva. Categorias
-não recebem numeração decorativa porque não são etapas nem um ranking.
+O catálogo abre com um convite à descoberta e atalhos para as categorias e
+a Roleta Gamer. Até três capas da seleção atual levam às respectivas fichas;
+o espaço também funciona como composição visual quando o catálogo está
+indisponível. As categorias vêm antes do destaque editorial de GTA VI e
+usam duas colunas em telas estreitas, com ícone, título e contagem.
+A busca tem um cabeçalho compacto e mantém os estados de carregamento existentes.
+
+Biblioteca, Roleta, Comunidade, Notificações, Perfil e Privacidade usam o
+mesmo tratamento de abertura em `components.css`. Fichas, painéis e estados
+de destaque reutilizam `--surface-raised` em `base.css`. As ações têm
+transições breves de cor e uma compressão discreta ao pressionar, com a
+curva `--motion-ease` e suporte a movimento reduzido.
 
 A busca e a categoria ficam em `q` e `section` na URL, preservando o contexto
 ao recarregar e usar Voltar do navegador. O X junto ao campo limpa somente o
@@ -255,6 +272,16 @@ texto é concluída antes de iniciar consultas; o cancelamento e debounce contin
 centralizados em `useCatalog.js`. No celular o cabeçalho segue o fluxo normal
 para não ocupar a área útil com três linhas fixas. Estados de foco usam ciano.
 Verificação: `App.test.jsx`, lint/build, auditoria e inspeção desktop/mobile.
+
+### Ficha de jogo
+
+A capa do card abre a ficha por um link nativo. O preço ocupa a largura do
+rodapé do card. Na biblioteca pessoal, capa e título levam à ficha. Na Roleta,
+o card do vencedor abre a ficha quando há um jogo correspondente no catálogo.
+O coração continua com seu próprio controle. Na ficha, título e gêneros
+aparecem antes da galeria, que usa setas, miniaturas e contagem quando há
+mais de uma imagem. A troca de imagem mantém a área reservada e o foco
+no controle usado. As transições respeitam a preferência por movimento reduzido.
 
 ### Biblioteca pessoal
 

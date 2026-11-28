@@ -42,6 +42,8 @@ p {
   --neon-magenta: #ff4dc4;
   --price-free: #34f0e0;
   --radius: 14px;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --surface-raised: linear-gradient(150deg, var(--bg-2), var(--bg-1) 55%, var(--bg-0));
   --z-cookie-notice: 60;
   --font-display: "Chakra Petch", sans-serif;
   --font-body: "Rajdhani", sans-serif;

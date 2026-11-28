@@ -219,7 +219,7 @@ export default function Admin() {
         {group.map(key => <Link to={'/admin/' + key} key={key} aria-label={sections[key][0]} title={sections[key][1]} aria-current={section === key ? 'page' : undefined}><Icon name={key} /><span>{sections[key][0]}</span></Link>)}</nav>)}
     </aside>
     <section className="admin-work"><div className="admin-top"><Logo /><button className="btn-ghost" disabled={busy} onClick={() => request({}, true)}>Sair do painel</button></div>
-      <header><p className="auth-eyebrow">{Object.keys(sections).indexOf(section) > 3 ? 'REGISTROS' : 'ADMINISTRAÇÃO'}</p><h1 id="admin-section-title" tabIndex={-1}>{sections[section][0]}</h1><p>{sections[section][1]}</p></header>
+      <header className="page-masthead"><p className="auth-eyebrow">{Object.keys(sections).indexOf(section) > 3 ? 'REGISTROS' : 'ADMINISTRAÇÃO'}</p><h1 id="admin-section-title" tabIndex={-1}>{sections[section][0]}</h1><p>{sections[section][1]}</p></header>
       <Panel key={section} section={section} data={data} page={data.page || page} onPage={p => setParams({ page: String(p) })} busy={busy} request={request} />
       <p role="status" className="auth-status">{notice?.section === section && notice.text}</p><p role="alert" className="auth-error">{actionError}</p><button className="admin-refresh" onClick={refresh}>Atualizar dados ↻</button>
     </section></main>;

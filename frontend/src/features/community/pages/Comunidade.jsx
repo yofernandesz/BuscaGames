@@ -82,7 +82,7 @@ export default function Comunidade() {
   useEffect(() => { input.current.value = q; }, [q]);
   useEffect(() => { document.title = 'Comunidade — BuscaGames'; heading.current?.focus({ preventScroll: true }); }, []);
   return <><Header /><main className="community-page">
-    <div className="community-heading"><p className="catalog-eyebrow">GOSTOS DIFERENTES. NOVAS DESCOBERTAS.</p><h1 ref={heading} tabIndex={-1}>Comunidade<span>.</span></h1><p>Encontre jogadores, visite suas bibliotecas e acompanhe quem joga como você.</p></div>
+    <div className="community-heading page-masthead"><p className="catalog-eyebrow">Busca de jogadores</p><h1 ref={heading} tabIndex={-1}>Comunidade<span>.</span></h1><p>Encontre jogadores, visite suas bibliotecas e acompanhe quem joga como você.</p></div>
     <form className="community-search" role="search" noValidate onSubmit={event => { event.preventDefault(); setParams(input.current.value.trim() ? { q: input.current.value.trim() } : {}); }}>
       <label htmlFor="player-search">Buscar jogadores por nome</label>
       <div><input ref={input} id="player-search" type="search" maxLength={120} defaultValue={q} placeholder="Nome do jogador" onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); }} />

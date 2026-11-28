@@ -13,8 +13,10 @@ export default function Notificacoes() {
   const heading = useRef(null);
   useEffect(() => { document.title = 'Notificações | BuscaGames'; heading.current?.focus(); }, []);
   return <><Header /><main className="notifications-page">
-    <h1 tabIndex={-1} ref={heading}>Notificações</h1>
-    <p className="notifications-intro">Acompanhe novos seguidores, curtidas e respostas aos seus comentários.</p>
+    <div className="notifications-heading page-masthead">
+      <h1 tabIndex={-1} ref={heading}>Notificações</h1>
+      <p className="notifications-intro">Acompanhe novos seguidores, curtidas e respostas aos seus comentários.</p>
+    </div>
     {accountLoading ? <Skeleton variant="rows" label="Carregando sua conta…" /> : !user ? <button className="btn-ghost" onClick={() => requestLogin()}>Entrar para ver notificações</button> : <NotificationList key={user.id} />}
   </main></>;
 }

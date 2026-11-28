@@ -1,5 +1,5 @@
 import FavoriteButton from "./FavoriteButton";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Price from "./Price";
 import { useGames } from "../hooks/useGames";
 import StarRating from "./StarRating";
@@ -7,17 +7,20 @@ import GameImage from "./GameImage";
 import GenreTags from "./GenreTags";
 
 export default function GameCard({ game }) {
-  const navigate = useNavigate();
   const { rateGame, accountLoading } = useGames();
+  const detailsUrl = `/jogo/${game.id}`;
 
   return (
     <article className="card">
       <div className="card-cover">
-        {game.cover ? (
-          <GameImage src={game.cover} alt={`Capa do jogo ${game.title}`} loading="lazy" />
-        ) : (
-          <div className="details-cover-empty">Sem capa</div>
-        )}
+        <Link className="card-cover-link" to={detailsUrl} aria-label={`Abrir ficha de ${game.title}`}>
+          {game.cover ? (
+            <GameImage src={game.cover} alt={`Capa do jogo ${game.title}`} loading="lazy" />
+          ) : (
+            <div className="details-cover-empty">Sem capa</div>
+          )}
+          <span className="card-cover-arrow" aria-hidden="true">↗</span>
+        </Link>
         <FavoriteButton game={game} />
       </div>
       <div className="card-body">
@@ -53,16 +56,7 @@ export default function GameCard({ game }) {
           value={game.rating}
           onChange={(rating) => rateGame(game.id, rating)}
         />
-        <div className="card-footer">
-          <Price game={game} />
-          <button
-            className="btn-details"
-            type="button"
-            onClick={() => navigate(`/jogo/${game.id}`)}
-          >
-            Ver detalhes
-          </button>
-        </div>
+        <Price game={game} />
       </div>
     </article>
   );

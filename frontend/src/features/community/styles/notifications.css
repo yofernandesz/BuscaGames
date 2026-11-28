@@ -6,13 +6,14 @@
 .notifications-page { max-width: 60rem; margin-inline: auto; }
 .notifications-page h1 { font: 600 clamp(1.5rem, 3vw, 2rem)/1.25 var(--font-display); margin-bottom: 12px; }
 .notifications-page h1:focus { outline: none; }
+.notifications-heading { margin-bottom: 20px; }
 .notifications-intro, .notification-list time { color: var(--text-lo); }
 .notifications-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 24px; }
 .notification-preference { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .notification-preference input { width: 20px; height: 20px; accent-color: var(--neon-cyan); }
 .notification-list { list-style: none; padding: 0; margin-block: 24px; }
 .notification-list li { display: flex; justify-content: space-between; gap: 20px; padding: 20px; margin-bottom: 12px; background: var(--bg-1); border: 1px solid var(--bg-2); border-inline-start: 3px solid var(--bg-2); border-radius: var(--radius); overflow-wrap: anywhere; }
-.notification-list li.notification-unread { border-inline-start-color: var(--neon-cyan); }
+.notification-list li.notification-unread { border-inline-start-color: var(--neon-cyan); background: var(--surface-raised); }
 .notification-list p { margin: 0 0 10px; }
 .notification-list a { color: var(--neon-cyan); text-underline-offset: 4px; }
 .notification-state { display: block; margin-top: 6px; color: var(--text-lo); font-size: .85rem; }

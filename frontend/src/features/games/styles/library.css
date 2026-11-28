@@ -1,16 +1,27 @@
-.library-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 24px 0 20px; }
+.library-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; }
 .library-heading h1 { font: 600 clamp(2rem, 5vw, 3.2rem)/1.15 var(--font-display); letter-spacing: -1px; margin: 12px 0; }
 .library-heading h1 span { color: var(--neon-cyan); }
 .library-heading p:not(.catalog-eyebrow), .library-storage { color: var(--text-lo); }
 .library-heading a { text-decoration: none; gap: 16px; }
-.library-storage { font-size: .85rem; padding-bottom: 30px; }
-.library-content { border-top: 1px solid var(--line); }
-.library-toolbar { padding: 24px 0 0; }
+.library-storage { font-size: .85rem; margin: 12px 0 24px; }
+.library-toolbar {
+  margin-top: 18px;
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
 .library-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .library-filters button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text-lo); font: 600 1rem var(--font-body); cursor: pointer; }
 .library-filters button[aria-pressed="true"] { background: var(--bg-2); color: var(--text-hi); border-color: var(--neon-purple); }
 .library-filters button span { font: 500 .75rem var(--font-display); }
 .library-filters button:hover { color: var(--text-hi); border-color: var(--neon-cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  .library-filters button {
+    transition: color .16s ease, background-color .16s ease, border-color .16s ease, scale .14s ease;
+  }
+  .library-filters button:active { scale: .97; }
+}
 .library-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 20px; margin-top: 24px; }
 .library-search { flex: 1 1 220px; }
 .library-search label, .library-sort { display: flex; flex-direction: column; gap: 8px; color: var(--text-lo); font-weight: 600; font-size: .85rem; }
@@ -26,7 +37,7 @@
 .library-warning { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); margin-bottom: 20px; }
 .library-warning button { margin: 8px; }
 .library-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.library-card { display: flex; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); overflow: hidden; }
+.library-card { display: flex; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); overflow: hidden; }
 .library-cover { display: flex; align-items: center; justify-content: center; flex: 0 0 32%; min-width: 0; background: var(--bg-2); color: var(--text-lo); text-decoration: none; text-align: center; font-size: .8rem; }
 .library-cover img { display: block; width: 100%; height: 100%; aspect-ratio: 3/4; object-fit: cover; }
 .library-card-body { display: flex; flex-direction: column; gap: 14px; padding: 20px; min-width: 0; flex: 1; }
@@ -36,7 +47,14 @@
 .library-card .favorite-button { position: static; flex-shrink: 0; }
 .library-platform { color: var(--text-lo); font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
 .library-card .star-rating { margin-top: auto; }
+.library-card-body > .comments { margin-block: 0; }
 .library-details { color: var(--neon-cyan); text-decoration: none; font-weight: 600; display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid var(--line); padding-top: 10px; }
+.library-details:is(:hover, :focus-visible) { color: var(--text-hi); border-top-color: var(--neon-cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  .library-details { transition: color .16s ease, border-color .18s ease; }
+  .library-details > span { transition: translate .2s var(--motion-ease); }
+  .library-details:is(:hover, :focus-visible) > span { translate: 3px 0; }
+}
 .library a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .library :is(a, button, input, select):focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: -3px; }
 .library :is(a, button):active { opacity: .8; }
