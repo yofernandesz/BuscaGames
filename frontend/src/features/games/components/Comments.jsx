@@ -11,9 +11,12 @@ import '../styles/comments.css';
 export default function Comments({ gameId, compact = false }) {
   const { user, revision, updateUser, accountLoading } = useGames();
   const [open, setOpen] = useState(!compact);
-  return <section className="comments" aria-label="Comentários do jogo">
-    {compact ? <button type="button" className="btn-ghost" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Ocultar comentários' : 'Ver comentários'}</button> : <h2>Comentários da comunidade</h2>}
-    {open && <CommentList key={gameId} gameId={gameId} user={user} revision={revision} updateUser={updateUser} accountLoading={accountLoading} />}
+  const listId = useId();
+  return <section className={`comments${compact ? ' comments--compact' : ''}`} aria-label="Comentários do jogo">
+    {compact ? <button type="button" className="btn-ghost comment-disclosure" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}>{open ? 'Ocultar comentários' : 'Ver comentários'}</button> : <h2 className="comments-heading">Comentários da comunidade</h2>}
+    <div id={listId} hidden={!open}>
+      {open && <CommentList key={gameId} gameId={gameId} user={user} revision={revision} updateUser={updateUser} accountLoading={accountLoading} />}
+    </div>
   </section>;
 }
 
@@ -80,24 +83,26 @@ function CommentList({ gameId, user, revision, updateUser, accountLoading }) {
   }
 
   return <div className="comment-list" aria-busy={loading || busy}>
-    {accountLoading ? <Skeleton variant="rows" count={1} label="Consultando sessão…" /> : !user ? <div className="comment-login"><p>Sua experiência também faz parte deste jogo.</p><button type="button" className="btn-ghost" onClick={() => requestLogin('comment')}>Adicionar comentário</button></div> : !loading && (!own || editing) && <form className="community-form" noValidate onSubmit={save}>
+    {accountLoading ? <Skeleton variant="rows" count={1} label="Consultando sessão…" /> : !user ? <div className="comment-login"><p>Entre para comentar sobre o jogo.</p><button type="button" className="btn-ghost" onClick={() => requestLogin('comment')}>Adicionar comentário</button></div> : !loading && (!own || editing) && <form className="community-form comment-composer" noValidate onSubmit={save}>
       <label htmlFor={fieldId}>{own ? 'Editar seu comentário' : 'Sua opinião sobre o jogo'}</label>
       <textarea className="resize-none" id={fieldId} value={draft} maxLength={500} rows={5} disabled={busy} aria-describedby={`${fieldId}-count`} onChange={(event) => setDraft(event.target.value)} />
-      <span id={`${fieldId}-count`} aria-live="polite">{draft.length}/500 caracteres</span>
-      <div className="comment-actions"><button className="btn-details" disabled={busy || invalid}>{busy ? 'Salvando…' : own ? 'Salvar comentário' : 'Publicar comentário'}</button>
-        {own && <button className="btn-ghost" type="button" disabled={busy} onClick={() => { setEditing(false); setDraft(''); }}>Cancelar edição</button>}</div>
+      <div className="comment-form-footer">
+        <span id={`${fieldId}-count`} aria-live="polite">{draft.length}/500 caracteres</span>
+        <div className="comment-actions"><button className="btn-details" disabled={busy || invalid}>{busy ? 'Salvando…' : own ? 'Salvar comentário' : 'Publicar comentário'}</button>
+          {own && <button className="btn-ghost" type="button" disabled={busy} onClick={() => { setEditing(false); setDraft(''); }}>Cancelar edição</button>}</div>
+      </div>
     </form>}
-    {user && own && !editing && <div className="own-comment">
+    {user && own && !editing && <article className="comment-card own-comment">
       <h3>Seu comentário</h3><CommentBody key={`${own.id}:${user?.id}:${own.liked}:${own.likeCount}`} item={own} />
-      {deleting ? <div><p>Excluir seu comentário deste jogo? Esta ação não pode ser desfeita.</p><div className="comment-actions">
+      {deleting ? <div className="comment-management comment-confirm"><p>Excluir seu comentário deste jogo? Esta ação não pode ser desfeita.</p><div className="comment-actions">
         <button className="btn-ghost" disabled={busy} onClick={() => setDeleting(false)}>Cancelar exclusão</button>
         <button className="btn-ghost" disabled={busy} onClick={(event) => save(event, true)}>Confirmar exclusão</button>
-      </div></div> : <div className="comment-actions"><button className="btn-ghost" disabled={busy || loading} onClick={() => { setEditing(true); setEditVersion(own.version); setDraft(own.body); }}>Editar comentário</button><button className="btn-ghost" disabled={busy || loading} onClick={() => setDeleting(true)}>Excluir comentário</button></div>}
-    </div>}
-    <p role="status">{message}</p>
-    {error && <p role="alert">{error} <button className="btn-ghost" disabled={busy} onClick={() => setRetry((value) => value + 1)}>Recarregar comentários</button></p>}
-    {loading ? <Skeleton variant="rows" label="Carregando comentários…" /> : !error && !items.length && <p>Nenhum comentário ainda. Compartilhe sua opinião sobre este jogo.</p>}
-    <ol className="comment-items">{items.filter((item) => item.id !== own?.id).map((item) => <li key={item.id}><CommentBody key={`${item.id}:${user?.id}:${item.liked}:${item.likeCount}`} item={item} /></li>)}</ol>
+      </div></div> : <div className="comment-management comment-actions"><button className="btn-ghost" disabled={busy || loading} onClick={() => { setEditing(true); setEditVersion(own.version); setDraft(own.body); }}>Editar comentário</button><button className="btn-ghost" disabled={busy || loading} onClick={() => setDeleting(true)}>Excluir comentário</button></div>}
+    </article>}
+    <p className="comment-feedback" role="status">{message}</p>
+    {error && <div className="comment-feedback comment-actions" role="alert"><p>{error}</p><button className="btn-ghost" disabled={busy} onClick={() => setRetry((value) => value + 1)}>Recarregar comentários</button></div>}
+    {loading ? <Skeleton variant="rows" label="Carregando comentários…" /> : !error && !items.length && <p className="comment-empty">Nenhum comentário ainda. Compartilhe sua opinião sobre este jogo.</p>}
+    <ol className="comment-items" role="list">{items.filter((item) => item.id !== own?.id).map((item) => <li className="comment-card" key={item.id}><CommentBody key={`${item.id}:${user?.id}:${item.liked}:${item.likeCount}`} item={item} /></li>)}</ol>
     {next && <button className="btn-ghost" disabled={loading || busy} onClick={more}>{busy ? 'Carregando…' : 'Carregar mais comentários'}</button>}
   </div>;
 }
@@ -123,15 +128,25 @@ function CommentBody({ item }) {
       setError(err.message);
     } finally { setBusy(false); }
   }
-  return <><div className="comment-meta"><Link className="comment-author" to={`/perfil/${item.userId}`}><Avatar src={item.avatarUrl} /><strong>{item.author}<ReviewBadge reviewed={item.reviewed} /></strong></Link><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString('pt-BR')}</time>{item.rating != null && <span>Nota: {item.rating}/5</span>}</div><p className="comment-text">{item.body}</p>
-    <SocialButton kind="like" active={liked} busy={busy} disabled={accountLoading} count={count} onActivate={like} />
+  return <>
+    <div className="comment-meta">
+      <Link className="comment-author" to={`/perfil/${item.userId}`}>
+        <span className="comment-avatar" aria-hidden="true"><Avatar src={item.avatarUrl}>{Array.from(item.author.trim())[0]?.toLocaleUpperCase('pt-BR')}</Avatar></span>
+        <strong>{item.author}<ReviewBadge reviewed={item.reviewed} /></strong>
+      </Link>
+      <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString('pt-BR')}</time>
+      {item.rating != null && <span className="comment-rating">Nota: {item.rating}/5</span>}
+    </div>
+    <p className="comment-text">{item.body}</p>
+    <CommentReplies key={user?.id || 'guest'} commentId={item.id} author={item.author}>
+      <SocialButton kind="like" active={liked} busy={busy} disabled={accountLoading} count={count} onActivate={like} />
+    </CommentReplies>
     <span className="sr-only" role="status">{reaction ? liked ? 'Curtida adicionada.' : 'Curtida removida.' : ''}</span>
-    {error && <p role="alert">{error}</p>}
-    <CommentReplies key={user?.id || 'guest'} commentId={item.id} author={item.author} />
+    {error && <p className="comment-feedback" role="alert">{error}</p>}
   </>;
 }
 
-function CommentReplies({ commentId, author }) {
+function CommentReplies({ commentId, author, children }) {
   const { user, accountLoading, requestLogin } = useGames();
   const fieldId = useId();
   const [open, setOpen] = useState(false);
@@ -169,13 +184,17 @@ function CommentReplies({ commentId, author }) {
   }
 
   return <div className="comment-replies">
-    <button type="button" className="btn-ghost" aria-expanded={open} aria-controls={`${fieldId}-thread`} onClick={() => {
-      setOpen(!open);
-      if (!open && !data) load();
-    }}>{open ? 'Ocultar respostas' : 'Responder / ver respostas'}</button>
-    {open && <div id={`${fieldId}-thread`} className="comment-thread" aria-busy={busy}>
+    <div className="comment-actions">
+      {children}
+      <button type="button" className="btn-ghost comment-disclosure" aria-expanded={open} aria-controls={`${fieldId}-thread`} onClick={() => {
+        setOpen(!open);
+        if (!open && !data) load();
+      }}>{open ? 'Ocultar respostas' : 'Responder / ver respostas'}</button>
+    </div>
+    <div id={`${fieldId}-thread`} hidden={!open} className="comment-thread" aria-busy={busy}>
+      {open && <>
       {data && <>
-        <ol className="comment-items">{[...data.replies].sort((a, b) => a.id - b.id).map(reply => <li key={reply.id}>
+        <ol className="comment-items" role="list">{[...data.replies].sort((a, b) => a.id - b.id).map(reply => <li key={reply.id}>
           <div className="comment-meta"><Link className="comment-author" to={`/perfil/${reply.userId}`}>{reply.author}</Link><time dateTime={reply.createdAt}>{new Date(reply.createdAt).toLocaleString('pt-BR')}</time></div>
           <p className="comment-text">{reply.body}</p>
         </li>)}</ol>
@@ -186,13 +205,16 @@ function CommentReplies({ commentId, author }) {
             : <form className="community-form" noValidate onSubmit={submit}>
               <label htmlFor={fieldId}>Responder a {author}</label>
               <input id={fieldId} value={draft} disabled={busy} aria-describedby={`${fieldId}-hint`} onChange={event => setDraft(event.target.value)} />
-              <span id={`${fieldId}-hint`} aria-live="polite">{length}/35 caracteres · {data.ownCount}/2 respostas</span>
-              <button className="btn-details" disabled={busy || !draft.trim() || length > 35}>{busy ? 'Enviando…' : 'Publicar resposta'}</button>
+              <div className="comment-form-footer">
+                <span id={`${fieldId}-hint`} aria-live="polite">{length}/35 caracteres · {data.ownCount}/2 respostas</span>
+                <button className="btn-details" disabled={busy || !draft.trim() || length > 35}>{busy ? 'Enviando…' : 'Publicar resposta'}</button>
+              </div>
             </form>}
       </>}
       {busy && !data ? <Skeleton variant="rows" count={2} label="Carregando respostas…" /> : busy && <p role="status">Carregando…</p>}
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error} {!data && <button type="button" className="btn-ghost" disabled={busy} onClick={() => load()}>Tentar novamente</button>}</p>}
-    </div>}
+      {message && <p className="comment-feedback" role="status">{message}</p>}
+      {error && <div className="comment-feedback comment-actions" role="alert"><p>{error}</p>{!data && <button type="button" className="btn-ghost" disabled={busy} onClick={() => load()}>Tentar novamente</button>}</div>}
+      </>}
+    </div>
   </div>;
 }

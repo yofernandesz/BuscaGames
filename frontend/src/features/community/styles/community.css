@@ -53,16 +53,16 @@
 .community-content { min-height: 200px; }
 .profile-comments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1rem 0; }
 .profile-comments > li { min-width: 0; }
-.profile-comment { display: flex; flex-direction: column; height: 100%; padding: 1.3rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); }
-.profile-comment-game { display: flex; gap: 1rem; align-items: center; min-width: 0; text-decoration: none; }
+.profile-comment { display: flex; flex-direction: column; height: 100%; padding: clamp(.75rem, 2.5vw, 1.25rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); overflow-wrap: anywhere; }
+.profile-comment-game { display: flex; gap: .75rem; align-items: center; min-width: 0; }
 .profile-comment-game img { flex: 0 0 48px; width: 48px; height: 64px; object-fit: cover; border-radius: 5px; }
-.profile-comment-game > div { min-width: 0; flex: 1; }
-.profile-comment-game h3 { margin: .25rem 0; font: 500 1.1rem/1.4 var(--font-display); overflow-wrap: anywhere; }
-.profile-comment-body { margin: 1.2rem 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-.profile-comment footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .7rem; border-top: 1px dashed var(--line); color: var(--text-lo); font-size: .85rem; }
+.profile-comment-game h3 { min-width: 0; margin: 0; font: 600 1.1rem/1.35 var(--font-display); }
+.profile-comment-body { margin-block: .75rem 1rem; font-size: 1rem; line-height: 1.6; white-space: pre-wrap; }
+.profile-comment footer, .profile-comment-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.profile-comment footer { justify-content: space-between; margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--line); }
+.profile-comment-meta { color: var(--text-lo); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .profile-comment-likes { color: var(--neon-magenta); }
-.profile-comment-open { display: flex; justify-content: space-between; gap: .5rem; align-items: center; min-height: 44px; margin-top: .5rem; font-size: .85rem; }
-.profile-comment a:hover { color: var(--neon-cyan); }
+.profile-comment-open { gap: .5rem; max-width: 100%; text-decoration: none; }
 @media (max-width: 650px) { .profile-comments { grid-template-columns: minmax(0, 1fr); } .community-stats { gap: 12px 24px; } }
 @media (prefers-reduced-motion: no-preference) {
   .community-content { animation: profile-content-arrive 300ms cubic-bezier(.22, 1, .36, 1) both; }

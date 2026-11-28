@@ -151,13 +151,15 @@ function PublicProfile({ id }) {
           <QueryState query={collection} variant="rows" empty={collection.data?.comments?.length === 0 ? (tab === 'likes' ? 'Quando um comentário receber uma curtida, ele aparecerá aqui.' : 'Este jogador ainda não publicou comentários. Explore os jogos e participe das conversas.') : ''}>
             <ol className="profile-comments">{collection.data?.comments?.map(comment => <li key={comment.id}>
               <article className="profile-comment">
-                <Link className="profile-comment-game" to={`/jogo/${comment.game.id}#comentarios`}>
+                <div className="profile-comment-game">
                   <GameImage src={comment.game.cover} alt="" loading="lazy" />
-                  <div><span className="profile-eyebrow">CONVERSA SOBRE</span><h3>{comment.game.title}</h3></div><span aria-hidden="true">↗</span>
-                </Link>
+                  <h3>{comment.game.title}</h3>
+                </div>
                 <p className="profile-comment-body">{comment.body}</p>
-                <footer><time dateTime={comment.createdAt}>{new Date(comment.createdAt).toLocaleDateString('pt-BR')}</time><span className="profile-comment-likes"><span aria-hidden="true">♡</span> {comment.likeCount.toLocaleString('pt-BR')} {comment.likeCount === 1 ? 'curtida' : 'curtidas'}</span></footer>
-                <Link className="profile-comment-open" to={`/jogo/${comment.game.id}#comentarios`}>Abrir conversa <span className="sr-only">sobre {comment.game.title}</span><span aria-hidden="true">↗</span></Link>
+                <footer>
+                  <div className="profile-comment-meta"><time dateTime={comment.createdAt}>{new Date(comment.createdAt).toLocaleDateString('pt-BR')}</time><span className="profile-comment-likes"><span aria-hidden="true">♡</span> {comment.likeCount.toLocaleString('pt-BR')} {comment.likeCount === 1 ? 'curtida' : 'curtidas'}</span></div>
+                  <Link className="btn-ghost profile-comment-open" to={`/jogo/${comment.game.id}#comentarios`}>Abrir conversa <span className="sr-only">sobre {comment.game.title}</span><span aria-hidden="true">↗</span></Link>
+                </footer>
               </article>
             </li>)}</ol>
           </QueryState>

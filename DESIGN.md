@@ -406,8 +406,11 @@ as APIs verificam novamente a autoria. Comentário próprio também fica acessí
 quando está fora da página atual. Um comentário por usuário/jogo, editável.
 Notas zero não aparecem; datas seguem pt-BR e fuso do navegador.
 
-Os estilos de `comments.css` reutilizam cores/fontes/botões existentes e respeitam
-quebra de linhas no celular, foco visível, labels e campos de senha mascarados.
+Os cartões de `comments.css` usam `--surface-raised`, com destaque ciano para
+o formulário e o comentário próprio. O cabeçalho reúne avatar (ou inicial),
+autor, data e nota. Curtida e respostas compartilham a mesma faixa de ações,
+com quebra de linha e recuo menor em espaços estreitos. Os cartões do perfil
+público reutilizam a superfície e agrupam data, curtidas e acesso à conversa.
 Não há nova dependência, animação ou token global. Fonte: contrato de API em
 `backend/README.md`, implementação `community.js` e requisito de comentários.
 

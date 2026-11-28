@@ -9,7 +9,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const db = openCatalog(':memory:');
   upsertGames(db, [{ id: 1, name: 'Hollow Knight' }]);
   db.prepare("INSERT INTO users(id,name,email,password_hash,salt) VALUES (1,'Ana','ana@example.com','unused','unused'),(2,'Bruno','bruno@example.com','unused','unused')").run();
-  db.prepare("INSERT INTO comments(user_id,game_id,body,created_at) VALUES (2,1,'Excelente jogo','2026-11-07T12:00:00Z')").run();
+  db.prepare("INSERT INTO comments(user_id,game_id,body,created_at) VALUES (2,1,?,'2026-11-07T12:00:00Z')").run(`Excelente jogo\n${'a'.repeat(180)}`);
   const token = 'd'.repeat(64);
   db.prepare('INSERT INTO sessions VALUES (?,?,?)').run(createHash('sha256').update(token).digest('hex'), 1, Date.now() + 600000);
   const api = createApp(db);
@@ -19,12 +19,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     await context.addCookies([{ name: 'bg_session', value: token, url: origin }]);
     await context.addInitScript(() => localStorage.setItem('buscagames:cookie-choice', 'rejected'));
     const page = await context.newPage();
     await page.goto(`${origin}/jogo/igdb-1`);
     const toggle = page.getByRole('button', { name: 'Responder / ver respostas' });
+    const threadId = await toggle.getAttribute('aria-controls');
+    const thread = page.locator(`[id="${threadId}"]`);
+    assert(await thread.isHidden());
     await toggle.focus(); await page.keyboard.press('Enter');
     await page.getByText('Ainda não há respostas.').waitFor();
     const input = page.getByLabel('Responder a Bruno');
@@ -42,7 +45,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await input.fill('😀'.repeat(35));
     await page.getByRole('button', { name: 'Publicar resposta' }).click();
     await page.getByText('Você já enviou duas respostas a este comentário.').waitFor();
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    for (const width of [320, 375, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      for (const panel of await page.locator('.comment-card, .comment-composer, .comment-thread').all()) {
+        assert(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
+      }
+      for (const action of await page.locator('.comment-card button').all()) {
+        assert((await action.boundingBox()).height >= 44);
+      }
+    }
+    await page.setViewportSize({ width: 320, height: 800 });
     await page.locator('.comment-thread').screenshot({ path: 'evidencias/capturas/replies-mobile.png' });
     await page.reload();
     await toggle.click();
