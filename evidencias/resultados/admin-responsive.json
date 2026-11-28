@@ -1,0 +1,3927 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "label": "dashboard-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 541.9375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 319,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 319,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 319,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 319,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 319,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "width": 360,
+      "scrollWidth": 345,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 349,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 349,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 349,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 349,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 349,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 375,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 488.34375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 489.703125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 617,
+          "scrollWidth": 617
+        }
+      ],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 617,
+          "scrollWidth": 617
+        }
+      ],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 617,
+          "scrollWidth": 617
+        }
+      ],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 617,
+          "scrollWidth": 617
+        }
+      ],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 617,
+          "scrollWidth": 617
+        }
+      ],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-667x375",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "width": 667,
+      "scrollWidth": 652,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 496.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 705,
+          "scrollWidth": 705
+        }
+      ],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 705,
+          "scrollWidth": 705
+        }
+      ],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 705,
+          "scrollWidth": 705
+        }
+      ],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 705,
+          "scrollWidth": 705
+        }
+      ],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 705,
+          "scrollWidth": 705
+        }
+      ],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-760x900",
+      "viewport": {
+        "width": 760,
+        "height": 900
+      },
+      "width": 760,
+      "scrollWidth": 745,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 511.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-761x900",
+      "viewport": {
+        "width": 761,
+        "height": 900
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 442,
+          "scrollWidth": 442
+        }
+      ],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 442,
+          "scrollWidth": 442
+        }
+      ],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 442,
+          "scrollWidth": 442
+        }
+      ],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 442,
+          "scrollWidth": 442
+        }
+      ],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 442,
+          "scrollWidth": 442
+        }
+      ],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 489,
+          "scrollWidth": 489
+        }
+      ],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 489,
+          "scrollWidth": 489
+        }
+      ],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 489,
+          "scrollWidth": 489
+        }
+      ],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 489,
+          "scrollWidth": 489
+        }
+      ],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 489,
+          "scrollWidth": 489
+        }
+      ],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-820x1180",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "width": 820,
+      "scrollWidth": 805,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 159.1875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 655,
+          "scrollWidth": 655
+        }
+      ],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 655,
+          "scrollWidth": 655
+        }
+      ],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 655,
+          "scrollWidth": 655
+        }
+      ],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 655,
+          "scrollWidth": 655
+        }
+      ],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 655,
+          "scrollWidth": 655
+        }
+      ],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1000x768",
+      "viewport": {
+        "width": 1000,
+        "height": 768
+      },
+      "width": 1000,
+      "scrollWidth": 985,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.59375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 656,
+          "scrollWidth": 656
+        }
+      ],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 656,
+          "scrollWidth": 656
+        }
+      ],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 656,
+          "scrollWidth": 656
+        }
+      ],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 656,
+          "scrollWidth": 656
+        }
+      ],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 656,
+          "scrollWidth": 656
+        }
+      ],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1001x768",
+      "viewport": {
+        "width": 1001,
+        "height": 768
+      },
+      "width": 1001,
+      "scrollWidth": 986,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 164.609375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 678,
+          "scrollWidth": 678
+        }
+      ],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 678,
+          "scrollWidth": 678
+        }
+      ],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 678,
+          "scrollWidth": 678
+        }
+      ],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 678,
+          "scrollWidth": 678
+        }
+      ],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 678,
+          "scrollWidth": 678
+        }
+      ],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "width": 1024,
+      "scrollWidth": 1009,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 165.3125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 888,
+          "scrollWidth": 888
+        }
+      ],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 888,
+          "scrollWidth": 888
+        }
+      ],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 888,
+          "scrollWidth": 888
+        }
+      ],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 888,
+          "scrollWidth": 888
+        }
+      ],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 888,
+          "scrollWidth": 888
+        }
+      ],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "width": 1280,
+      "scrollWidth": 1265,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 183.171875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "scrollWidth": 1905,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dashboard-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "usuarios-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "verificacoes-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "administradores-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "registros-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "atividades-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "rotina-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 952,
+          "scrollWidth": 952
+        }
+      ],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "vinculos-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "chat-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "relatorios-2560x1080",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "width": 2560,
+      "scrollWidth": 2545,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 189.78125,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-dashboard-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-dashboard-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-usuarios-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-usuarios-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-verificacoes-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-verificacoes-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-administradores-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-administradores-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-registros-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-registros-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-atividades-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-atividades-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-rotina-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-rotina-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-vinculos-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-vinculos-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-chat-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-chat-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 279,
+          "scrollWidth": 384
+        }
+      ],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-relatorios-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 565.140625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-relatorios-320",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 314.15625,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-dashboard-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-dashboard-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Ver valores por dia",
+          "width": 140.28125,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-usuarios-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-usuarios-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-verificacoes-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-verificacoes-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-administradores-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-administradores-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-registros-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-registros-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-atividades-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-atividades-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-rotina-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-rotina-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-vinculos-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-vinculos-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-chat-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 436,
+          "scrollWidth": 436
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-chat-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 608,
+          "scrollWidth": 608
+        }
+      ],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-relatorios-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-relatorios-761",
+      "viewport": {
+        "width": 761,
+        "height": 800
+      },
+      "width": 761,
+      "scrollWidth": 746,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 157.421875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-dashboard-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-dashboard-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-usuarios-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-usuarios-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-verificacoes-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-verificacoes-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-administradores-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-administradores-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-registros-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-registros-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-atividades-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-atividades-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-rotina-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-rotina-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-vinculos-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-vinculos-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-chat-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 966,
+          "scrollWidth": 966
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-chat-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 1161,
+          "scrollWidth": 1161
+        }
+      ],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "long-relatorios-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "compact-relatorios-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 187.96875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "dialog-landscape",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [
+        {
+          "width": 523,
+          "scrollWidth": 523
+        }
+      ],
+      "headingTop": -25.296875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "error-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "login-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "width": 320,
+      "scrollWidth": 305,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Voltar ao catálogo",
+          "width": 247,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 173.796875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "login-568x320",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "width": 568,
+      "scrollWidth": 553,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Voltar ao catálogo",
+          "width": 399.5625,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 175.859375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "login-768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 753,
+      "outside": [],
+      "smallTargets": [
+        {
+          "text": "Voltar ao catálogo",
+          "width": 377.5625,
+          "height": 23.203125
+        }
+      ],
+      "tables": [],
+      "headingTop": 195.859375,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    },
+    {
+      "label": "login-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "scrollWidth": 1425,
+      "outside": [],
+      "smallTargets": [],
+      "tables": [],
+      "headingTop": 244.671875,
+      "title": "BuscaGames — encontre seu próximo jogo"
+    }
+  ]
+}
