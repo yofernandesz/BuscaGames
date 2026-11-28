@@ -116,7 +116,7 @@ export default function Biblioteca() {
         {loading ? <Skeleton variant="library" count={Math.min(ids.length || 4, 6)} label="Carregando biblioteca…" /> : !ids.length ? <EmptyState glyph="♡" title="Sua biblioteca começa com um jogo." hint="No catálogo, toque no coração para guardar um favorito ou nas estrelas para dar sua nota." action={<Link className="btn-details" to="/">Encontrar meu próximo jogo</Link>} /> :
           !visible.length ? <EmptyState glyph="⌕" title="Nenhum jogo nesta seleção." hint="Experimente outro nome ou veja todos os seus jogos." action={<button className="btn-ghost" onClick={() => setParams({})}>Limpar filtros</button>} /> :
             <div className="library-grid" aria-busy={loading}>
-              {visible.map(({ id, game, rating }) => <article className="library-card" key={id}>
+              {visible.map(({ id, game, rating }) => <article className="library-card library-card--personal" key={id}>
                 <Link className="library-cover" to={`/jogo/${id}`} aria-label={`Abrir ficha de ${game?.title || `Jogo ${id}`}`}>
                   {game?.cover ? <GameImage src={game.cover} alt={`Capa de ${game.title}`} loading="lazy" /> : <span>{loading ? "Carregando capa…" : "Sem capa"}</span>}
                 </Link>
@@ -124,8 +124,8 @@ export default function Biblioteca() {
                   <div className="library-card-heading"><h2><Link to={`/jogo/${id}`}>{game?.title || `Jogo ${id}`}</Link></h2><FavoriteButton game={game || { id, title: `Jogo ${id}` }} /></div>
                   <p className="library-platform">{game?.platforms?.join(" · ") || (game ? "Plataforma não informada" : "Detalhes aguardando consulta")}</p>
                   <StarRating disabled={accountLoading} label="Sua avaliação" name={`library-${id}`} value={rating} onChange={(value) => rateGame(id, value)} />
-                  <Comments gameId={id} compact />
                 </div>
+                <Comments gameId={id} compact />
               </article>)}
             </div>}
       </section>

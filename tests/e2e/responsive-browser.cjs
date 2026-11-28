@@ -16,8 +16,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     page.on('pageerror', error => errors.push(error.message));
     let signedIn = true;
     const game = { id: 'igdb-1', title: 'Uma aventura extraordinária: a edição definitiva de uma longa jornada', modes: ['Um jogador', 'Multijogador'], genres: ['Aventura', 'RPG'], platforms: ['PC', 'PlayStation 5'], summary: 'Uma descrição de jogo para verificar a quebra de linhas e o acesso aos controles em todas as telas.', priceStatus: 'no_source', cover: '', releaseDate: '2026-01-01' };
-    const games = [game, { ...game, id: 'igdb-2', title: 'Outro jogo' }];
-    const user = { id: 1, name: 'JogadorComUmNomeExtensoParaValidarQuebrasDeLinha', email: 'jogador.com.endereco.extenso.para.validar.layout@example.com', favorites: ['igdb-1', 'igdb-2'], ratings: { 'igdb-1': 5, 'igdb-2': 2 }, commentCount: 1 };
+    const cover = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#31215b"/><circle cx="100" cy="150" r="64" fill="#34f0e0"/></svg>')}`;
+    const games = [{ ...game, cover }, { ...game, id: 'igdb-2', title: 'Outro jogo', cover: 'https://images.igdb.com/cover-unavailable.png' }, { ...game, id: 'igdb-3', title: 'Jogo sem capa' }];
+    const user = { id: 1, name: 'JogadorComUmNomeExtensoParaValidarQuebrasDeLinha', email: 'jogador.com.endereco.extenso.para.validar.layout@example.com', favorites: ['igdb-1', 'igdb-2', 'igdb-3'], ratings: { 'igdb-1': 5, 'igdb-2': 2 }, commentCount: 1 };
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
       let data;
@@ -71,12 +72,40 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         if (label === 'biblioteca') {
           assert.equal(await page.locator('.library-card').getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);
         }
-        if (label === 'biblioteca' && [320, 768].includes(width)) {
-          await page.getByRole('button', { name: 'Visualizar estatísticas' }).click();
-          await inspect(`estatisticas-${width}`);
-          await page.getByRole('button', { name: /Ver comentários/ }).first().click();
-          await page.locator('.comment-list').first().waitFor();
-          await inspect(`comentarios-${width}`);
+        if (label === 'biblioteca' && [320, 768, 1440].includes(width)) {
+          if (width !== 1440) {
+            await page.getByRole('button', { name: 'Visualizar estatísticas' }).click();
+            await inspect(`estatisticas-${width}`);
+          }
+          const card = page.locator('.library-card').filter({ has: page.getByRole('heading', { name: game.title, exact: true }) });
+          const coverImage = card.getByRole('img', { name: `Capa de ${game.title}` });
+          await coverImage.scrollIntoViewIfNeeded();
+          await coverImage.evaluate(img => img.decode());
+          const missingImage = page.locator('.library-cover .game-image-empty');
+          await missingImage.waitFor();
+          assert.ok(await missingImage.evaluate(panel => panel.scrollHeight <= panel.clientHeight + 1));
+          const covers = page.locator('.library-cover');
+          const measureCovers = () => covers.evaluateAll(links => links.map(link => {
+            const { width, height } = link.getBoundingClientRect();
+            return { width, height };
+          }));
+          const closed = await measureCovers();
+          const toggle = card.getByRole('button', { name: 'Ver comentários' });
+          await toggle.focus();
+          await page.keyboard.press('Enter');
+          const comment = card.getByText('Comentário para validar o conteúdo.', { exact: false });
+          await comment.waitFor();
+          assert.deepEqual(await measureCovers(), closed, `Capas mudaram de tamanho ao abrir comentários em ${width}px`);
+          const coverBox = await coverImage.boundingBox();
+          const commentsBox = await card.locator('.comments').boundingBox();
+          assert.ok(Math.abs(coverBox.height - coverBox.width * 4 / 3) < 1, `Área da capa deve manter 3:4 em ${width}px`);
+          assert.equal(await coverImage.evaluate(img => getComputedStyle(img).objectFit), 'contain');
+          assert.ok(commentsBox.y >= coverBox.y + coverBox.height - 1);
+          assert.ok(await card.locator('.comments').evaluate(panel => panel.clientWidth > panel.parentElement.clientWidth * .9));
+          await inspect(`comentarios-${width}`, width !== 768);
+          await card.getByRole('button', { name: 'Ocultar comentários' }).click();
+          await comment.waitFor({ state: 'hidden' });
+          assert.deepEqual(await measureCovers(), closed);
         }
         if (label === 'catalogo' && width === 320) {
           await page.locator('.filter-trigger').click();

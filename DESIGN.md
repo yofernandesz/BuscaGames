@@ -292,9 +292,10 @@ novos favoritos, notas e comentários exigem sessão e ficam na conta, conforme 
 depender dos resultados parciais da página inicial. Falhas preservam os IDs e
 notas, apresentam cards identificáveis e oferecem nova tentativa.
 
-A composição usa pares de capa vertical e ficha pessoal, com a nota em destaque
-em vez do preço. Reutiliza os seis tokens de cor e as duas fontes acima; não
-introduz um tema. Grade com duas colunas no desktop e uma abaixo de 900px.
+A composição usa pares de capa vertical e ficha pessoal, com a nota em destaque.
+As capas reservam espaço em proporção 3:4 e mostram a imagem inteira. Na biblioteca
+pessoal, os comentários abrem abaixo da ficha e ocupam a largura do cartão.
+A grade tem duas colunas no desktop e uma até 900px.
 Busca, filtro e ordenação ficam na URL; toda a coleção é exibida, sem paginação.
 O select de ordenação é nativo, com popup e teclado do sistema operacional.
 
