@@ -110,6 +110,20 @@ de 7px já implementados; preços são conteúdo textual, sem caixa decorativa.
 
 ## Components
 
+### Cabeçalho e rodapé
+
+O cabeçalho agrupa os destinos em uma barra com indicador ciano para a rota
+ativa. Uma linha fina em violeta e ciano conecta visualmente o cabeçalho ao
+rodapé. O cabeçalho acompanha a rolagem da página em janelas de até 1024px de
+largura ou com menos de 500px de altura, liberando espaço para busca e filtros.
+No rodapé, marca, autoria e controles de privacidade têm blocos próprios,
+com direitos autorais e crédito ao IGDB na linha final.
+
+Em `layout.css` e `responsive.css`, o indicador da navegação se expande ao
+receber foco ou hover. As setas de entrada e dos links externos deslocam-se
+2px e os botões dão um retorno breve ao toque. A versão com movimento
+reduzido preserva os indicadores e o foco visível sem esses deslocamentos.
+
 ### Navegação lateral das categorias
 
 `Shelf` em `Catalogo.jsx` controla as setas de 44px nas duas extremidades das

@@ -150,7 +150,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input ref={searchInput} type="search" id="searchInput" aria-label="Buscar jogos" maxLength={120}
-            placeholder="Encontre seu próximo jogo..." autoComplete="off"
+            placeholder="Buscar jogos" autoComplete="off"
             value={composition ?? query}
             onCompositionStart={() => setComposition(query)}
             onCompositionEnd={(event) => { setComposition(null); setQuery(event.currentTarget.value); }}

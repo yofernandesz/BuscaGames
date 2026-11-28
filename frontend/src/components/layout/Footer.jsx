@@ -32,14 +32,17 @@ export default function Footer({ cookieSettingsRef, onCookieSettings }) {
               </a>
             </nav>
           </div>
+          <div className="footer-resources">
+            <h2 className="footer-label">Privacidade e acesso</h2>
+            <div className="footer-privacy-actions">
+              <Link className="btn-ghost footer-privacy" to="/admin">Acesso administrativo</Link>
+              <Link className="btn-ghost footer-privacy" to="/privacidade">Política de Privacidade</Link>
+              <button ref={cookieSettingsRef} type="button" className="btn-ghost" onClick={onCookieSettings}>Preferências de cookies</button>
+            </div>
+          </div>
         </div>
         <div className="footer-bottom">
           <p>© 2026 BuscaGames. Todos os direitos reservados.</p>
-          <div className="footer-privacy-actions">
-            <Link className="btn-ghost footer-privacy" to="/admin">Acesso administrativo</Link>
-            <Link className="btn-ghost footer-privacy" to="/privacidade">Política de Privacidade</Link>
-            <button ref={cookieSettingsRef} type="button" className="btn-ghost" onClick={onCookieSettings}>Preferências de cookies</button>
-          </div>
           <p>Dados e imagens do catálogo: <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer" aria-label="IGDB (abre em nova aba)">IGDB <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>

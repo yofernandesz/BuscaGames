@@ -18,7 +18,7 @@ export default function Header({ children }) {
           {user && <NotificationButton key={user.id} />}
           {!user && <button className="header-login" type="button" disabled={accountLoading} onClick={() => requestLogin()}>Entrar <span aria-hidden="true">↗</span></button>}
         </nav>
-        {children}
+        {children && <div className="header-tools">{children}</div>}
       </div>
     </header>
   );
