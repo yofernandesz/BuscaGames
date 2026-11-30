@@ -17,6 +17,31 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+it.each(["chart", "saved", "interest", "catalog"])("mostra a seleção PlayStation e identifica a origem quando o estado é %s", async (selection) => {
+  const ranked = selection === "chart" || selection === "saved";
+  vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({
+    sections: [], catalog: emptyPage, status: {},
+    playStation: {
+      games: [{ id: "igdb-6", title: "Arcade", rank: 1 }, ranked
+        ? { url: "https://ps-timetracker.com/game/CUSA00002_00", title: "Piloto", rank: 3 }
+        : { id: "igdb-3", title: "Piloto" }],
+      selection, collectedAt: "2026-11-28T12:00:00Z", sourceUrl: "https://ps-timetracker.com/statistic/last-7-days",
+    },
+  }) });
+  render(<MemoryRouter><App /></MemoryRouter>);
+  const list = await screen.findByRole("list", { name: ranked ? "Mais jogados no PlayStation" : "Destaques do PlayStation" });
+  const cards = within(list).getAllByRole("link");
+  expect(cards.map((card) => card.getAttribute("href"))).toEqual(["/jogo/igdb-6", ranked ? "https://ps-timetracker.com/game/CUSA00002_00" : "/jogo/igdb-3"]);
+  expect(cards[0]).toHaveTextContent(ranked ? "#1 · Arcade" : "Arcade");
+  if (ranked) {
+    expect(cards[1]).toHaveAccessibleName(/#3 · Piloto.*abre em nova aba/);
+    expect(screen.getByRole("link", { name: /^PS-Timetracker/ })).toHaveAttribute("href", "https://ps-timetracker.com/statistic/last-7-days");
+    expect(screen.getByText(selection === "saved" ? /Última coleta disponível/ : /Coleta de/)).toBeInTheDocument();
+  } else {
+    expect(screen.getByText(/Ranking semanal indisponível/)).toHaveTextContent(selection === "interest" ? "interesse da semana" : "número de avaliações");
+  }
+});
+
 it("abre a Roleta Gamer pela navegação principal", async () => {
   localStorage.setItem("buscagames:cookie-choice", "rejected");
   render(<MemoryRouter initialEntries={["/privacidade"]}><App /></MemoryRouter>);
@@ -154,10 +179,11 @@ describe("Catálogo sincronizado", () => {
   const sectionIds = ["weekly", "trending", "retro", "classics", "new", "upcoming"];
 
   it("apresenta capas com links para os jogos e mantém a busca focada nos resultados", async () => {
-    const featured = { ...remoteGame, cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg" };
+    const featured = { ...remoteGame, platforms: ["PlayStation 5"], cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg" };
     vi.mocked(fetch).mockImplementation(async (url) => ({ ok: true, json: async () => url === "/api/home" ? {
       status: { configured: true }, catalog: { ...emptyPage, games: [featured] },
       sections: [{ ...emptyPage, id: "weekly", title: titles[0], games: [featured] }],
+      playStation: { selection: "catalog", games: [featured] },
     } : emptyPage }));
     render(<MemoryRouter><App /></MemoryRouter>);
 

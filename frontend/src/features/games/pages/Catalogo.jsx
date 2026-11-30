@@ -123,9 +123,9 @@ function SearchResults({ query, section, sectionTitle }) {
   return <Shelf key={`${query}-${section}`} title={sectionTitle || "Resultados do catálogo"} initial={data} query={query} section={section} />;
 }
 
-function CatalogHero({ data }) {
-  const candidates = data ? [...data.sections.map((section) => section.games.find((game) => game.cover)), ...data.catalog.games] : [];
-  const picks = [...new Map(candidates.filter((game) => game?.cover).map((game) => [game.id, game])).values()].slice(0, 3);
+function CatalogHero({ ranking, loading }) {
+  const { games = [], collectedAt, sourceUrl, selection } = ranking || {};
+  const ranked = selection === "chart" || selection === "saved";
 
   return (
     <section className="catalog-hero" aria-labelledby="catalog-title">
@@ -138,15 +138,30 @@ function CatalogHero({ data }) {
           <Link className="btn-ghost" to="/roleta-gamer">Experimentar a roleta <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-      <div className="catalog-showcase">
-        {picks.length > 0 && <ul className="catalog-picks" aria-label="Jogos para descobrir">
-          {picks.map((game) => <li key={game.id}>
-            <Link className="catalog-pick" to={`/jogo/${game.id}`}>
-              <GameImage src={game.cover} size="cover_big" alt="" />
-              <span>{game.title}</span>
-            </Link>
-          </li>)}
-        </ul>}
+      <div className="catalog-hero-ranking" aria-busy={loading}>
+        <h2 id="catalog-ranking-title">{ranked ? "Mais jogados no PlayStation" : "Destaques do PlayStation"}</h2>
+        <p className="catalog-ranking-note">
+          {ranked ? <>
+            Horas jogadas nos últimos 7 dias na amostra do <a href={sourceUrl} target="_blank" rel="noreferrer">PS-Timetracker<span className="sr-only"> (abre em nova aba)</span></a>.
+            {" "}{selection === "saved" ? "Última coleta disponível em " : "Coleta de "}<time dateTime={collectedAt}>{new Date(collectedAt).toLocaleDateString("pt-BR")}</time>.
+          </> : loading ? "Carregando a seleção de PS4 e PS5…"
+            : games.length ? `Ranking semanal indisponível. Seleção da IGDB por ${selection === "interest" ? "interesse da semana" : "número de avaliações"}.`
+              : "A seleção de jogos de PS4 e PS5 está temporariamente indisponível."}
+        </p>
+        {(loading || games.length > 0) && <div className="catalog-showcase">
+          {games.length > 0 && <ol className="catalog-picks" role="list" aria-labelledby="catalog-ranking-title">
+            {games.map((game) => {
+              const label = <span>{ranked && `#${game.rank} · `}{game.title}</span>;
+              return <li key={game.id || game.url}>
+                {game.id ? <Link className="catalog-pick" to={`/jogo/${game.id}`}>
+                  <GameImage src={game.cover} size="cover_big" alt="" />{label}
+                </Link> : <a className="catalog-pick" href={game.url} target="_blank" rel="noreferrer">
+                  {label}<span className="sr-only"> (abre em nova aba no PS-Timetracker)</span>
+                </a>}
+              </li>;
+            })}
+          </ol>}
+        </div>}
       </div>
     </section>
   );
@@ -221,7 +236,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
         <span className="result-count">{data && <><strong>{data.catalog.total.toLocaleString("pt-BR")}</strong><span>jogos para descobrir</span></>}</span>
       </Header>
       <main className="catalog-page">
-        {!searching && <CatalogHero data={data} />}
+        {!searching && <CatalogHero ranking={data?.playStation} loading={loading} />}
         <section id="catalogo" className="catalog-discovery" aria-labelledby="catalog-section-title">
           <div className="catalog-heading">
             <div>

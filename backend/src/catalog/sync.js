@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { DAY, getState, setState, transaction, upsertGames } from './catalog.js';
 import { GAME_FIELDS } from './igdb.js';
 import { syncSteam } from './steam.js';
+import { collectPlayStation } from './playstation.js';
 
 const chunks = function* (values, size = 200) {
   for (let i = 0; i < values.length; i += size) yield values.slice(i, i + size);
@@ -154,10 +155,19 @@ export async function syncWeekly(db, query, epoch) {
 export function startScheduler(db, client, hour = 6) {
   let running = false;
   const tick = async () => {
+    if (running) return;
+    const now = new Date();
     const lastAttempt = getState(db, 'lastAttempt');
-    if (running || Date.now() < getState(db, 'retryAfter', 0) || !syncDue(db, new Date(), hour) || (lastAttempt && Date.now() - Date.parse(lastAttempt) < 3600000)) return;
+    const chartAttempt = getState(db, 'playStationAttemptDay');
+    const chartDue = !chartAttempt || (chartAttempt < now.toISOString().slice(0, 10) && now.getUTCHours() >= hour);
+    const catalogDue = client && now.getTime() >= getState(db, 'retryAfter', 0) && syncDue(db, now, hour)
+      && (!lastAttempt || now.getTime() - Date.parse(lastAttempt) >= 3600000);
+    if (!chartDue && !catalogDue) return;
     running = true;
-    try { await synchronize(db, client); }
+    try {
+      if (chartDue) await collectPlayStation(db, now);
+      if (catalogDue) await synchronize(db, client);
+    }
     catch (error) { console.error(`Sincronização adiada: ${error.message}`); }
     finally { running = false; }
   };

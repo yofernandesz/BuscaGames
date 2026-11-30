@@ -18,6 +18,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     const game = { id: 'igdb-1', title: 'Uma aventura extraordinária: a edição definitiva de uma longa jornada', modes: ['Um jogador', 'Multijogador'], genres: ['Aventura', 'RPG'], platforms: ['PC', 'PlayStation 5'], summary: 'Uma descrição de jogo para verificar a quebra de linhas e o acesso aos controles em todas as telas.', priceStatus: 'no_source', cover: '', releaseDate: '2026-01-01' };
     const cover = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#31215b"/><circle cx="100" cy="150" r="64" fill="#34f0e0"/></svg>')}`;
     const games = [{ ...game, cover }, { ...game, id: 'igdb-2', title: 'Outro jogo', cover: 'https://images.igdb.com/cover-unavailable.png' }, { ...game, id: 'igdb-3', title: 'Jogo sem capa' }];
+    const playStation = { games: games.map((entry, index) => ({ ...entry, rank: index + 1 })), selection: 'chart', collectedAt: '2026-11-28T12:00:00Z', sourceUrl: 'https://ps-timetracker.com/statistic/last-7-days' };
     const user = { id: 1, name: 'JogadorComUmNomeExtensoParaValidarQuebrasDeLinha', email: 'jogador.com.endereco.extenso.para.validar.layout@example.com', favorites: ['igdb-1', 'igdb-2', 'igdb-3'], ratings: { 'igdb-1': 5, 'igdb-2': 2 }, commentCount: 1 };
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
@@ -26,7 +27,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       else if (path.endsWith('/comments')) data = { comments: [{ id: 1, userId: 2, author: 'Outro jogador', body: 'Comentário para validar o conteúdo. '.repeat(10), createdAt: '2026-11-03T12:00:00Z', rating: 4 }], own: null, nextCursor: null };
       else if (/\/games\/igdb-/.test(path)) data = games.find(g => path.endsWith(g.id)) || { ...game, id: 'igdb-52189' };
       else data = { games, total: 2, hasMore: false, status: {}, sections: ['weekly', 'trending', 'retro', 'classics', 'new', 'upcoming'].map((id, index) => ({ id, title: ['Interesse da semana', 'Em alta', 'Retrô', 'Clássicos', 'Novidades', 'Próximos lançamentos'][index], games, total: 2, hasMore: false })), catalog: { games, total: 2, hasMore: false } };
-      return route.fulfill({ json: data });
+      return route.fulfill({ json: path === '/api/home' ? { ...data, playStation } : data });
     });
     await page.route('https://images.igdb.com/**', route => route.abort());
     async function inspect(label, screenshot = false) {
@@ -63,6 +64,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       for (const [label, path] of routes) {
         await open(path);
         await inspect(`${label}-${width}`, width === 320 && ['biblioteca', 'perfil'].includes(label));
+        if (label === 'catalogo') {
+          const ranking = page.getByRole('list', { name: 'Mais jogados no PlayStation' });
+          assert.deepEqual(await ranking.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+            games.map(entry => `/jogo/${entry.id}`));
+        }
         if (label === 'catalogo' || label === 'busca') {
           const card = page.locator('.card').first();
           assert.equal(await card.getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);

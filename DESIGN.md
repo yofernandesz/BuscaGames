@@ -253,9 +253,12 @@ A curva é `cubic-bezier(.22, 1, .36, 1)`, sem alterar a geometria do documento.
 Esses movimentos só são habilitados em `prefers-reduced-motion: no-preference`.
 
 O catálogo abre com um convite à descoberta e atalhos para as categorias e
-a Roleta Gamer. Até três capas da seleção atual levam às respectivas fichas;
-o espaço também funciona como composição visual quando o catálogo está
-indisponível. As categorias vêm antes do destaque editorial de GTA VI e
+a Roleta Gamer. A vitrine mostra até três jogos de PS4 ou PS5 e leva às fichas
+do catálogo ou à página da fonte quando a ficha ainda não existe.
+A ordem vem das horas jogadas nos últimos sete dias da amostra do PS-Timetracker.
+A vitrine identifica a data da coleta. Se não houver ranking salvo, mostra os
+destaques de PlayStation da IGDB, com o critério visível. As categorias vêm
+antes do destaque editorial de GTA VI e
 usam duas colunas em telas estreitas, com ícone, título e contagem.
 A busca tem um cabeçalho compacto e mantém os estados de carregamento existentes.
 

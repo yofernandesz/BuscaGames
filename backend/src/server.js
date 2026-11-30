@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { openCatalog, getState, listGames, SECTIONS } from './catalog/catalog.js';
 import { IgdbClient } from './catalog/igdb.js';
 import { startScheduler, synchronize } from './catalog/sync.js';
+import { collectPlayStation, homePlayStation } from './catalog/playstation.js';
 import { enqueueLocalization, localizeGame, localizationHash, startLocalization } from './catalog/localization.js';
 import { enqueuePrice, startPrices } from './catalog/prices.js';
 import { communityHandler } from './community/community.js';
@@ -50,6 +51,7 @@ export function createApp(db, configured = false, accountEmail) {
           data = {
             sections: SECTIONS.map((section) => ({ ...section, ...listGames(db, { section: section.id, limit: 6 }) })),
             catalog: listGames(db),
+            playStation: homePlayStation(db),
             status: { configured, lastSuccess, stale: !lastSuccess || Date.now() - Date.parse(lastSuccess) > 36 * 3600000,
               syncing: Boolean(db.prepare('SELECT 1 FROM lease WHERE expires > ?').get(Date.now())),
               degraded: Boolean(getState(db, 'lastError') || getState(db, 'weeklyLastError')),
@@ -94,12 +96,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv.includes('--sync')) {
     try {
       if (!configured) throw new Error('Configure IGDB_CLIENT_ID e IGDB_CLIENT_SECRET');
+      await collectPlayStation(db);
       await synchronize(db, client);
     } catch (error) { console.error(error.message); process.exitCode = 1; }
     finally { db.close(); }
   } else {
     const app = createApp(db, configured);
-    const stop = configured ? startScheduler(db, client, hour) : () => {};
+    const stop = startScheduler(db, configured ? client : null, hour);
     // Prewarm every home shelf independently of visits, without re-fetching fresh entries.
     for (const section of ['', ...SECTIONS.map((item) => item.id)]) {
       for (const game of listGames(db, { section, limit: 6 }).games) {
