@@ -20,7 +20,7 @@ cleanup() {
   if (( status != 0 )); then
     if [[ $compose_started == true ]]; then
       "${compose[@]}" ps -a > "$output/compose-falha.txt" 2>&1 || true
-      "${compose[@]}" logs --no-color prometheus cadvisor >> "$output/compose-falha.txt" 2>&1 || true
+      "${compose[@]}" logs --no-color grafana prometheus cadvisor >> "$output/compose-falha.txt" 2>&1 || true
     fi
     if [[ $cluster_created == true ]]; then
       "${ns[@]}" get pods,pvc,events -o wide > "$output/kubernetes-falha.txt" 2>&1 || true

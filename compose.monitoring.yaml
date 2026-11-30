@@ -34,6 +34,11 @@ services:
       GF_ANALYTICS_REPORTING_ENABLED: "false"
     ports:
       - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: [CMD, wget, -qO, /dev/null, http://127.0.0.1:3000/api/health]
+      interval: 5s
+      timeout: 3s
+      retries: 12
     volumes:
       - ./deploy/grafana/datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
       - ./deploy/grafana/provider.yml:/etc/grafana/provisioning/dashboards/buscagames.yml:ro

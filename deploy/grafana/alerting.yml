@@ -22,7 +22,7 @@ groups:
   - orgId: 1
     name: BuscaGames API
     folder: BuscaGames
-    interval: 15s
+    interval: 10s
     rules:
       - uid: api-indisponivel
         title: API indisponível
