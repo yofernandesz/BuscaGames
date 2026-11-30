@@ -110,6 +110,9 @@ o volume persistente e a execução no Codespaces. O arquivo
 [compose.ci.yaml](compose.ci.yaml) complementa [compose.yaml](compose.yaml)
 para executar lint, testes do React e verificações HTTP no CI.
 
+O [guia de deploy e observabilidade](docs/OBSERVABILIDADE.md) explica o deployment
+no Kubernetes, o monitoramento com Prometheus e Grafana e como baixar as evidências do GitHub Actions.
+
 ## Acesso administrativo
 
 Cadastre uma conta com Google ou com e-mail e senha, confirme que ela pertence à pessoa autorizada e conceda o acesso no servidor:

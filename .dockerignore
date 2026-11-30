@@ -19,6 +19,8 @@
 !backend/src/**
 !backend/test/
 !backend/test/**
+!backend/test-support/
+!backend/test-support/**
 !shared/
 !shared/**
 

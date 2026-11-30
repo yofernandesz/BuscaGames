@@ -10,15 +10,26 @@ import { enqueueLocalization, localizeGame, localizationHash, startLocalization 
 import { enqueuePrice, startPrices } from './catalog/prices.js';
 import { communityHandler } from './community/community.js';
 import { startNotificationEmails } from './community/notifications.js';
+import { httpMetrics } from './metrics.js';
 
 export function createApp(db, configured = false, accountEmail) {
   // Catalog traffic is served from SQLite and a bounded response cache.
   const cache = new Map();
   let priceRevision = 0;
   const handleCommunity = communityHandler(db, accountEmail);
+  const metrics = httpMetrics();
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
+      if (url.pathname === '/metrics') {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(405, { Allow: 'GET, HEAD' });
+          return res.end();
+        }
+        res.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end(req.method === 'HEAD' ? undefined : metrics.render());
+      }
+      if (url.pathname !== '/api/health') metrics.observe(res);
       if (await handleCommunity(req, res, url)) return;
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end();

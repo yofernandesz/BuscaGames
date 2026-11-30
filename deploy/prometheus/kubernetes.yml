@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: buscagames-api
+    static_configs:
+      - targets: ["api:3001"]
+
+  - job_name: containers
+    scheme: https
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    authorization:
+      credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    kubernetes_sd_configs:
+      - role: node
+    relabel_configs:
+      - target_label: __address__
+        replacement: kubernetes.default.svc:443
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: __metrics_path__
+        replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: instance
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: container_cpu_usage_seconds_total|container_memory_working_set_bytes
+        action: keep
+      - source_labels: [namespace, container]
+        regex: buscagames;([^;]+)
+        target_label: workload
+      - source_labels: [workload]
+        regex: .+
+        action: keep

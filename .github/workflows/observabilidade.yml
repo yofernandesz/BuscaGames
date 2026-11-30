@@ -1,0 +1,43 @@
+name: Infraestrutura e observabilidade
+
+on:
+  push:
+    branches: [main, "codex/observabilidade"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar kind e navegador
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/kind" https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64
+          chmod +x "$RUNNER_TEMP/kind"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          npm install --prefix "$RUNNER_TEMP/evidence-tools" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/evidence-tools/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Provisionar, verificar e registrar evidências
+        env:
+          NODE_PATH: ${{ runner.temp }}/evidence-tools/node_modules
+        run: bash deploy/evidence/run.sh
+
+      - name: Publicar capturas e diagnósticos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-observabilidade
+          path: .deploy/evidencias/
+          if-no-files-found: warn

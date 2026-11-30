@@ -19,6 +19,7 @@ services:
       - app
 
   api:
+    image: buscagames-api:1.0
     build:
       context: .
       dockerfile: backend/Dockerfile

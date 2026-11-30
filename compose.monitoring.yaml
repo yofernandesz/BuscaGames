@@ -1,0 +1,48 @@
+services:
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.60.4
+    privileged: true
+    cgroup: host
+    command: ["--docker_only=true"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    restart: unless-stopped
+    networks: [app]
+
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=768MB
+    volumes:
+      - ./deploy/prometheus/compose.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+    networks: [app]
+
+  grafana:
+    image: grafana/grafana:12.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Defina GRAFANA_ADMIN_PASSWORD}
+      GRAFANA_ALERT_WEBHOOK_URL: ${GRAFANA_ALERT_WEBHOOK_URL:?Defina GRAFANA_ALERT_WEBHOOK_URL}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./deploy/grafana/datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - ./deploy/grafana/provider.yml:/etc/grafana/provisioning/dashboards/buscagames.yml:ro
+      - ./deploy/grafana/alerting.yml:/etc/grafana/provisioning/alerting/buscagames.yml:ro
+      - ./deploy/grafana/dashboard.json:/var/lib/grafana/dashboards/buscagames.json:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+    networks: [app]
+
+volumes:
+  prometheus-data:
+  grafana-data:

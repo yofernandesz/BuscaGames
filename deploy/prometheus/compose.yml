@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: buscagames-api
+    static_configs:
+      - targets: ["api:3001"]
+
+  - job_name: containers
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: container_cpu_usage_seconds_total|container_memory_working_set_bytes
+        action: keep
+      - source_labels: [container_label_com_docker_compose_project, container_label_com_docker_compose_service]
+        regex: buscagames;(.+)
+        target_label: workload
+      - source_labels: [workload]
+        regex: .+
+        action: keep

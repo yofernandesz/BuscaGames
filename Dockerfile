@@ -18,9 +18,12 @@ COPY backend/ /backend/
 # Etapa 2: Alpine + Nginx sem privilégios de root para servir arquivos estáticos.
 # Node, npm, node_modules e código-fonte ficam fora da imagem final.
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 USER nginx
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
+    NGINX_ENVSUBST_FILTER="^(NGINX_LOCAL_RESOLVERS|BUSCAGAMES_API_HOST)$" \
+    BUSCAGAMES_API_HOST=api
 
 # EXPOSE documenta a porta; a publicação é feita com docker run -p 8080:8080.
 EXPOSE 8080
