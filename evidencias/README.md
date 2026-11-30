@@ -7,6 +7,7 @@
 | [resultados](resultados/) | Resultados estruturados dos testes de navegador |
 | [relatorios](relatorios/) | Descrição dos fluxos verificados e limitações |
 | [docker](docker/) | Comprovações das atividades Docker, Compose e Codespaces |
+| [observabilidade](observabilidade/) | Dashboard do Grafana, cluster Kubernetes, deployments e recebimento do alerta |
 
 Os scripts executáveis ficam em [tests/e2e](../tests/e2e/README.md).
 Os guias das atividades ficam em [Docker](../docs/DOCKER.md) e
