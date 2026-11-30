@@ -139,7 +139,6 @@ retry 20 metric 'sum(rate(container_cpu_usage_seconds_total{job="containers",wor
 retry 20 metric 'sum(container_memory_working_set_bytes{job="containers",workload="api"})'
 retry 20 metric 'sum(buscagames_http_requests_total{status_class="2xx"})'
 node deploy/evidence/screenshots.cjs "$output" dashboard
-node deploy/evidence/screenshots.cjs "$output" kubernetes
 
 # Interrompe apenas a API do cluster descartável para provar a entrega do alerta.
 "${ns[@]}" scale deployment/api --replicas=0
@@ -149,6 +148,6 @@ alert_received() {
 }
 retry 60 alert_received
 "${ns[@]}" logs pod/webhook | tee "$output/webhook.txt"
-node deploy/evidence/screenshots.cjs "$output" alert
+node deploy/evidence/screenshots.cjs "$output" evidence
 "${ns[@]}" scale deployment/api --replicas=1
 "${ns[@]}" rollout status deployment/api --timeout=180s

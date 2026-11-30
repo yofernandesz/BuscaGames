@@ -6,8 +6,13 @@ async function capture(output, mode) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1600, height: 1050 } });
   try {
-    if (mode === 'kubernetes') {
-      for (const [name, title] of [['cluster', 'Cluster Kubernetes'], ['deployment', 'Deployment BuscaGames']]) {
+    if (mode === 'evidence') {
+      const captures = [
+        ['cluster', 'Cluster Kubernetes'],
+        ['deployment', 'Deployment BuscaGames'],
+        ['webhook', 'Alerta do Grafana recebido pelo webhook'],
+      ];
+      for (const [name, title] of captures) {
         const commandOutput = await readFile(join(output, name + '.txt'), 'utf8');
         await page.setContent(`<meta charset="utf-8"><title>${title}</title>
           <style>body{margin:40px;background:#151a22;color:#edf1f7;font:18px system-ui}
@@ -25,16 +30,10 @@ async function capture(output, mode) {
     await page.getByRole('button', { name: 'Log in' }).click();
     await page.waitForURL(url => !url.pathname.startsWith('/login'));
 
-    if (mode === 'dashboard') {
-      await page.goto('http://127.0.0.1:3000/d/buscagames/buscagames-operacao?from=now-2m&to=now');
-      await page.getByText('CPU por serviço', { exact: true }).waitFor();
-      await page.getByText('Disponível', { exact: true }).first().waitFor();
-      await page.screenshot({ path: join(output, 'grafana-dashboard.png'), fullPage: true });
-    } else {
-      await page.goto('http://127.0.0.1:3000/alerting/list');
-      await page.getByText('API indisponível', { exact: true }).first().waitFor();
-      await page.screenshot({ path: join(output, 'grafana-alerta.png'), fullPage: true });
-    }
+    await page.goto('http://127.0.0.1:3000/d/buscagames/buscagames-operacao?from=now-2m&to=now');
+    await page.getByText('CPU por serviço', { exact: true }).waitFor();
+    await page.getByText('Disponível', { exact: true }).first().waitFor();
+    await page.screenshot({ path: join(output, 'grafana-dashboard.png'), fullPage: true });
   } finally {
     await browser.close();
   }
