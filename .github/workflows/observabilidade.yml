@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -41,3 +41,14 @@ jobs:
           name: evidencias-observabilidade
           path: .deploy/evidencias/
           if-no-files-found: warn
+          include-hidden-files: true
+
+      - name: Exportar imagens verificadas
+        run: docker image save buscagames:1.0 buscagames-api:1.0 | gzip -1 > buscagames-imagens.tar.gz
+
+      - name: Publicar pacote das imagens Docker
+        uses: actions/upload-artifact@v4
+        with:
+          name: buscagames-imagens-docker
+          path: buscagames-imagens.tar.gz
+          compression-level: 0

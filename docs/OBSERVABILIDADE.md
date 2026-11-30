@@ -55,4 +55,6 @@ O Prometheus coleta o endpoint interno `/metrics` da API a cada 10 segundos. O G
 
 O workflow [Infraestrutura e observabilidade](../.github/workflows/observabilidade.yml) monta o Compose, verifica as métricas do cAdvisor e sobe um cluster kind descartável. Ele gera tráfego, registra o dashboard com dados reais, salva os estados do cluster e dos deployments e interrompe a API do cluster de teste para confirmar que o webhook recebeu o alerta. O artefato `evidencias-observabilidade` reúne os PNGs, as saídas de `kubectl` e o log do webhook.
 
+O artefato `buscagames-imagens-docker` contém as duas imagens verificadas. Extraia o ZIP do GitHub Actions e carregue `buscagames-imagens.tar.gz` com `docker load -i buscagames-imagens.tar.gz`.
+
 Para repetir em um ambiente descartável com Docker Engine Linux, kind, kubectl, jq e Playwright já instalados, execute `bash deploy/evidence/run.sh` na raiz. O script usa as portas locais 3000, 8080 e 9090 e remove os recursos de teste ao terminar.
