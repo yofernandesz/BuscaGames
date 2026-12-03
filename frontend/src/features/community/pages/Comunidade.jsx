@@ -58,15 +58,21 @@ function FollowButton({ profile, onChange }) {
   </div>;
 }
 
-function PlayerList({ query, onFollowChange }) {
+function PlayerList({ query, onFollowChange, directory = false }) {
   const { user } = useGames();
+  const NameHeading = directory ? 'h3' : 'h2';
   return <QueryState query={query} empty={query.data?.users.length === 0 ? 'Encontre jogadores na comunidade ou experimente outro nome.' : ''}>
     <div className="community-players">{query.data?.users.map(player => <article className="community-player" key={player.id}>
       <Link className="community-player-link" to={`/perfil/${player.id}`}>
-        <span className="community-avatar"><Avatar src={player.avatarUrl}><span aria-hidden="true">◇</span></Avatar></span>
-        <div><h2>{player.name}<ReviewBadge reviewed={player.reviewed} /></h2><span>{player.favoriteCount} favoritos · {player.ratingCount} avaliados</span></div>
+        <span className="community-avatar"><Avatar src={player.avatarUrl}><span aria-hidden="true">{directory ? Array.from(player.name.trim())[0]?.toLocaleUpperCase('pt-BR') : '◇'}</span></Avatar></span>
+        <div><NameHeading>{player.name}<ReviewBadge reviewed={player.reviewed} /></NameHeading>{!directory && <span>{player.favoriteCount} favoritos · {player.ratingCount} avaliados</span>}</div>
+        {directory && <span className="directory-profile-arrow" aria-hidden="true">↗</span>}
       </Link>
-      <p>{player.followerCount} seguidores</p>
+      {directory ? <dl className="directory-stats">
+        <div><dt>Favoritos</dt><dd>{player.favoriteCount}</dd></div>
+        <div><dt>Avaliados</dt><dd>{player.ratingCount}</dd></div>
+        <div><dt>Seguidores</dt><dd>{player.followerCount}</dd></div>
+      </dl> : <p>{player.followerCount} seguidores</p>}
       <FollowButton key={user?.id || 0} profile={player} onChange={next => { query.update(data => ({ ...data, users: data.users.map(item => item.id === next.id ? next : item) })); onFollowChange?.(); }} />
     </article>)}</div>
   </QueryState>;
@@ -81,15 +87,21 @@ export default function Comunidade() {
   const query = useCommunityQuery(`/api/users?${new URLSearchParams({ q, page })}`);
   useEffect(() => { input.current.value = q; }, [q]);
   useEffect(() => { document.title = 'Comunidade — BuscaGames'; heading.current?.focus({ preventScroll: true }); }, []);
-  return <><Header /><main className="community-page">
-    <div className="community-heading page-masthead"><p className="catalog-eyebrow">Busca de jogadores</p><h1 ref={heading} tabIndex={-1}>Comunidade<span>.</span></h1><p>Encontre jogadores, visite suas bibliotecas e acompanhe quem joga como você.</p></div>
-    <form className="community-search" role="search" noValidate onSubmit={event => { event.preventDefault(); setParams(input.current.value.trim() ? { q: input.current.value.trim() } : {}); }}>
-      <label htmlFor="player-search">Buscar jogadores por nome</label>
-      <div><input ref={input} id="player-search" type="search" maxLength={120} defaultValue={q} placeholder="Nome do jogador" onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); }} />
-        <button type="button" className="btn-ghost community-search-clear" aria-label="Limpar busca de jogadores" onClick={() => { input.current.value = ''; setParams({}); input.current.focus(); }}>×</button>
-        <button className="btn-details">Buscar</button></div>
-    </form>
-    <PlayerList query={query} />
+  return <><Header /><main className="community-page community-directory">
+    <header className="directory-masthead">
+      <div className="community-heading"><p className="catalog-eyebrow">BuscaGames / Jogadores</p><h1 ref={heading} tabIndex={-1}>Comunidade<span>.</span></h1><p>Encontre jogadores, visite suas bibliotecas e acompanhe quem joga como você.</p></div>
+      <form className="community-search" role="search" noValidate onSubmit={event => { event.preventDefault(); setParams(input.current.value.trim() ? { q: input.current.value.trim() } : {}); }}>
+        <label htmlFor="player-search">Buscar jogadores por nome</label>
+        <div><input ref={input} id="player-search" type="search" maxLength={120} defaultValue={q} placeholder="Nome do jogador" onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); }} />
+          <button type="button" className="btn-ghost community-search-clear" aria-label="Limpar busca de jogadores" onClick={() => { input.current.value = ''; setParams({}); input.current.focus(); }}>×</button>
+          <button className="btn-details">Buscar</button></div>
+      </form>
+    </header>
+    <div className="directory-results">
+      <h2>{q ? 'Resultados da busca' : 'Explore os jogadores'}</h2>
+      {!query.loading && !query.error && query.data && <span role="status">{query.data.total.toLocaleString('pt-BR')} {query.data.total === 1 ? 'perfil' : 'perfis'}</span>}
+    </div>
+    <PlayerList query={query} directory />
     {!query.loading && !query.error && <Pagination data={query.data} onPage={value => setParams({ ...(q ? { q } : {}), page: String(value) })} />}
   </main></>;
 }
