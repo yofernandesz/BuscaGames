@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { label, localizeGame } from './localization.js';
-import { enqueuePrice, steamRetryAt } from './prices.js';
+import { enqueuePriceIds, needsPriceRefresh, steamRetryAt } from './prices.js';
 import { initializeCommunity } from '../community/community.js';
 
 export const DAY = 86400;
@@ -51,6 +51,10 @@ export function openCatalog(path) {
     CREATE INDEX IF NOT EXISTS games_rating ON games(rating DESC);
     CREATE INDEX IF NOT EXISTS games_rating_count ON games(rating_count DESC, id);
     CREATE INDEX IF NOT EXISTS games_release_recent ON games(released DESC, id);
+    CREATE INDEX IF NOT EXISTS games_retro_order ON games(rating_count DESC, id, released)
+      WHERE retro=1 OR released < 978307200;
+    CREATE INDEX IF NOT EXISTS games_classics_order ON games(rating DESC, rating_count DESC, id, released)
+      WHERE rating >= 80 AND rating_count >= 50;
     CREATE INDEX IF NOT EXISTS games_search ON games(search);
     CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS popularity (
@@ -166,7 +170,7 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
       AND EXISTS (SELECT 1 FROM json_each(g.data, '$.genres') AS genre WHERE genre.value = ?)`;
     params.push(normalize(genre), genre);
   }
-  const total = db.prepare(`SELECT COUNT(*) AS count FROM ${from} WHERE ${where}`).get(...params).count;
+  const total = db.prepare(`SELECT COUNT(*) AS count FROM ${from}${where === '1=1' ? '' : ' WHERE ' + where}`).get(...params).count;
   const rows = db.prepare(`SELECT g.data${extra} FROM ${from} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)
     .all(...params, limit, (page - 1) * limit);
   const games = rows.map((row) => JSON.parse(row.data));
@@ -179,13 +183,13 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
   const attempts = metadata('localization_attempts');
   const prices = metadata('game_prices');
   const retryAt = steamRetryAt(db);
+  enqueuePriceIds(db, games.filter((game) => needsPriceRefresh(game, prices.get(game.sourceId))).map((game) => game.sourceId));
   return { games: rows.map(({ score, samples, calculated }, index) => {
     const original = games[index];
     const saved = prices.get(original.sourceId) || null;
     const game = localizeGame(db, original, {
       extra: localized.get(original.sourceId), attempt: attempts.get(original.sourceId), saved, retryAt,
     });
-    enqueuePrice(db, game, 0, saved);
     // Lists omit long descriptions and galleries; details are read on demand.
     delete game.description; delete game.images; delete game.releaseDates; delete game.websites;
     return { ...game, metric: score === undefined ? null : { value: score, samples, kind: section, ...(['trending', 'weekly'].includes(section) ? { source: section === 'weekly' ? 'IGDB' : 'Steam via IGDB', measuredAt: new Date(calculated * 1000).toISOString(), stale: now - calculated > 2 * DAY } : {}) } };

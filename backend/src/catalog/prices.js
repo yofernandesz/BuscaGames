@@ -54,15 +54,24 @@ async function requestSteamApp(db, appId, language, fetcher) {
   return (await response.json())[appId];
 }
 
-export function enqueuePrice(db, game, priority = 0, saved) {
+export function needsPriceRefresh(game, saved) {
   const appId = steamAppId(game);
-  if (!appId) return;
-  if (saved === undefined) saved = db.prepare('SELECT * FROM game_prices WHERE game_id=?').get(game.sourceId);
+  if (!appId) return false;
   const maxAge = saved?.status === 'unavailable' ? 24 * 3600000 : MAX_AGE;
-  if (saved?.app_id === appId && saved.status !== 'error' && Date.now() - Date.parse(saved.checked_at) < maxAge) return;
-  db.prepare(`INSERT INTO price_queue (game_id, requested, priority) VALUES (?, ?, ?)
+  return !(saved?.app_id === appId && saved.status !== 'error' && Date.now() - Date.parse(saved.checked_at) < maxAge);
+}
+
+export function enqueuePriceIds(db, ids, priority = 0) {
+  if (!ids.length) return;
+  db.prepare(`INSERT INTO price_queue (game_id, requested, priority)
+    SELECT value, ?, ? FROM json_each(?) WHERE true
     ON CONFLICT(game_id) DO UPDATE SET priority=excluded.priority WHERE excluded.priority > price_queue.priority`)
-    .run(game.sourceId, new Date().toISOString(), priority);
+    .run(new Date().toISOString(), priority, JSON.stringify(ids));
+}
+
+export function enqueuePrice(db, game, priority = 0) {
+  const saved = db.prepare('SELECT * FROM game_prices WHERE game_id=?').get(game.sourceId);
+  if (needsPriceRefresh(game, saved)) enqueuePriceIds(db, [game.sourceId], priority);
 }
 
 function invalidatePrices(db) {

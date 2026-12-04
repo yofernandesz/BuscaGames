@@ -29,7 +29,8 @@ export function useCatalog(path) {
         nextRefresh = setTimeout(refresh, 60000);
       }
     });
-    const timeout = setTimeout(refresh, path.includes("q=") ? 300 : 0);
+    const query = new URL(path, window.location.origin).searchParams.get("q");
+    const timeout = setTimeout(refresh, query?.trim() ? 150 : 0);
     return () => { controller.abort(); clearTimeout(timeout); clearTimeout(nextRefresh); };
   }, [path, rememberGames]);
   return result.path === path ? { ...result, loading: false } : { data: null, error: "", loading: true };

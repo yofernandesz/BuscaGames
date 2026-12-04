@@ -18,9 +18,15 @@ test('batched list metadata matches individual reads with a fixed number of SELE
       .run(1, localizationHash(games[0]), 'Traduzido', 'Requisitos', 'Steam', new Date().toISOString());
     db.prepare('INSERT INTO localization_attempts VALUES (?, ?, ?)').run(3, 'quota', '2099-01-01');
     let selects = 0;
-    const counted = { prepare(sql) { if (sql.startsWith('SELECT')) selects++; return db.prepare(sql); } };
+    let queueInserts = 0;
+    const counted = { prepare(sql) {
+      if (sql.startsWith('SELECT')) selects++;
+      if (sql.startsWith('INSERT INTO price_queue')) queueInserts++;
+      return db.prepare(sql);
+    } };
     const result = listGames(counted, { limit: 48 });
     assert.equal(selects, 6);
+    assert.equal(queueInserts, 1);
     assert.deepEqual(result.games, games.map((game) => {
       const localized = localizeGame(db, game);
       for (const key of ['description', 'images', 'releaseDates', 'websites']) delete localized[key];
