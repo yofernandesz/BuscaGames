@@ -12,6 +12,7 @@ import EmptyState from '../../../components/ui/EmptyState';
 import GameImage from '../../games/components/GameImage';
 import { communityApi } from '../../../lib/communityApi';
 import { useGames } from '../../games/hooks/useGames';
+import { TopFiveSection } from '../../topFive/TopFive';
 import '../styles/community.css';
 import '../../games/styles/library.css';
 
@@ -145,6 +146,7 @@ function PublicProfile({ id }) {
           <ProfileBackground src={profile.backgroundUrl} />
         </section>
         {user?.id === profile.id && <p className="community-note">Este é o seu perfil público. Nome, foto, plano de fundo, favoritos, notas e conexões podem ser vistos por outras pessoas. <Link to="/perfil">Editar meu perfil</Link> · <Link to="/biblioteca">Editar minha biblioteca</Link></p>}
+        {Array.isArray(profile.topFive) && <TopFiveSection games={profile.topFive} own={user?.id === profile.id} />}
         <nav className="community-tabs" aria-label="Conteúdo do perfil">
           {[['library', 'Biblioteca'], ['followers', `Seguidores (${profile.followerCount})`], ['following', `Seguindo (${profile.followingCount})`], ['likes', 'Curtidas recebidas'], ['comments', 'Comentários']].map(([value, label]) => <Link key={value} aria-current={tab === value ? 'page' : undefined} to={value === 'library' ? '?' : `?aba=${value}`}>{label}</Link>)}
         </nav>

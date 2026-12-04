@@ -1,3 +1,5 @@
+import { readTopFive } from './topFive.js';
+
 export function initializeSocial(db) {
   db.function('player_search', { deterministic: true }, value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
   db.exec(`CREATE TABLE IF NOT EXISTS user_follows (
@@ -36,7 +38,8 @@ export async function handleSocial(db, req, url, { userId, readBody, requireActi
   if (route && (!Number.isSafeInteger(target) || !db.prepare('SELECT 1 FROM users WHERE id=?').get(target))) fail(404, 'Jogador não encontrado.');
   if (req.method === 'GET' && !like && route?.[2] !== 'follow') {
     if (route && !route[2]) {
-      send(200, { profile: db.prepare(`${publicSelect} WHERE u.id=?`).get(userId || 0, target) });
+      const profile = db.prepare(`${publicSelect} WHERE u.id=?`).get(userId || 0, target);
+      send(200, { profile: { ...profile, topFive: readTopFive(db, target) } });
       return true;
     }
     const page = Number(url.searchParams.get('page') || 1);

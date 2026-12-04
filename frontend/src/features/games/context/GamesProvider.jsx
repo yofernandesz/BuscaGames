@@ -39,6 +39,11 @@ export function GamesProvider({ children }) {
     setAccountLoading(false);
     setRevision((value) => value + 1);
   }, []);
+  const finishTopFive = useCallback((id) => {
+    if (sessionUserId.current !== id) return;
+    accountGeneration.current++;
+    setUser(current => current?.id === id ? { ...current, topFivePending: false } : current);
+  }, []);
   const [remote, setRemote] = useState({});
   const [localRatings] = useState(() => {
     const stored = readStored("buscagames:ratings", null);
@@ -89,8 +94,8 @@ export function GamesProvider({ children }) {
   const toggleFavorite = useCallback((id) => savePersonal(id, 'favorite', { favorite: !favorites.includes(id) }), [favorites, savePersonal]);
 
   const value = useMemo(
-    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin }),
-    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin]
+    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin }),
+    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin]
   );
 
   return <GamesContext.Provider value={value}>{accountError && <div className="catalog-note" role="alert">{accountError} <button className="btn-ghost" onClick={refreshAccount}>Consultar conta novamente</button></div>}{children}<LoginDialog /></GamesContext.Provider>;

@@ -71,6 +71,7 @@ test('auth: favorites ownership, Google PKCE/state, replay, linking and callback
     const googleUser = (await request('/api/auth/me', 'GET', undefined, googleCookie)).data.user;
     assert.equal(googleUser.googleLinked, true);
     assert.equal(googleUser.emailVerified, true);
+    assert.equal(googleUser.topFivePending, true);
     assert.equal((await request('/api/auth/forgot-password', 'POST', { email: identity.email })).status, 202);
     assert.equal(mailbox.token(identity.email), undefined);
     assert.equal(googleUser.avatarUrl, identity.picture);

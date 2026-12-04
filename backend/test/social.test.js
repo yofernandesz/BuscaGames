@@ -37,7 +37,7 @@ test('public profiles, follows and likes: privacy, ownership, pagination, valida
     const publicProfile = await request('/api/users/2');
     assert.equal(publicProfile.cache, 'no-store');
     assert.equal(publicProfile.data.profile.averageRating, 4);
-    assert.deepEqual(Object.keys(publicProfile.data.profile).sort(), ['id', 'name', 'avatarUrl', 'backgroundUrl', 'reviewed', 'favoriteCount', 'ratingCount', 'averageRating', 'followerCount', 'followingCount', 'commentCount', 'receivedLikeCount', 'isFollowing'].sort());
+    assert.deepEqual(Object.keys(publicProfile.data.profile).sort(), ['id', 'name', 'avatarUrl', 'backgroundUrl', 'reviewed', 'favoriteCount', 'ratingCount', 'averageRating', 'followerCount', 'followingCount', 'commentCount', 'receivedLikeCount', 'isFollowing', 'topFive'].sort());
     assert.doesNotMatch(JSON.stringify(listing.data), /private\d|secret|email|password|salt|googleLinked/);
     const library = (await request('/api/users/2/library')).data;
     assert.equal(library.total, 14); assert.equal(library.games.length, 12);

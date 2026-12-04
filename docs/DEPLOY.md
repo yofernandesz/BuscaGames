@@ -175,3 +175,32 @@ investigação da instância e do volume EBS.
 - [Discos persistentes do Render](https://render.com/docs/disks)
 - [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
 - [AWS: condições do plano gratuito](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
+
+## Publicação do Meu Top 5
+
+A Vercel publica o frontend a partir de `main`. A API que atende ao rewrite de
+`/api` é um deploy separado na VM. Após o push, atualize a API para o mesmo
+commit. Em uma instalação com `compose.vm.yaml`, use o procedimento da seção 2
+e mantenha o volume Docker atual. Se a VM usar outro checkout ou unidade de
+serviço, aplique o commit no checkout de produção e reinicie a API existente.
+
+Antes de subir a versão nova, registre o commit e a imagem da API em execução.
+Faça um backup consistente do SQLite pela API de backup do SQLite ou pare a API
+e copie integralmente o volume para um destino separado e protegido. Verifique
+se a cópia abre e retorna `ok` em `PRAGMA integrity_check`.
+
+Ao iniciar a API, a migração cria `user_top_five` e
+`top_five_onboarding` em uma transação idempotente. A migração preserva os
+registros existentes. Somente contas criadas pela versão nova ganham onboarding.
+
+Depois do deploy, valide `GET /api/health` e, pelo domínio da Vercel, confira
+`GET /api/auth/top-5` sem sessão. A rota deve responder `401` com JSON. Em
+`GET /api/users/:id`, verifique a presença de `profile.topFive` e confira o
+perfil público de uma conta de teste. O frontend exibe a edição para o dono
+quando a API informa suporte ao recurso.
+
+Se precisar reverter, republice o frontend e a imagem anterior da API,
+mantendo o volume e as duas tabelas novas. O código anterior ignora essas
+tabelas. Isso preserva seleções feitas depois do deploy para uma retomada futura.
+Reserve a restauração do backup para corrupção confirmada, após fazer uma nova
+cópia do volume atual e avaliar as gravações posteriores ao backup.

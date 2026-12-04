@@ -64,7 +64,8 @@ export function createApp(db, configured = false, accountEmail) {
           if (!Number.isSafeInteger(page) || page < 1 || page > 100000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 48 || query.length > 120 || genre.length > 120 || (section && !SECTIONS.some((s) => s.id === section))) {
             res.writeHead(400); return res.end('Parâmetros inválidos');
           }
-          data = listGames(db, { page, limit, section, query, genre });
+          const nameOnly = url.searchParams.get('nameOnly') === '1';
+          data = listGames(db, { page, limit, section, query, genre, nameOnly });
         } else if (detailGame) {
           data = localizeGame(db, detailGame);
         }

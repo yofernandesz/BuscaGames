@@ -9,6 +9,7 @@ import { useCommunityQuery } from "../../../hooks/useCommunityQuery";
 import ProfilePhotoEditor from "../components/ProfilePhotoEditor";
 import ProfileBackground from "../../../components/ui/ProfileBackground";
 import Header from "../../../components/layout/Header";
+import { OwnTopFive } from "../../topFive/TopFive";
 import { useGames } from "../../games/hooks/useGames";
 import "../styles/profile.css";
 
@@ -75,6 +76,8 @@ export default function Perfil({ onCookieSettings }) {
           {user && <Link className="btn-ghost" to="/comunidade">Explorar comunidade <span aria-hidden="true">↗</span></Link>}
         </div>
       </section>
+
+      {user && <OwnTopFive key={user.id} />}
 
       <section className="profile-collection" aria-labelledby="collection-title">
         <div className="profile-section-heading"><h2 id="collection-title">Sua marca no catálogo</h2><span>{user ? "Favoritos e avaliações da conta" : "Registros antigos deste navegador"}</span></div>

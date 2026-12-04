@@ -15,6 +15,7 @@ somente na verificação e não é dependência da aplicação.
 | `node tests/e2e/skeleton-browser.cjs` | Skeletons em nove rotas, desktop/mobile, falhas e movimento reduzido |
 | `node tests/e2e/admin-browser.mjs` | Login e operações administrativas |
 | `node tests/e2e/admin-responsive.mjs` | Dez seções, 16 viewports, dados extensos, menu, login, diálogo e erro; coleta evidências sem reprovar automaticamente cortes internos |
+| `node tests/e2e/top-five-browser.cjs` | Cadastro verificado, Top 5, avaliação, edição, falhas e seis larguras |
 | `node tests/e2e/community-browser.cjs` | Perfis públicos, seguidores e curtidas |
 | `node tests/e2e/replies-browser.cjs` | Respostas, limites, falha de envio, teclado e mobile |
 | `node tests/e2e/cookies-session-browser.cjs` | Cookies e estado da sessão |

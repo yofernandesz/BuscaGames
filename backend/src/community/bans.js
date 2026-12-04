@@ -19,10 +19,12 @@ export function isBanned(db, email, subject) {
 
 export function insertUser(db, name, email, passwordHash, salt) {
   // Never reuse a banned profile's public ID, even if it was the newest account.
-  return Number(db.prepare(`INSERT INTO users(id,name,email,password_hash,salt)
+  const id = Number(db.prepare(`INSERT INTO users(id,name,email,password_hash,salt)
     VALUES (MAX(COALESCE((SELECT MAX(id) FROM users),0),
                 COALESCE((SELECT MAX(user_id) FROM banned_users),0))+1,?,?,?,?)`)
     .run(name, email, passwordHash, salt).lastInsertRowid);
+  db.prepare('INSERT INTO top_five_onboarding(user_id) VALUES (?)').run(id);
+  return id;
 }
 
 export function banUser(db, id, adminId, session, fail) {

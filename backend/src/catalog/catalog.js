@@ -40,6 +40,7 @@ function mapGame(raw) {
 export function openCatalog(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
+  db.function('catalog_search', { deterministic: true }, normalize);
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
     CREATE TABLE IF NOT EXISTS games (
       id INTEGER PRIMARY KEY, title TEXT NOT NULL, search TEXT NOT NULL,
@@ -119,7 +120,7 @@ export const SECTIONS = [
   { id: 'upcoming', title: 'Próximos lançamentos', description: 'Primeiro lançamento previsto nos próximos 365 dias. Datas sujeitas a alteração.' },
 ];
 
-export function listGames(db, { section = '', query = '', genre = '', page = 1, limit = 12 } = {}, now = Math.floor(Date.now() / 1000)) {
+export function listGames(db, { section = '', query = '', genre = '', nameOnly = false, page = 1, limit = 12 } = {}, now = Math.floor(Date.now() / 1000)) {
   let from = 'games g';
   let where = '1=1';
   let order = 'g.rating_count DESC, g.id';
@@ -155,6 +156,10 @@ export function listGames(db, { section = '', query = '', genre = '', page = 1, 
   if (query) {
     where += " AND g.search LIKE ? ESCAPE '\\'";
     params.push(`%${normalize(query).replace(/[\\%_]/g, '\\$&')}%`);
+  }
+  if (query && nameOnly) {
+    where += ' AND instr(catalog_search(g.title), ?) > 0';
+    params.push(normalize(query));
   }
   if (genre) {
     where += ` AND instr(g.search, ?) > 0

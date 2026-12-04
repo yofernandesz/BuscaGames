@@ -15,6 +15,8 @@ import RoletaGamer from "../features/games/pages/RoletaGamer";
 import ScrollToTop from "./ScrollToTop";
 import Notificacoes from '../features/community/pages/Notificacoes';
 
+import TopFivePage from "../features/topFive/TopFive";
+
 export default function App() {
   return <GamesProvider><AppContent /></GamesProvider>;
 }
@@ -64,6 +66,7 @@ function AppContent() {
     setReviewingCookies(true);
     requestAnimationFrame(() => cookieBanner.current?.focus());
   }
+  if (user?.topFivePending) return <div className="app"><TopFivePage key={user.id} onboarding /></div>;
   return (
       <div className="app">
         <ScrollToTop />
@@ -108,6 +111,8 @@ function AppContent() {
           <Route path="/verificar-email" element={<AccountEmail key="verify" mode="verify" />} />
           <Route path="/recuperar-senha" element={<AccountEmail key="forgot" mode="forgot" />} />
           <Route path="/redefinir-senha" element={<AccountEmail key="reset" mode="reset" />} />
+          <Route path="/meu-top-5" element={<TopFivePage key={`edit:${user?.id}`} />} />
+          <Route path="/meu-top-5/avaliar" element={<TopFivePage key={`rate:${user?.id}`} rating />} />
           <Route path="/perfil/:id" element={<PerfilPublico />} />
           <Route path="/comunidade" element={<Comunidade />} />
           <Route path="/privacidade" element={<Privacidade onCookieSettings={reviewCookies} />} />
