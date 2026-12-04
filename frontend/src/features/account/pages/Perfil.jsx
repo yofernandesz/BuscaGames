@@ -8,6 +8,7 @@ import ProfileSocialStats from "../../../components/ui/ProfileSocialStats";
 import { useCommunityQuery } from "../../../hooks/useCommunityQuery";
 import ProfilePhotoEditor from "../components/ProfilePhotoEditor";
 import ProfileBackground from "../../../components/ui/ProfileBackground";
+import ShareButton from "../../../components/ui/ShareButton";
 import Header from "../../../components/layout/Header";
 import { OwnTopFive } from "../../topFive/TopFive";
 import { useGames } from "../../games/hooks/useGames";
@@ -73,6 +74,7 @@ export default function Perfil({ onCookieSettings }) {
           <p>Guarde os que marcaram você, dê sua nota e encontre o próximo favorito. Este é o ponto de encontro da sua jornada.</p>
           <Link className="btn-ghost" to="/biblioteca">Abrir minha biblioteca <span aria-hidden="true">↗</span></Link>
           {user && <Link className="btn-ghost" to={`/perfil/${user.id}`}>Ver meu perfil público <span aria-hidden="true">↗</span></Link>}
+          {user && <ShareButton key={user.id} to={`/perfil/${encodeURIComponent(user.id)}`} title={user.name} label="Compartilhar perfil" />}
           {user && <Link className="btn-ghost" to="/comunidade">Explorar comunidade <span aria-hidden="true">↗</span></Link>}
         </div>
       </section>

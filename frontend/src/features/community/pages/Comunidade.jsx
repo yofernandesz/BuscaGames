@@ -1,4 +1,5 @@
 import Skeleton from "../../../components/ui/Skeleton";
+import ShareButton from "../../../components/ui/ShareButton";
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import Header from '../../../components/layout/Header';
@@ -136,6 +137,7 @@ function PublicProfile({ id }) {
           <span className="community-avatar"><Avatar src={profile.avatarUrl}><span aria-hidden="true">◇</span></Avatar></span>
           <div><p className="catalog-eyebrow">CARTÃO DE JOGADOR / #{profile.id}</p><h1 id="public-name" ref={heading} tabIndex={-1}>{profile.name}<ReviewBadge reviewed={profile.reviewed} /></h1><p>Os favoritos e as opiniões de quem joga.</p></div>
           <FollowButton profile={profile} onChange={next => profileQuery.update(() => ({ profile: next }))} />
+          <ShareButton to={`/perfil/${encodeURIComponent(profile.id)}`} title={profile.name} label="Compartilhar perfil" />
           <dl className="community-stats">
             <div><dt>Favoritos</dt><dd><Link to="?filtro=favorites">{profile.favoriteCount}<span className="sr-only"> Ver favoritos</span><span aria-hidden="true"> ↗</span></Link></dd></div>
             <div><dt>Avaliados</dt><dd><Link to="?filtro=rated">{profile.ratingCount}<span className="sr-only"> Ver avaliados</span><span aria-hidden="true"> ↗</span></Link></dd></div>

@@ -140,3 +140,6 @@ html:has(.cookie-notice) { scroll-padding-bottom: calc(var(--cookie-space, 0px) 
   :is(.btn-details, .btn-ghost, .cookie-notice-close):not(:disabled, [aria-disabled="true"]):active { scale: .98; }
 }
 
+.share-action { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
+.share-action .btn-ghost { gap: .5rem; }
+.share-action [role="status"] { color: var(--text-hi); font-size: .875rem; }

@@ -11,6 +11,7 @@ import StarRating from "../components/StarRating";
 import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "../components/GameImage";
 import GenreTags from "../components/GenreTags";
+import ShareButton from "../../../components/ui/ShareButton";
 
 export default function Detalhes() {
   const { id } = useParams();
@@ -144,6 +145,7 @@ function GameDetails({ game, rateGame }) {
             <h1 className="details-title" ref={heading} tabIndex={-1}>{game.title}</h1>
             <FavoriteButton game={game} />
             <GenreTags game={game} />
+            <ShareButton key={game.id} to={`/jogo/${encodeURIComponent(game.id)}`} title={game.title} label="Compartilhar jogo" />
           </header>
           <GameGallery game={game} />
           <div className="details-body">

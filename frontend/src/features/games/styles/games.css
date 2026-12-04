@@ -685,7 +685,7 @@
   align-items: start;
   gap: 12px;
 }
-.details-heading .genre-tags { grid-column: 1 / -1; }
+.details-heading .genre-tags, .details-heading .share-action { grid-column: 1 / -1; }
 .details-media, .details-body {
   padding: clamp(12px, 2vw, 24px);
   border: 1px solid var(--line);
