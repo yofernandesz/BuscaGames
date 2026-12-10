@@ -3,7 +3,7 @@ import { useGames } from "./useGames";
 
 export async function readCatalog(path, signal) {
   if (import.meta.env.VITE_GITHUB_PAGES === 'true') throw new Error('Esta publicação apresenta apenas o frontend. O catálogo de jogos depende do backend e não está disponível no GitHub Pages.');
-  const timeout = AbortSignal.timeout(15000);
+  const timeout = AbortSignal.timeout(22000);
   const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
   try {
     const response = await fetch(path, { signal: requestSignal });

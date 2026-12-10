@@ -31,7 +31,7 @@ it("encerra a espera do catálogo e permite repetir a consulta sem recarregar a 
 
   render(<MemoryRouter><App /></MemoryRouter>);
   await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/home", { signal: expect.any(AbortSignal) }));
-  expect(scheduleTimeout).toHaveBeenCalledWith(15000);
+  expect(scheduleTimeout).toHaveBeenCalledWith(22000);
   await act(async () => timeout.abort(new DOMException("Timeout", "TimeoutError")));
 
   expect(screen.getByRole("alert")).toHaveTextContent("O catálogo demorou para responder.");
