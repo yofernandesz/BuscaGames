@@ -35,9 +35,9 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
   const cover = game?.cover || "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg";
   return <section className="gta-spotlight" aria-label="Destaque da vez: Grand Theft Auto VI">
     <div className="gta-copy">
-      <span className="gta-eyebrow">★ DESTAQUE DA VEZ</span>
+      <h2 className="gta-award"><span className="gta-award-title">goty</span><span className="gta-award-label">Jogo do Ano</span></h2>
       <p className="gta-location">LEONIDA · VICE CITY</p>
-      <h2>Grand Theft Auto <span>VI</span></h2>
+      <h3 className="gta-game-title">Grand Theft Auto <span>VI</span></h3>
       <p className="gta-tagline">O próximo destino é Vice City.</p>
       <p className="gta-description">Entre no clima de GTA 6. Uma nova história nas ruas iluminadas de Leonida está chegando.</p>
       <div className="gta-countdown">
@@ -52,9 +52,9 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
       </div>
       <p className="gta-date-note">Contagem até 00h da data prevista, no horário de São Paulo (UTC−3). Horário de liberação não confirmado; data sujeita a alteração. <a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Site oficial ↗</a></p>
       <div className="discovery-actions">
-        {game ? <Link className="btn-details" to="/jogo/igdb-52189">Explorar GTA VI ↗</Link>
-          : <a className="btn-details" href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Explorar GTA VI ↗</a>}
-        <a className="discovery-secondary" href="#shelf-all">Continuar explorando ↓</a>
+        {game ? <Link className="btn-details gta-button" to="/jogo/igdb-52189">Explorar GTA VI ↗</Link>
+          : <a className="btn-details gta-button" href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Explorar GTA VI ↗</a>}
+        <a className="btn-ghost gta-button" href="#shelf-all">Continuar explorando ↓</a>
       </div>
     </div>
     <div className="gta-media">
@@ -63,13 +63,13 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
         <span className="gta-eyebrow">A TRILHA DO DESTAQUE</span>
         <h3>Flower In A Hurricane</h3>
         <p>Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard</p>
-        <button className="btn-ghost" type="button" aria-expanded={musicOpen} aria-controls="gta-music-player" onClick={() => setMusicOpen((open) => !open)}>
+        <button className="btn-ghost gta-button" type="button" aria-expanded={musicOpen} aria-controls="gta-music-player" onClick={() => setMusicOpen((open) => !open)}>
           {musicOpen ? "Fechar player" : "♫ Ouvir a música"}
         </button>
         <div id="gta-music-player">
           {musicOpen && !cookiesAccepted && <div className="music-consent">
             <p>Para carregar o player, aceite os cookies opcionais. Você também pode ouvir diretamente no YouTube.</p>
-            {onCookieSettings && <button type="button" className="btn-ghost" onClick={onCookieSettings}>Rever escolha de cookies</button>}
+            {onCookieSettings && <button type="button" className="btn-ghost gta-button" onClick={onCookieSettings}>Rever escolha de cookies</button>}
             <a href={MUSIC_URL} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
           </div>}
           {musicOpen && cookiesAccepted && <><iframe title="Flower In A Hurricane — YouTube" src="https://www.youtube-nocookie.com/embed/5dPwBWvmcbQ?autoplay=1&playsinline=1"

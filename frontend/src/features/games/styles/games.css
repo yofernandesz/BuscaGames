@@ -936,38 +936,114 @@
 }
 
 /* Editorial highlight follows the catalog categories. */
-.gta-spotlight { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: clamp(24px, 4vw, 48px); padding: clamp(20px, 3vw, 36px); margin-bottom: 28px; border-radius: 24px; border: 1px solid #f598c84a; overflow: hidden; background: radial-gradient(ellipse at 90% 5%, #f8836b40, transparent 55%), radial-gradient(ellipse at 0 95%, #832a9550, transparent 65%), linear-gradient(130deg, #171126, #161c32); }
-.gta-eyebrow { color: #ffb5d9; letter-spacing: 2px; font-size: .7rem; font-weight: 700; }
-.gta-location { margin-top: 14px; color: var(--text-lo); letter-spacing: 4px; font-size: .7rem; }
-.gta-copy h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.8vw, 3rem); line-height: 1.08; margin: 10px 0 14px; max-width: 18ch; }
-.gta-copy h2 span { color: #ff9fcb; }
-.gta-tagline { font-size: 1.2rem; color: #ffe0eb; }
-.gta-description { color: var(--text-lo); line-height: 1.6; max-width: 46ch; margin-top: 10px; }
-.gta-countdown { margin-top: 18px; padding: 14px 18px; border-left: 3px solid #ff9fcb; border-radius: 0 16px 16px 0; background: #0003; }
-.gta-countdown-label { font-size: .65rem; letter-spacing: 2px; color: #ffd5e9; }
-.gta-countdown > div { display: flex; align-items: baseline; gap: 16px; }
-.gta-countdown strong { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5rem); line-height: 1.2; font-variant-numeric: tabular-nums; color: #ffb4d5; }
-.gta-countdown > div > span { color: var(--text-lo); max-width: 14ch; }
-.gta-countdown time { display: block; color: #fff0cc; font-size: 1.15rem; font-weight: 700; }
-.gta-countdown .gta-arrival { display: block; font-size: 1.6rem; margin-bottom: 12px; }
-.gta-date-note { font-size: .67rem; color: var(--text-lo); margin-top: 10px; max-width: 55ch; }
-.gta-date-note a, .gta-music a { color: #ffb5d9; }
-.gta-media { min-width: 0; }
-.gta-poster { display: block; width: 100%; max-height: 280px; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 16px 24px #0007); }
-.gta-music { margin-top: 16px; padding: 16px; border-radius: 16px; background: #0c0a1dbb; border: 1px solid #ffffff1a; }
-.gta-music h3 { margin: 8px 0; font-family: var(--font-display); font-size: 1.1rem; }
-.gta-music p { font-size: .7rem; line-height: 1.5; color: var(--text-lo); margin-bottom: 14px; }
-.gta-music button { margin-bottom: 8px; }
-.gta-music iframe { width: 100%; border: 0; border-radius: 10px; margin: 8px 0; }
-@media (max-width: 700px) {
-  .gta-spotlight { grid-template-columns: 1fr; }
-  .gta-copy h2 { max-width: none; }
-  .gta-poster { max-height: 280px; }
-  .gta-countdown { padding: 16px; }
+.gta-spotlight {
+  --gta-gold: #efc870;
+  --gta-gold-light: #ffedb8;
+  --gta-gold-line: #a28045;
+  --gta-muted: #d3d3d3;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 48px);
+  margin-bottom: 28px;
+  border: 1px solid var(--gta-gold-line);
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 86% 18%, #efc87026, transparent 55%),
+    linear-gradient(130deg, #1c1c1c, #080808 68%);
 }
+.gta-award {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: var(--gta-gold);
+}
+.gta-award-title {
+  font: 700 clamp(3.5rem, 9vw, 7.5rem)/.9 var(--font-display);
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px #efc87050;
+}
+.gta-award-label {
+  border-top: 1px solid var(--gta-gold-line);
+  padding-top: 8px;
+  font-size: .85rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.gta-eyebrow, .gta-countdown-label { color: var(--gta-gold); letter-spacing: .14em; font-size: .75rem; font-weight: 700; }
+.gta-location { color: var(--gta-muted); letter-spacing: .18em; font-size: .75rem; }
+.gta-game-title { font: 700 clamp(1.65rem, 3.6vw, 3rem)/1.08 var(--font-display); margin: 6px 0 12px; }
+.gta-game-title span { color: var(--gta-gold); }
+.gta-tagline { font-size: 1.2rem; }
+.gta-description { color: var(--gta-muted); line-height: 1.6; max-width: 46ch; margin-top: 8px; }
+.gta-countdown { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--gta-gold); border-radius: 0 12px 12px 0; background: #090909; }
+.gta-countdown time { display: block; color: var(--gta-gold-light); font-size: 1.15rem; font-weight: 700; }
+.gta-arrival { display: block; font: 700 1.25rem/1.2 var(--font-display); margin-bottom: 8px; }
+.gta-date-note { font-size: .8rem; color: var(--gta-muted); margin-top: 10px; max-width: 55ch; }
+.gta-date-note a, .gta-music a { color: var(--gta-gold-light); }
+.gta-poster {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border: 1px solid var(--gta-gold-line);
+  border-radius: 14px;
+  background: #090909;
+  filter: grayscale(1);
+}
+.gta-music { margin-top: 16px; padding: 16px; border-radius: 14px; background: #101010; border: 1px solid #ffffff30; }
+.gta-music h3 { margin: 6px 0; font-family: var(--font-display); font-size: 1.1rem; }
+.gta-music p { font-size: .85rem; line-height: 1.5; color: var(--gta-muted); margin-bottom: 12px; }
+.gta-music iframe { width: 100%; border: 0; border-radius: 10px; margin: 8px 0; }
 
-.gta-countdown .gta-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); margin: 16px 0 10px; align-items: stretch; }
-.gta-clock-unit { display: flex; flex-direction: column; align-items: center; padding: 12px 3px; border: 1px solid #ffb5d925; background: #140f2380; border-radius: 10px; min-width: 0; }
-.gta-clock-unit strong { font-size: clamp(1.4rem, 2.7vw, 2.2rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
-.gta-clock-unit span { font-size: clamp(.55rem, 1.2vw, .7rem); color: var(--text-lo); margin-top: 6px; }
-.gta-clock-caption { font-size: .85rem; color: #ffd5e9; margin: 10px 0 16px; }
+.gta-spotlight .discovery-actions { gap: 10px; }
+.gta-spotlight .gta-button {
+  border: 1px solid var(--gta-gold-line);
+  border-radius: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  text-align: center;
+}
+.gta-spotlight .gta-button.btn-details {
+  color: #121212;
+  background: linear-gradient(115deg, var(--gta-gold-light), var(--gta-gold));
+}
+.gta-spotlight .gta-button.btn-details:is(:hover, :focus-visible) { box-shadow: 0 0 18px #efc87050; }
+.gta-spotlight .gta-button.btn-ghost { color: #fff; background: #141414; }
+.gta-spotlight .gta-button.btn-ghost:is(:hover, :focus-visible, :active) { color: var(--gta-gold-light); background: #292216; border-color: var(--gta-gold); }
+.gta-spotlight :is(a, button):focus-visible { outline: 2px solid var(--gta-gold-light); outline-offset: 4px; }
+
+.gta-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); margin: 12px 0 10px; }
+.gta-clock-unit { display: grid; justify-items: center; gap: 4px; padding: 10px 2px; border: 1px solid #efc87040; background: #1a1a1a; border-radius: 8px; min-width: 0; }
+.gta-clock-unit strong { font: 700 clamp(1.25rem, 2.7vw, 2.2rem)/1.15 var(--font-display); color: var(--gta-gold); font-variant-numeric: tabular-nums; }
+.gta-clock-unit span { font-size: .75rem; color: var(--gta-muted); }
+.gta-clock-caption { font-size: .85rem; color: var(--gta-muted); margin-bottom: 10px; }
+
+@media (max-width: 700px) {
+  .gta-spotlight { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gta-award-title { animation: gta-gold-glow 2.3s ease-in-out 2; }
+  .gta-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 28px #efc87048;
+    opacity: 0;
+    animation: gta-gold-rim 2.3s ease-in-out 2;
+  }
+  @keyframes gta-gold-glow {
+    50% { color: var(--gta-gold-light); text-shadow: 0 0 32px #efc870a0; }
+  }
+  @keyframes gta-gold-rim {
+    50% { opacity: 1; }
+  }
+}
