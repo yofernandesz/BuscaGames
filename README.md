@@ -1,5 +1,7 @@
 # BuscaGames
 
+![Arte de abertura do BuscaGames. Uma exploradora diante de um portal violeta entre montanhas.](frontend/src/features/games/assets/catalog-hero.webp)
+
 ![CI](https://github.com/yofernandesz/BuscaGames/actions/workflows/ci.yml/badge.svg)
 
 Catálogo responsivo de jogos, organizado em frontend e backend.
