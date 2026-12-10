@@ -8,14 +8,6 @@ import Header from "../../../components/layout/Header";
 import EmptyState from "../../../components/ui/EmptyState";
 import GameCard from "../components/GameCard";
 import GameImage from "../components/GameImage";
-import heroArt from "../assets/catalog-hero.webp";
-import heroArtMobile from "../assets/catalog-hero-mobile.webp";
-import weeklyArt from "../assets/category-weekly.webp";
-import trendingArt from "../assets/category-trending.webp";
-import retroArt from "../assets/category-retro.webp";
-import classicsArt from "../assets/category-classics.webp";
-import newArt from "../assets/category-new.webp";
-import upcomingArt from "../assets/category-upcoming.webp";
 
 const SHELF_INTROS = {
   weekly: "Descubra os títulos que despertam interesse — índice de visitas da IGDB.",
@@ -27,19 +19,20 @@ const SHELF_INTROS = {
 };
 
 const CATEGORY_STYLES = {
-  weekly: { art: weeklyArt, hint: "Jogos em destaque no índice de interesse da IGDB.", color: "#b89aff", icon: "m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.2l5.9-.9Z" },
-  trending: { art: trendingArt, hint: "Os jogos mais jogados na Steam em 24 horas.", color: "#ffac87", icon: "m3 17 6-6 4 4 8-10M15 5h6v6" },
-  retro: { art: retroArt, hint: "Redescubra jogos de gerações anteriores.", color: "#7de4da", icon: "M7 7h10l4 4v8h-5l-2-3h-4l-2 3H3v-8ZM7 10v4m-2-2h4m6-1h.01M18 14h.01" },
-  classics: { art: classicsArt, hint: "Encontre clássicos de diferentes épocas.", color: "#f0d28a", icon: "M8 3h8v6a4 4 0 0 1-8 0ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v5m-4 3h8m-6-3h4v3" },
-  new: { art: newArt, hint: "Veja o que chegou recentemente ao catálogo.", color: "#a6c3ff", icon: "m13 2-9 12h7l-1 8 10-12h-7Z" },
-  upcoming: { art: upcomingArt, hint: "Confira jogos com lançamento previsto.", color: "#f6a6d6", icon: "M8 3v4m8-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2m5 9 4 3-4 3Z" },
+  weekly: { hint: "Jogos em destaque no índice de interesse da IGDB.", color: "#b89aff", icon: "m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.2l5.9-.9Z" },
+  trending: { hint: "Os jogos mais jogados na Steam em 24 horas.", color: "#ffac87", icon: "m3 17 6-6 4 4 8-10M15 5h6v6" },
+  retro: { hint: "Redescubra jogos de gerações anteriores.", color: "#7de4da", icon: "M7 7h10l4 4v8h-5l-2-3h-4l-2 3H3v-8ZM7 10v4m-2-2h4m6-1h.01M18 14h.01" },
+  classics: { hint: "Encontre clássicos de diferentes épocas.", color: "#f0d28a", icon: "M8 3h8v6a4 4 0 0 1-8 0ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v5m-4 3h8m-6-3h4v3" },
+  new: { hint: "Veja o que chegou recentemente ao catálogo.", color: "#a6c3ff", icon: "m13 2-9 12h7l-1 8 10-12h-7Z" },
+  upcoming: { hint: "Confira jogos com lançamento previsto.", color: "#f6a6d6", icon: "M8 3v4m8-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2m5 9 4 3-4 3Z" },
 };
 
 function CategoryLink({ section }) {
   const style = CATEGORY_STYLES[section.id] || CATEGORY_STYLES.weekly;
+  const cover = section.games.find((game) => game.cover)?.cover;
   return (
     <a className="category-card" href={`#shelf-${section.id}`} aria-label={`Explorar ${section.title}`} style={{ "--category-color": style.color }}>
-      <img className="category-art" src={style.art} width="512" height="341" alt="" loading="lazy" decoding="async" />
+      {cover && <GameImage className="category-art" src={cover} alt="" loading="lazy" />}
       <span className="category-topline">
         <span className="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={style.icon} /></svg></span>
       </span>
@@ -143,42 +136,31 @@ function SearchResults({ query, section, sectionTitle }) {
   </>;
 }
 
-function CatalogHero() {
+function CatalogHero({ data }) {
+  const candidates = data ? [...data.sections.map((section) => section.games.find((game) => game.cover)), ...data.catalog.games] : [];
+  const picks = [...new Map(candidates.filter((game) => game?.cover).map((game) => [game.id, game])).values()].slice(0, 3);
+
   return (
     <section className="catalog-hero" aria-labelledby="catalog-title">
-      <picture className="catalog-hero-art">
-        <source media="(max-width: 650px)" srcSet={heroArtMobile} />
-        <img src={heroArt} alt="" width="1536" height="1024" fetchPriority="high" />
-      </picture>
       <div className="catalog-hero-copy">
         <p className="catalog-eyebrow">Catálogo de jogos</p>
         <h1 id="catalog-title">Descubra seu <em>próximo jogo.</em></h1>
         <p className="catalog-lead">Explore lançamentos, reencontre clássicos e monte sua biblioteca com os jogos que você quer jogar.</p>
         <div className="catalog-hero-actions">
           <a className="btn-details catalog-hero-primary" href="#catalogo">Explorar categorias <span aria-hidden="true">↓</span></a>
-          <Link className="btn-ghost" to="/roleta-gamer">Experimentar a roleta <span aria-hidden="true">→</span></Link>
+          <Link className="btn-ghost" to="/roleta-gamer">Experimentar a roleta <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-    </section>
-  );
-}
-
-function CatalogPicks({ data }) {
-  const candidates = [...data.sections.map((section) => section.games.find((game) => game.cover)), ...data.catalog.games];
-  const picks = [...new Map(candidates.filter((game) => game?.cover).map((game) => [game.id, game])).values()].slice(0, 3);
-  if (!picks.length) return null;
-
-  return (
-    <section className="catalog-showcase" aria-labelledby="catalog-picks-title">
-      <h2 id="catalog-picks-title">Jogos para descobrir</h2>
-      <ul className="catalog-picks">
-        {picks.map((game) => <li key={game.id}>
-          <Link className="catalog-pick" to={`/jogo/${game.id}`}>
-            <GameImage src={game.cover} size="cover_small_2x" alt="" loading="lazy" />
-            <span>{game.title}</span>
-          </Link>
-        </li>)}
-      </ul>
+      <div className="catalog-showcase">
+        {picks.length > 0 && <ul className="catalog-picks" aria-label="Jogos para descobrir">
+          {picks.map((game) => <li key={game.id}>
+            <Link className="catalog-pick" to={`/jogo/${game.id}`}>
+              <GameImage src={game.cover} size="cover_big" alt="" />
+              <span>{game.title}</span>
+            </Link>
+          </li>)}
+        </ul>}
+      </div>
     </section>
   );
 }
@@ -252,7 +234,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
         <span className="result-count">{data && <><strong>{data.catalog.total.toLocaleString("pt-BR")}</strong><span>jogos para descobrir</span></>}</span>
       </Header>
       <main className="catalog-page">
-        {!searching && <CatalogHero />}
+        {!searching && <CatalogHero data={data} />}
         <section id="catalogo" className="catalog-discovery" aria-labelledby="catalog-section-title">
           <div className="catalog-heading">
             <div>
@@ -276,7 +258,6 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             {data.sections.map((section) => <CategoryLink key={section.id} section={section} />)}
           </nav>}
         </section>
-        {data && !searching && <CatalogPicks data={data} />}
         {!searching && <FeaturedGame cookiesAccepted={cookiesAccepted} onCookieSettings={onCookieSettings} />}
         {data && <details className="catalog-sync"><summary>
           <span className="sync-indicator" aria-hidden="true" />

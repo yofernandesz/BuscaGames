@@ -1,6 +1,6 @@
 # BuscaGames
 
-![Arte de abertura do BuscaGames. Uma exploradora diante de um portal violeta entre montanhas.](frontend/src/features/games/assets/catalog-hero.webp)
+![Arte de abertura do BuscaGames. Uma figura diante de um portal violeta entre montanhas.](docs/images/buscagames-banner.webp)
 
 ![CI](https://github.com/yofernandesz/BuscaGames/actions/workflows/ci.yml/badge.svg)
 
