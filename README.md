@@ -44,7 +44,7 @@ O perfil reúne personalização, estatísticas e atalhos para a biblioteca e a 
 <summary>Ver o perfil público no celular</summary>
 
 <p align="center">
-  <img src="evidencias/capturas/profile-cover-visible-390.png" width="340" alt="Perfil público em tela móvel, com a capa acima da identificação e as estatísticas em uma coluna" />
+  <img src="evidencias/capturas/profile-cover-visible-390.png" width="340" alt="Perfil público no celular, com capa personalizada, botão Seguir e informações da biblioteca" />
 </p>
 
 </details>
