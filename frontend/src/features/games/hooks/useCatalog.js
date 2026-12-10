@@ -3,14 +3,28 @@ import { useGames } from "./useGames";
 
 export async function readCatalog(path, signal) {
   if (import.meta.env.VITE_GITHUB_PAGES === 'true') throw new Error('Esta publicação apresenta apenas o frontend. O catálogo de jogos depende do backend e não está disponível no GitHub Pages.');
-  const response = await fetch(path, { signal });
-  if (!response.ok) throw new Error(response.status === 404 ? "Jogo não encontrado." : "Catálogo temporariamente indisponível.");
-  return response.json();
+  const timeout = AbortSignal.timeout(15000);
+  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  try {
+    const response = await fetch(path, { signal: requestSignal });
+    if (!response.ok) throw new Error(response.status === 404 ? "Jogo não encontrado." : "Catálogo temporariamente indisponível.");
+    return await response.json();
+  } catch (error) {
+    if (requestSignal.reason?.name === "TimeoutError") {
+      throw new Error("O catálogo demorou para responder.", { cause: error });
+    }
+    throw error;
+  }
 }
 
 export function useCatalog(path) {
   const { rememberGames } = useGames();
   const [result, setResult] = useState({ data: null, error: "", path: "" });
+  const [attempt, setAttempt] = useState(0);
+  function retry() {
+    setResult((current) => ({ ...current, error: "", path: current.data ? current.path : "" }));
+    setAttempt((current) => current + 1);
+  }
   useEffect(() => {
     const controller = new AbortController();
     let nextRefresh;
@@ -32,6 +46,6 @@ export function useCatalog(path) {
     const query = new URL(path, window.location.origin).searchParams.get("q");
     const timeout = setTimeout(refresh, query?.trim() ? 150 : 0);
     return () => { controller.abort(); clearTimeout(timeout); clearTimeout(nextRefresh); };
-  }, [path, rememberGames]);
-  return result.path === path ? { ...result, loading: false } : { data: null, error: "", loading: true };
+  }, [path, rememberGames, attempt]);
+  return result.path === path ? { ...result, loading: false, retry } : { data: null, error: "", loading: true, retry };
 }

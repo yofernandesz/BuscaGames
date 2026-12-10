@@ -17,6 +17,30 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+it("encerra a espera do catálogo e permite repetir a consulta sem recarregar a página", async () => {
+  const timeout = new AbortController();
+  const scheduleTimeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(timeout.signal);
+  const respond = vi.mocked(fetch).getMockImplementation();
+  let homeRequests = 0;
+  vi.mocked(fetch).mockImplementation((url, options) => {
+    if (url !== "/api/home" || homeRequests++ > 0) return respond(url, options);
+    return new Promise((_, reject) => {
+      options.signal.addEventListener("abort", () => reject(options.signal.reason), { once: true });
+    });
+  });
+
+  render(<MemoryRouter><App /></MemoryRouter>);
+  await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/home", { signal: expect.any(AbortSignal) }));
+  expect(scheduleTimeout).toHaveBeenCalledWith(15000);
+  await act(async () => timeout.abort(new DOMException("Timeout", "TimeoutError")));
+
+  expect(screen.getByRole("alert")).toHaveTextContent("O catálogo demorou para responder.");
+  scheduleTimeout.mockRestore();
+  fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
+  expect(await screen.findByRole("heading", { name: "Todos os jogos, DLCs e expansões" })).toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
 it("abre a Roleta Gamer pela navegação principal", async () => {
   localStorage.setItem("buscagames:cookie-choice", "rejected");
   render(<MemoryRouter initialEntries={["/privacidade"]}><App /></MemoryRouter>);
@@ -284,7 +308,7 @@ describe("Catálogo sincronizado", () => {
     await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/games?q=Mario&section=retro", expect.anything()));
     fireEvent.click(await screen.findByRole("button", { name: "Ver mais — Retrô" }));
     expect(await screen.findByRole("heading", { name: "Outro jogo retrô" })).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledWith("/api/games?section=retro&q=Mario&page=2&limit=12", { signal: undefined });
+    expect(fetch).toHaveBeenCalledWith("/api/games?section=retro&q=Mario&page=2&limit=12", { signal: expect.any(AbortSignal) });
     fireEvent.keyDown(screen.getByLabelText("Explorar por categoria"), { key: "Escape" });
     expect(screen.getByText("Filtros").closest("details")).not.toHaveAttribute("open");
     fireEvent.click(screen.getByRole("button", { name: "Remover filtro Retrô" }));

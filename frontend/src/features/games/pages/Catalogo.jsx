@@ -115,12 +115,25 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
   );
 }
 
+function CatalogError({ error, retry }) {
+  return <div>
+    <p role="alert">{error}</p>
+    {import.meta.env.VITE_GITHUB_PAGES !== "true" && (
+      <button type="button" className="btn-ghost" onClick={retry}>Tentar novamente</button>
+    )}
+  </div>;
+}
+
 function SearchResults({ query, section, sectionTitle }) {
-  const { data, error, loading } = useCatalog(`/api/games?${new URLSearchParams({ q: query, section })}`);
+  const { data, error, loading, retry } = useCatalog(`/api/games?${new URLSearchParams({ q: query, section })}`);
   if (loading) return <Skeleton variant="cards" count={6} label="Buscando no catálogo..." />;
-  if (error) return <p role="alert">{error}</p>;
-  if (!data?.games.length) return <EmptyState hint="Tente outro termo ou remova o filtro de categoria." />;
-  return <Shelf key={`${query}-${section}`} title={sectionTitle || "Resultados do catálogo"} initial={data} query={query} section={section} />;
+  if (error && !data) return <CatalogError error={error} retry={retry} />;
+  return <>
+    {error && <CatalogError error={error} retry={retry} />}
+    {data?.games.length
+      ? <Shelf key={`${query}-${section}`} title={sectionTitle || "Resultados do catálogo"} initial={data} query={query} section={section} />
+      : <EmptyState hint="Tente outro termo ou remova o filtro de categoria." />}
+  </>;
 }
 
 function CatalogHero({ data }) {
@@ -168,7 +181,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
   }
   const setQuery = (value) => updateSearch("q", value);
   const setSection = (value) => updateSearch("section", value);
-  const { data, error, loading } = useCatalog("/api/home");
+  const { data, error, loading, retry } = useCatalog("/api/home");
   const searching = Boolean(query.trim() || section);
   const sectionTitle = data?.sections.find((item) => item.id === section)?.title;
 
@@ -240,7 +253,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             <button type="button" className="search-reset" onClick={() => { setParams({}); setComposition(null); searchInput.current.focus(); }}>Limpar busca</button>
           </div>}
           {loading && !searching && <Skeleton variant="categories" count={6} label="Carregando catálogo..." />}
-          {error && <p role="alert">{error}{import.meta.env.VITE_GITHUB_PAGES !== 'true' && ' Tente novamente em instantes.'}</p>}
+          {error && !searching && <CatalogError error={error} retry={retry} />}
           {data && !searching && <nav className="discovery-nav" aria-label="Explorar categorias">
             {data.sections.map((section) => <CategoryLink key={section.id} section={section} />)}
           </nav>}

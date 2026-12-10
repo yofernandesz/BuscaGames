@@ -10,7 +10,7 @@ export default function Logo() {
     >
       <img
         className="logo-img"
-        src={`${import.meta.env.BASE_URL}buscagames-mark.png`}
+        src={`${import.meta.env.BASE_URL}buscagames-mark.webp`}
         alt=""
         width="52"
         height="52"
