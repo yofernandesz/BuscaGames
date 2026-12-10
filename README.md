@@ -1,17 +1,68 @@
-# BuscaGames
+<p align="center">
+  <img src="docs/images/buscagames-banner.webp" width="900" alt="Uma figura diante de um portal violeta entre montanhas" />
+</p>
 
-![Arte de abertura do BuscaGames. Uma figura diante de um portal violeta entre montanhas.](docs/images/buscagames-banner.webp)
+<h1 align="center">BuscaGames</h1>
 
-![CI](https://github.com/yofernandesz/BuscaGames/actions/workflows/ci.yml/badge.svg)
+<p align="center">Descubra seu próximo jogo, organize sua biblioteca e compartilhe suas descobertas com outros jogadores.</p>
 
-Catálogo responsivo de jogos, organizado em frontend e backend.
+<p align="center">
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20192D?labelColor=4A3270" alt="React 19" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%20LTS-20192D?labelColor=4A3270" alt="Node.js 24 LTS" /></a>
+  <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/Banco-SQLite-20192D?labelColor=4A3270" alt="Banco de dados SQLite" /></a>
+  <a href="https://github.com/yofernandesz/BuscaGames/actions/workflows/ci.yml"><img src="https://github.com/yofernandesz/BuscaGames/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status da CI na main" /></a>
+</p>
 
-**Frontend publicado:** [abrir BuscaGames](https://yofernandesz.github.io/BuscaGames/).
-Esta versão no GitHub Pages não inclui API, catálogo ou contas.
-Consulte o [relatório de acesso e atualização](docs/GITHUB-PAGES.md) para conhecer
-os recursos disponíveis, acompanhar publicações e executar a versão completa.
+<p align="center">
+  <a href="https://yofernandesz.github.io/BuscaGames/"><strong>Ver no GitHub Pages</strong></a>
+  · <a href="#demonstração-visual">Demonstração visual</a>
+  · <a href="#executar-o-frontend">Executar localmente</a>
+</p>
 
-## Estrutura
+## Sobre o projeto
+
+O **BuscaGames** reúne um catálogo sincronizado diariamente com a IGDB, uma biblioteca pessoal e uma comunidade de jogadores. Você pode navegar pelo catálogo sem conta e entrar com e-mail ou Google para guardar favoritos, dar notas e comentar.
+
+| Recurso | O que você pode fazer |
+| --- | --- |
+| **Catálogo** | Buscar por título, gênero ou modo de jogo e explorar jogos em alta, clássicos, retrô e lançamentos. |
+| **Roleta Gamer** | Sortear um jogo quando estiver em dúvida sobre o que jogar. |
+| **Biblioteca e perfil** | Guardar favoritos, avaliar jogos e personalizar seu perfil público. |
+| **Comunidade** | Descobrir outros jogadores, acompanhar perfis e conversar nos comentários. |
+
+A versão no [GitHub Pages](https://yofernandesz.github.io/BuscaGames/) é uma apresentação estática da interface. Para usar o catálogo e as contas, execute o frontend com a API. [Guia de publicação e acesso](docs/GITHUB-PAGES.md)
+
+## Demonstração visual
+
+O perfil reúne personalização, estatísticas e atalhos para a biblioteca e a comunidade. As capturas foram feitas com uma conta de teste.
+
+<p align="center">
+  <img src="evidencias/capturas/profile-background-card.png" width="900" alt="Cartão de jogador no desktop com capa personalizada, estatísticas sociais e atalhos para a biblioteca, o perfil público e a comunidade" />
+</p>
+
+<details>
+<summary>Ver o perfil público no celular</summary>
+
+<p align="center">
+  <img src="evidencias/capturas/profile-cover-visible-390.png" width="340" alt="Perfil público em tela móvel, com a capa acima da identificação e as estatísticas em uma coluna" />
+</p>
+
+</details>
+
+## Tecnologias e arquitetura
+
+A interface usa **React** e **Vite**. A API em **Node.js** sincroniza o catálogo com a IGDB e usa **SQLite** para persistir o catálogo, as contas e as interações. O **Docker Compose** executa os serviços juntos, e o **GitHub Actions** valida o projeto.
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| [`frontend/`](frontend/) | Interface responsiva, rotas e recursos de jogos, conta e comunidade |
+| [`backend/`](backend/) | API, persistência em SQLite e sincronização do catálogo |
+| [`shared/`](shared/) | Regras compartilhadas entre frontend e backend |
+| [`tests/e2e/`](tests/e2e/) | Testes de interface no navegador |
+| [`docs/`](docs/) | Guias de configuração, execução e publicação |
+
+<details>
+<summary>Ver a estrutura de pastas</summary>
 
 ```text
 BuscaGames/
@@ -47,10 +98,10 @@ BuscaGames/
 
 Detalhes e convenções: [frontend](frontend/README.md), [backend](backend/README.md),
 [testes de navegador](tests/e2e/README.md) e [evidências](evidencias/README.md).
-Arquivos de implantação, configuração e entradas executáveis permanecem nos
-caminhos usados pelos comandos existentes.
 
-O catálogo é sincronizado diariamente no backend com a IGDB e persistido em SQLite. A página inicial reúne interesse da semana, em alta, retrô, clássicos, lançamentos e próximos lançamentos, com critérios explícitos e paginação. A navegação é livre. Avaliar, comentar e favoritar exige login em um modal, sem sair da página. Contas por e-mail ou Google guardam favoritos, notas e comentários no SQLite. Dados antigos de visitante continuam disponíveis para leitura no navegador, sem migração automática para uma conta.
+</details>
+
+Dados antigos de visitante continuam disponíveis para leitura no navegador, sem migração automática para uma conta.
 
 Para ativar os dados reais, configure as credenciais Twitch/IGDB conforme o [guia do backend](backend/README.md). O servidor deve permanecer ativo para executar a rotina diária, independentemente de visitas ao site.
 
@@ -121,3 +172,7 @@ docker compose exec api node src/admin-access.js grant EMAIL_DA_CONTA
 ```
 
 Contas Google autorizadas entram pelo botão “Entrar com Google” no login administrativo. Abra `/admin` ou use “Acesso administrativo” no rodapé. A sessão administrativa expira em oito horas. Para revogar o acesso e invalidar as sessões administrativas dessa conta, use `revoke` no lugar de `grant`. Em execução local, rode `node backend/src/admin-access.js grant EMAIL_DA_CONTA` com o mesmo DATABASE_PATH da API. Verificações registram revisão manual do cadastro. O histórico começa na instalação desta versão.
+
+## Autor
+
+[Arthur Fernandes (@yofernandesz)](https://github.com/yofernandesz) · [Portfólio](https://github.com/yofernandesz/Arthur-Fernandes-Portifolio)
