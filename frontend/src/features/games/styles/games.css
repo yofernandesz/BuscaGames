@@ -975,17 +975,25 @@
   letter-spacing: .24em;
   text-transform: uppercase;
 }
-.gta-eyebrow, .gta-countdown-label { color: var(--gta-gold); letter-spacing: .14em; font-size: .75rem; font-weight: 700; }
+.gta-eyebrow { color: var(--gta-gold); letter-spacing: .14em; font-size: .75rem; font-weight: 700; }
 .gta-location { color: var(--gta-muted); letter-spacing: .18em; font-size: .75rem; }
 .gta-game-title { font: 700 clamp(1.65rem, 3.6vw, 3rem)/1.08 var(--font-display); margin: 6px 0 12px; }
 .gta-game-title span { color: var(--gta-gold); }
 .gta-tagline { font-size: 1.2rem; }
-.gta-description { color: var(--gta-muted); line-height: 1.6; max-width: 46ch; margin-top: 8px; }
-.gta-countdown { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--gta-gold); border-radius: 0 12px 12px 0; background: #090909; }
-.gta-countdown time { display: block; color: var(--gta-gold-light); font-size: 1.15rem; font-weight: 700; }
-.gta-arrival { display: block; font: 700 1.25rem/1.2 var(--font-display); margin-bottom: 8px; }
-.gta-date-note { font-size: .8rem; color: var(--gta-muted); margin-top: 10px; max-width: 55ch; }
-.gta-date-note a, .gta-music a { color: var(--gta-gold-light); }
+.gta-facts {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.gta-facts > div {
+  padding: 10px 14px;
+  border-left: 2px solid var(--gta-gold-line);
+  border-radius: 0 8px 8px 0;
+  background: #090909;
+}
+.gta-facts dt { font-weight: 700; color: var(--gta-gold-light); }
+.gta-facts dd { margin: 2px 0 0; line-height: 1.45; color: var(--gta-muted); }
+.gta-music a { color: var(--gta-gold-light); }
 .gta-poster {
   display: block;
   width: 100%;
@@ -998,8 +1006,24 @@
   filter: grayscale(1);
 }
 .gta-music { margin-top: 16px; padding: 16px; border-radius: 14px; background: #101010; border: 1px solid #ffffff30; }
-.gta-music h3 { margin: 6px 0; font-family: var(--font-display); font-size: 1.1rem; }
+.gta-music h3 { margin: 0 0 8px; font-family: var(--font-display); text-transform: uppercase; }
+.gta-track-select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--gta-gold-line);
+  border-radius: 8px;
+  background: #141414;
+  color: #fff;
+  color-scheme: dark;
+  font: inherit;
+  cursor: pointer;
+}
+.gta-track-select option { background: #141414; color: #fff; }
 .gta-music p { font-size: .85rem; line-height: 1.5; color: var(--gta-muted); margin-bottom: 12px; }
+.gta-music .music-consent { margin-top: 12px; }
 .gta-music iframe { width: 100%; border: 0; border-radius: 10px; margin: 8px 0; }
 
 .gta-spotlight .discovery-actions { gap: 10px; }
@@ -1017,13 +1041,7 @@
 .gta-spotlight .gta-button.btn-details:is(:hover, :focus-visible) { box-shadow: 0 0 18px #efc87050; }
 .gta-spotlight .gta-button.btn-ghost { color: #fff; background: #141414; }
 .gta-spotlight .gta-button.btn-ghost:is(:hover, :focus-visible, :active) { color: var(--gta-gold-light); background: #292216; border-color: var(--gta-gold); }
-.gta-spotlight :is(a, button):focus-visible { outline: 2px solid var(--gta-gold-light); outline-offset: 4px; }
-
-.gta-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); margin: 12px 0 10px; }
-.gta-clock-unit { display: grid; justify-items: center; gap: 4px; padding: 10px 2px; border: 1px solid #efc87040; background: #1a1a1a; border-radius: 8px; min-width: 0; }
-.gta-clock-unit strong { font: 700 clamp(1.25rem, 2.7vw, 2.2rem)/1.15 var(--font-display); color: var(--gta-gold); font-variant-numeric: tabular-nums; }
-.gta-clock-unit span { font-size: .75rem; color: var(--gta-muted); }
-.gta-clock-caption { font-size: .85rem; color: var(--gta-muted); margin-bottom: 10px; }
+.gta-spotlight :is(a, button, select):focus-visible { outline: 2px solid var(--gta-gold-light); outline-offset: 4px; }
 
 @media (max-width: 700px) {
   .gta-spotlight { grid-template-columns: minmax(0, 1fr); }
