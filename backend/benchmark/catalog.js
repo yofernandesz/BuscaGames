@@ -9,7 +9,8 @@ try {
     first_release_date: 1794000000 - (i % 100) * 86400,
     websites: [{ url: `https://store.steampowered.com/app/${i + 1}/` }],
   }))));
-  for (const options of [{ limit: 48 }, { section: 'new', limit: 48 }, { query: 'Game 12', limit: 48 }, { prewarm: true }]) {
+  for (const options of [{ limit: 48 }, { section: 'new', limit: 48 }, { query: 'Game 12', limit: 48 },
+    { query: 'Game 19999' }, { query: 'no matches' }, { prewarm: true }]) {
     const samples = [];
     for (let i = 0; i < 35; i++) {
       const start = performance.now();
