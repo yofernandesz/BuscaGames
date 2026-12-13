@@ -432,7 +432,7 @@ são públicos; e-mail, credenciais e sessão não fazem parte dessa projeção.
 
 ### Respostas a comentários
 
-GET /api/comments/ID/replies?after=CURSOR lista até 20 respostas em ordem de publicação, com replies, nextCursor e ownCount da sessão. POST no mesmo caminho recebe {body} e retorna {reply, ownCount}. Exige conta ativa; texto não vazio de até 35 pontos de código Unicode; até duas respostas por usuário e comentário (409 ao exceder, protegido por trigger SQLite). Respostas não recebem outras respostas e não alteram o contador de opiniões sobre jogos. A exclusão do comentário remove as respostas em cascata.
+GET /api/comments/ID/replies?after=CURSOR lista até 20 respostas em ordem de publicação, com replies, nextCursor e ownCount da sessão. POST no mesmo caminho recebe {body} e retorna {reply, ownCount}. Exige conta ativa; texto não vazio de até 100 pontos de código Unicode; até duas respostas por usuário e comentário (409 ao exceder, protegido por trigger SQLite). Respostas não recebem outras respostas e não alteram o contador de opiniões sobre jogos. A exclusão do comentário remove as respostas em cascata.
 
 ## Notificações
 

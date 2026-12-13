@@ -4,6 +4,7 @@ import { promisify } from 'node:util';
 import { isIP } from 'node:net';
 import { googleAuthHandler, googleConfigured } from './googleAuth.js';
 import { normalizeEmail, validateAccount } from '../../../shared/accountPolicy.mjs';
+import { REPLY_MAX_LENGTH } from '../../../shared/commentPolicy.mjs';
 import { initializeSocial, handleSocial } from './social.js';
 import { initializeNicknames, changeNickname, nicknameAvailability } from './nicknames.js';
 import { validateBackground } from './profileBackground.js';
@@ -17,6 +18,12 @@ const hash = (value) => createHash('sha256').update(value).digest('hex');
 const fail = (status, message, field) => { throw Object.assign(new Error(message), { status, field }); };
 const passwordOptions = { N: 16384, r: 8, p: 5, maxmem: 32 * 1024 * 1024 };
 const passwordPrefix = 'scrypt-v2$';
+const replyColumns = `
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  comment_id INTEGER NOT NULL REFERENCES comments(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND ${REPLY_MAX_LENGTH}), created_at TEXT NOT NULL
+`;
 
 export function initializeCommunity(db) {
   db.exec(`PRAGMA foreign_keys=ON;
@@ -64,21 +71,33 @@ export function initializeCommunity(db) {
       UNIQUE(user_id, game_id)
     );
     CREATE INDEX IF NOT EXISTS comments_game_recent ON comments(game_id, id DESC);
-    CREATE TABLE IF NOT EXISTS comment_replies (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      comment_id INTEGER NOT NULL REFERENCES comments(id) ON DELETE CASCADE,
-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 35), created_at TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS replies_parent_author ON comment_replies(comment_id, user_id);
-    CREATE TRIGGER IF NOT EXISTS replies_limit BEFORE INSERT ON comment_replies
-    WHEN (SELECT COUNT(*) FROM comment_replies WHERE comment_id=NEW.comment_id AND user_id=NEW.user_id) >= 2
-    BEGIN SELECT RAISE(ABORT, 'reply_limit'); END;
   `);
   initializeAdmin(db);
   initializeNicknames(db);
   initializeSocial(db);
-  initializeNotifications(db);
+  accountTransaction(db, () => {
+    db.exec(`CREATE TABLE IF NOT EXISTS comment_replies (${replyColumns});`);
+    const { sql } = db.prepare("SELECT sql FROM sqlite_schema WHERE type='table' AND name='comment_replies'").get();
+    if (sql.includes('CHECK(length(body) BETWEEN 1 AND 35)')) {
+      db.exec(`
+        CREATE TABLE comment_replies_new (${replyColumns});
+        INSERT INTO comment_replies_new(id, comment_id, user_id, body, created_at)
+          SELECT id, comment_id, user_id, body, created_at FROM comment_replies;
+        DELETE FROM sqlite_sequence WHERE name='comment_replies_new';
+        INSERT INTO sqlite_sequence(name, seq)
+          SELECT 'comment_replies_new', seq FROM sqlite_sequence WHERE name='comment_replies';
+        DROP TABLE comment_replies;
+        ALTER TABLE comment_replies_new RENAME TO comment_replies;
+      `);
+    }
+    db.exec(`
+      CREATE INDEX IF NOT EXISTS replies_parent_author ON comment_replies(comment_id, user_id);
+      CREATE TRIGGER IF NOT EXISTS replies_limit BEFORE INSERT ON comment_replies
+      WHEN (SELECT COUNT(*) FROM comment_replies WHERE comment_id=NEW.comment_id AND user_id=NEW.user_id) >= 2
+      BEGIN SELECT RAISE(ABORT, 'reply_limit'); END;
+    `);
+    initializeNotifications(db);
+  });
   initializeAccountEmail(db);
   initializeBans(db);
   initializeTopFive(db);
@@ -232,7 +251,9 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
         requireActive(userId);
         const { body } = await readBody(req);
         if (!db.prepare('SELECT 1 FROM comments WHERE id=?').get(commentId)) fail(404, 'Comentário não encontrado.');
-        if (typeof body !== 'string' || !body.trim() || Array.from(body).length > 35 || body.includes('\0')) fail(400, 'Escreva uma resposta de 1 a 35 caracteres.');
+        if (typeof body !== 'string' || !body.trim() || Array.from(body).length > REPLY_MAX_LENGTH || body.includes('\0')) {
+          fail(400, `Escreva uma resposta de 1 a ${REPLY_MAX_LENGTH} caracteres.`);
+        }
         let inserted;
         try {
           inserted = db.prepare('INSERT INTO comment_replies(comment_id,user_id,body,created_at) VALUES (?,?,?,?)').run(commentId, userId, body.trim(), new Date().toISOString());

@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
 import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { initializeCommunity } from '../src/community/community.js';
+import { initializeNotifications } from '../src/community/notifications.js';
 
 test('comments: authentication, ownership, validation, ratings, pagination, counts and restart persistence', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'buscagames-comments-'));
@@ -54,11 +56,11 @@ test('comments: authentication, ownership, validation, ratings, pagination, coun
     const other = await activateTestAccount(request, mailbox, secondAccount);
     const replies = `/api/comments/${id}/replies`;
     assert.equal((await request(replies, 'POST', { body: 'Olá' })).status, 401);
-    for (const body of ['', '  ', 'a'.repeat(36), null, 42, 'a\0b']) {
+    for (const body of ['', '  ', 'a'.repeat(101), null, 42, 'a\0b']) {
       assert.equal((await request(replies, 'POST', { body }, other.cookie)).status, 400);
     }
     assert.equal((await request('/api/comments/999999/replies', 'POST', { body: 'Oi' }, cookie)).status, 404);
-    assert.equal((await request(replies, 'POST', { body: '😀'.repeat(35), userId: registered.data.user.id }, other.cookie)).status, 201);
+    assert.equal((await request(replies, 'POST', { body: '😀'.repeat(100), userId: registered.data.user.id }, other.cookie)).status, 201);
     const concurrent = await Promise.all([1, 2].map(() => request(replies, 'POST', { body: 'Concordo!' }, other.cookie)));
     assert.deepEqual(concurrent.map(result => result.status).sort(), [201, 409]);
     assert.equal((await request(replies, 'GET', undefined, other.cookie)).data.ownCount, 2);
@@ -109,4 +111,35 @@ test('comments: authentication, ownership, validation, ratings, pagination, coun
     assert.equal((await request(`/api/comments/${id}`, 'DELETE', { version: 2 }, login.cookie)).status, 404);
     assert.equal(db.prepare('SELECT title FROM games WHERE id=1').get().title, 'Jogo original');
   } finally { await stop(); rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('migrates the 35-character reply table with existing replies and notifications', (t) => {
+  const db = openCatalog(':memory:');
+  t.after(() => db.close());
+  const { sql } = db.prepare("SELECT sql FROM sqlite_schema WHERE name='comment_replies'").get();
+  db.exec(`DROP TABLE comment_replies; ${sql.replace('BETWEEN 1 AND 100', 'BETWEEN 1 AND 35')};`);
+  initializeNotifications(db);
+  upsertGames(db, [{ id: 1, name: 'Jogo' }]);
+  db.exec(`
+    INSERT INTO users(id,name,email,password_hash,salt) VALUES
+      (1,'Ana','ana@example.com','unused','unused'), (2,'Bruno','bruno@example.com','unused','unused');
+    INSERT INTO comments(id,game_id,user_id,body,created_at) VALUES (1,1,1,'Comentário',CURRENT_TIMESTAMP);
+  `);
+  const insert = db.prepare('INSERT INTO comment_replies(id,comment_id,user_id,body,created_at) VALUES (?,1,2,?,CURRENT_TIMESTAMP)');
+  const countNotifications = () => db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE kind='reply'").get().n;
+  insert.run(7, 'Resposta antiga');
+  insert.run(50, 'Resposta excluída');
+  db.exec('DELETE FROM comment_replies WHERE id=50');
+  assert.throws(() => insert.run(null, 'a'.repeat(36)), /CHECK constraint/);
+
+  initializeCommunity(db);
+  initializeCommunity(db);
+  assert.deepEqual(db.prepare('SELECT id, body FROM comment_replies').all().map(({ id, body }) => [id, body]), [[7, 'Resposta antiga']]);
+  assert.equal(countNotifications(), 2);
+  assert.throws(() => insert.run(null, '😀'.repeat(101)), /CHECK constraint/);
+  assert.equal(insert.run(null, '😀'.repeat(100)).lastInsertRowid, 51);
+  assert.equal(countNotifications(), 3);
+  assert.throws(() => insert.run(null, 'Terceira resposta'), /reply_limit/);
+  db.exec('DELETE FROM comments WHERE id=1');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM comment_replies').get().n, 0);
 });

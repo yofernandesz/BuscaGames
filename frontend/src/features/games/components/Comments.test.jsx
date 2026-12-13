@@ -29,7 +29,7 @@ function open(compact = false) {
 }
 const count = () => screen.getByText('Comentários publicados').parentElement.querySelector('dd');
 
-it('responde com até 35 caracteres, preserva falhas e bloqueia a terceira resposta', async () => {
+it('responde com até 100 caracteres, preserva falhas e bloqueia a terceira resposta', async () => {
   comments = [{ id: 1, userId: 1, author: 'Ana', body: 'Ótimo jogo', createdAt: '2026-11-02T12:00:00Z' }];
   const original = fetch;
   const replies = [];
@@ -49,14 +49,16 @@ it('responde com até 35 caracteres, preserva falhas e bloqueia a terceira respo
   const input = await screen.findByLabelText('Responder a Ana');
   const publish = screen.getByRole('button', { name: 'Publicar resposta' });
   expect(publish).toBeDisabled();
-  fireEvent.change(input, { target: { value: 'a'.repeat(36) } });
+  fireEvent.change(input, { target: { value: 'a'.repeat(101) } });
+  expect(screen.getByText('101/100 caracteres · 0/2 respostas')).toBeInTheDocument();
   expect(publish).toBeDisabled();
-  fireEvent.change(input, { target: { value: '😀'.repeat(35) } });
+  fireEvent.change(input, { target: { value: '😀'.repeat(100) } });
+  expect(screen.getByText('100/100 caracteres · 0/2 respostas')).toBeInTheDocument();
   expect(publish).toBeEnabled();
   fail = true;
   fireEvent.click(publish);
   await screen.findByText('Tente novamente.');
-  expect(input).toHaveValue('😀'.repeat(35));
+  expect(input).toHaveValue('😀'.repeat(100));
   fail = false;
   fireEvent.click(publish);
   await screen.findByText('Resposta publicada.');

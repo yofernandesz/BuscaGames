@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useGames } from '../hooks/useGames';
 import { communityApi } from '../../../lib/communityApi';
+import { REPLY_MAX_LENGTH } from '../../../../../shared/commentPolicy.mjs';
 import '../styles/comments.css';
 
 export default function Comments({ gameId, compact = false }) {
@@ -155,7 +156,7 @@ function CommentReplies({ commentId, author }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (busy || !draft.trim() || length > 35 || data.ownCount >= 2) return;
+    if (busy || !draft.trim() || length > REPLY_MAX_LENGTH || data.ownCount >= 2) return;
     setBusy(true); setError(''); setMessage('');
     try {
       const result = await communityApi(path, { method: 'POST', body: { body: draft } });
@@ -186,8 +187,8 @@ function CommentReplies({ commentId, author }) {
             : <form className="community-form" noValidate onSubmit={submit}>
               <label htmlFor={fieldId}>Responder a {author}</label>
               <input id={fieldId} value={draft} disabled={busy} aria-describedby={`${fieldId}-hint`} onChange={event => setDraft(event.target.value)} />
-              <span id={`${fieldId}-hint`} aria-live="polite">{length}/35 caracteres · {data.ownCount}/2 respostas</span>
-              <button className="btn-details" disabled={busy || !draft.trim() || length > 35}>{busy ? 'Enviando…' : 'Publicar resposta'}</button>
+              <span id={`${fieldId}-hint`} aria-live="polite">{length}/{REPLY_MAX_LENGTH} caracteres · {data.ownCount}/2 respostas</span>
+              <button className="btn-details" disabled={busy || !draft.trim() || length > REPLY_MAX_LENGTH}>{busy ? 'Enviando…' : 'Publicar resposta'}</button>
             </form>}
       </>}
       {busy && !data ? <Skeleton variant="rows" count={2} label="Carregando respostas…" /> : busy && <p role="status">Carregando…</p>}
