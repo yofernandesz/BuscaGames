@@ -56,6 +56,9 @@ export function openCatalog(path) {
     CREATE INDEX IF NOT EXISTS games_classics_order ON games(rating DESC, rating_count DESC, id, released)
       WHERE rating >= 80 AND rating_count >= 50;
     CREATE INDEX IF NOT EXISTS games_search ON games(search);
+    CREATE INDEX IF NOT EXISTS games_search_rank ON games(
+      rating_count DESC, id, search, title, released, retro, json_extract(data, '$.genres')
+    );
     CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS popularity (
       game_id INTEGER NOT NULL, day TEXT NOT NULL, value REAL NOT NULL, calculated INTEGER NOT NULL,
@@ -125,7 +128,10 @@ export const SECTIONS = [
 ];
 
 export function listGames(db, { section = '', query = '', genre = '', nameOnly = false, page = 1, limit = 12 } = {}, now = Math.floor(Date.now() / 1000)) {
-  let from = 'games g';
+  // A substring cannot seek into a B-tree. Scan the filters in rank order
+  // instead of fetching a large data/raw row for every candidate.
+  const rankedSearch = (query || genre) && (!section || section === 'retro');
+  let from = rankedSearch ? 'games g INDEXED BY games_search_rank' : 'games g';
   let where = '1=1';
   let order = 'g.rating_count DESC, g.id';
   let extra = '';
@@ -145,9 +151,12 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
       extra = ', p.score, p.samples, p.calculated'; order = 'p.score DESC, g.id';
     }
   } else if (section === 'trending') {
-    from += ' JOIN steam_popularity p ON p.game_id=g.id';
+    // Start with the small monitored set instead of probing it for every game.
+    from = 'steam_popularity p CROSS JOIN games g ON g.id=p.game_id';
     extra = ', p.value AS score, p.calculated'; order = 'score DESC, g.id';
   } else if (section === 'retro') {
+    // The release index alone requires reading every old game to check retro.
+    if (!rankedSearch) from = 'games g INDEXED BY games_retro_order';
     where = 'g.released <= ? AND (g.retro=1 OR g.released < 978307200)'; params.push(now - 15 * 365.25 * DAY);
   } else if (section === 'classics') {
     where = 'g.released <= ? AND g.rating >= 80 AND g.rating_count >= 50'; params.push(now - 10 * 365.25 * DAY);
@@ -167,12 +176,29 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
   }
   if (genre) {
     where += ` AND instr(g.search, ?) > 0
-      AND EXISTS (SELECT 1 FROM json_each(g.data, '$.genres') AS genre WHERE genre.value = ?)`;
+      AND EXISTS (SELECT 1 FROM json_each(json_extract(g.data, '$.genres')) AS genre WHERE genre.value = ?)`;
     params.push(normalize(genre), genre);
   }
-  const total = db.prepare(`SELECT COUNT(*) AS count FROM ${from}${where === '1=1' ? '' : ' WHERE ' + where}`).get(...params).count;
-  const rows = db.prepare(`SELECT g.data${extra} FROM ${from} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)
-    .all(...params, limit, (page - 1) * limit);
+  const offset = (page - 1) * limit;
+  let total, rows;
+  // One- and two-letter searches often match most of the catalog. A plain
+  // count and an early LIMIT avoid numbering hundreds of thousands of rows.
+  const shortSearch = !section && !genre && !nameOnly && query && query.length <= 2;
+  if (rankedSearch && !shortSearch) {
+    // Count and collect only this page's IDs in one pass over the index.
+    const matches = db.prepare(`SELECT count(*) AS total,
+      json_group_array(id) FILTER (WHERE position BETWEEN ? AND ?) AS ids
+      FROM (SELECT g.id, row_number() OVER (ORDER BY ${order}) AS position
+            FROM ${from} WHERE ${where})`).get(offset + 1, offset + limit, ...params);
+    total = matches.total;
+    rows = db.prepare(`SELECT g.data FROM games g WHERE g.id IN (SELECT value FROM json_each(?))
+      ORDER BY ${order}`).all(matches.ids);
+  } else {
+    const countFrom = shortSearch ? 'games g INDEXED BY games_search' : from;
+    total = db.prepare(`SELECT COUNT(*) AS count FROM ${countFrom}${where === '1=1' ? '' : ' WHERE ' + where}`).get(...params).count;
+    rows = offset >= total ? [] : db.prepare(`SELECT g.data${extra} FROM ${from} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)
+      .all(...params, Math.min(limit, total - offset), offset);
+  }
   const games = rows.map((row) => JSON.parse(row.data));
   const ids = games.map((game) => game.sourceId);
   // Read page metadata in batches, not four or five SQL queries per card.

@@ -13,6 +13,23 @@ const now = new Date('2026-10-23T12:00:00Z');
 const epoch = now.getTime() / 1000;
 const game = (id, patch = {}) => ({ id, name: `Jogo ${id}`, updated_at: epoch - 100, ...patch });
 
+test('ranked substring search keeps ties, partial pages and updates consistent', () => {
+  const db = openCatalog(':memory:');
+  try {
+    const options = { query: 'acao_', nameOnly: true, genre: 'Adventure', limit: 2 };
+    upsertGames(db, [3, 2, 1].map(id => game(id, {
+      name: 'Ação_2', total_rating_count: id === 3 ? 20 : 10, genres: [{ name: 'Adventure' }],
+    })));
+    const ids = page => listGames(db, { ...options, page }).games.map(g => g.sourceId);
+    assert.deepEqual(ids(1), [3, 1]);
+    assert.deepEqual(ids(2), [2]);
+    assert.deepEqual(ids(3), []);
+    upsertGames(db, [game(3, { name: 'AçãoX2', genres: [{ name: 'Adventure' }] })]);
+    assert.equal(listGames(db, options).total, 2);
+    assert.deepEqual(ids(1), [1, 2]);
+  } finally { db.close(); }
+});
+
 test('genres and themes appear in lists and details and are searchable in Portuguese', async () => {
   const db = openCatalog(':memory:');
   const app = createApp(db);
