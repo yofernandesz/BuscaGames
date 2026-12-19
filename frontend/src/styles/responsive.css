@@ -11,7 +11,6 @@
   .logo-tagline { font-size: 0.5rem; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-creator { padding-inline-start: 0; border-inline-start: 0; }
 }
 
 @media (width < 1360px) {
@@ -56,7 +55,7 @@
 
   .main-nav .notification-button { justify-self: center; }
   .footer-main { grid-template-columns: minmax(0, 1fr); }
-  .footer-creator, .footer-resources {
+  .footer-resources {
     padding: 16px 0 0;
     border: 0;
     border-block-start: 1px solid var(--line);

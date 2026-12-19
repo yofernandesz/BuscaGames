@@ -266,7 +266,7 @@ main {
 }
 .footer-main {
   display: grid;
-  grid-template-columns: 1.1fr 1fr minmax(0, .8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .85fr);
   align-items: start;
   gap: clamp(20px, 4vw, 56px);
   padding-block: clamp(32px, 5vw, 64px);
@@ -274,7 +274,17 @@ main {
 
 .footer-brand .logo { width: fit-content; }
 .footer-brand > p { max-width: 28ch; margin-top: 14px; line-height: 1.5; }
-.footer-creator, .footer-resources {
+.footer-creator {
+  container-type: inline-size;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--neon-purple) 36%, var(--bg-2));
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--neon-purple) 14%, transparent), transparent 65%),
+    var(--surface-raised);
+}
+
+.footer-resources {
   padding-inline-start: clamp(16px, 2.5vw, 32px);
   border-inline-start: 1px solid var(--line);
 }
@@ -288,25 +298,48 @@ main {
 
 .footer-creator h2 { margin: 8px 0 16px; color: var(--text-hi); font: 600 clamp(1.2rem, 2.4vw, 1.65rem)/1.2 var(--font-display); }
 .footer-creator h2 > span { color: var(--neon-cyan); }
-.footer-socials { display: flex; flex-wrap: wrap; gap: 8px; }
-.footer-socials a {
-  display: inline-flex;
+.footer-developer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container (width < 16rem) {
+  .footer-developer-links { grid-template-columns: minmax(0, 1fr); }
+}
+
+.footer-developer-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) - 5px);
   color: var(--text-hi);
-  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
-  font-size: .85rem;
+  background-color: var(--bg-1);
+  font-size: .9rem;
   font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 
-.footer-socials svg { width: 17px; height: 17px; flex-shrink: 0; }
-.footer-external { color: inherit; }
-.footer-socials a:is(:hover, :focus-visible) { background: var(--bg-2); border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.footer-developer-links a.footer-developer-link--featured {
+  border-color: color-mix(in srgb, var(--neon-cyan) 40%, var(--bg-2));
+  background-color: color-mix(in srgb, var(--neon-cyan) 9%, var(--bg-2));
+}
+
+.footer-developer-links svg { width: 17px; height: 17px; color: var(--text-lo); }
+.footer-developer-links .footer-external { width: 14px; height: 14px; }
+.footer-developer-link--featured svg { color: var(--neon-cyan); }
+.footer-developer-links a:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--neon-cyan) 16%, var(--bg-2));
+  border-color: var(--neon-cyan);
+}
+
+.footer-developer-links a:is(:hover, :focus-visible) svg { color: var(--neon-cyan); }
 .footer-privacy-actions { display: grid; justify-items: start; margin-top: 6px; }
 .footer-privacy-actions .btn-ghost {
   justify-content: flex-start;
@@ -328,7 +361,7 @@ main {
 .site-footer a:active { opacity: .8; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.main-nav a, .header-login, .footer-socials a, .footer-bottom a) {
+  :is(.main-nav a, .header-login, .footer-developer-links a, .footer-bottom a) {
     transition: color .16s ease, background-color .18s ease, border-color .18s ease, scale .14s ease;
   }
 
@@ -340,9 +373,9 @@ main {
   .main-nav a:is(.active, :hover, :focus-visible)::after { scale: 1; }
   :is(.header-login > span, .footer-external, .footer-bottom a > span) { transition: translate .2s cubic-bezier(.22, 1, .36, 1); }
   .header-login:not(:disabled):is(:hover, :focus-visible) > span,
-  .footer-socials a:is(:hover, :focus-visible) .footer-external,
+  .footer-developer-links a:is(:hover, :focus-visible) .footer-external,
   .footer-bottom a:is(:hover, :focus-visible) > span { translate: 2px -2px; }
-  :is(.main-nav a, .header-login:not(:disabled), .footer-socials a):active { scale: .98; }
+  :is(.main-nav a, .header-login:not(:disabled), .footer-developer-links a):active { scale: .98; }
 }
 
 .price {
