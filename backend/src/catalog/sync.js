@@ -88,17 +88,9 @@ export async function synchronize(db, client, { now = new Date(), maxPages = 20,
       }
     }
 
-    // Older imports never requested themes. Refresh them even without an IGDB updated_at change.
-    for (let page = 0; page < maxPages; page++) {
-      const ids = db.prepare("SELECT id FROM games WHERE id > ? AND json_type(data, '$.themes') IS NULL ORDER BY id LIMIT ?")
-        .all(getState(db, 'themesCursor', 0), pageSize).map((row) => row.id);
-      if (!ids.length) break;
-      const rows = await query('games', `fields ${GAME_FIELDS}; where id = (${ids.join(',')}); limit ${pageSize};`);
-      transaction(db, () => {
-        upsertGames(db, rows);
-        setState(db, 'themesCursor', ids.at(-1));
-      });
-    }
+    // Fill newly imported fields even when a game's IGDB updated_at hasn't changed.
+    await backfillGameField(db, query, 'themes', maxPages, pageSize);
+    await backfillGameField(db, query, 'ageRating', maxPages, pageSize);
 
     for (const ids of chunks([...related])) save(await query('games', `fields ${GAME_FIELDS}; where id = (${ids.join(',')}); limit 500;`));
     transaction(db, () => {
@@ -114,6 +106,20 @@ export async function synchronize(db, client, { now = new Date(), maxPages = 20,
   } finally {
     setState(db, 'syncing', false);
     db.prepare('DELETE FROM lease WHERE owner=?').run(owner);
+  }
+}
+
+async function backfillGameField(db, query, field, maxPages, pageSize) {
+  const cursor = `${field}Cursor`;
+  const missing = db.prepare('SELECT id FROM games WHERE id > ? AND json_type(data, ?) IS NULL ORDER BY id LIMIT ?');
+  for (let page = 0; page < maxPages; page++) {
+    const ids = missing.all(getState(db, cursor, 0), `$.${field}`, pageSize).map((row) => row.id);
+    if (!ids.length) break;
+    const rows = await query('games', `fields ${GAME_FIELDS}; where id = (${ids.join(',')}); limit ${pageSize};`);
+    transaction(db, () => {
+      upsertGames(db, rows);
+      setState(db, cursor, ids.at(-1));
+    });
   }
 }
 

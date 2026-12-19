@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { label, localizeGame } from './localization.js';
 import { enqueuePriceIds, needsPriceRefresh, steamRetryAt } from './prices.js';
 import { initializeCommunity } from '../community/community.js';
+import { selectAgeRating } from './age-rating.js';
 
 export const DAY = 86400;
 export const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -28,6 +29,7 @@ function mapGame(raw) {
     price: null, rating: 0,
     sourceRating: Number.isFinite(raw.total_rating) ? raw.total_rating : null,
     sourceRatingCount: raw.total_rating_count ?? 0,
+    ageRating: selectAgeRating(raw.age_ratings),
     releaseDate: raw.first_release_date ? new Date(raw.first_release_date * 1000).toISOString().slice(0, 10) : null,
     type: raw.game_type?.type || 'Tipo não informado',
     parentId: raw.parent_game ? `igdb-${raw.parent_game}` : null,
@@ -77,6 +79,9 @@ export function openCatalog(path) {
     CREATE TABLE IF NOT EXISTS game_prices (game_id INTEGER PRIMARY KEY, app_id TEXT NOT NULL, amount INTEGER, initial INTEGER, status TEXT NOT NULL, checked_at TEXT, retry_at TEXT);
     CREATE TABLE IF NOT EXISTS price_queue (game_id INTEGER PRIMARY KEY, requested TEXT NOT NULL, priority INTEGER NOT NULL DEFAULT 0);
   `);
+  if (!db.prepare('PRAGMA table_info(game_prices)').all().some((column) => column.name === 'age_rating')) {
+    db.exec('ALTER TABLE game_prices ADD COLUMN age_rating TEXT');
+  }
   if (!db.prepare('PRAGMA table_info(localization_queue)').all().some((column) => column.name === 'priority')) {
     db.exec('ALTER TABLE localization_queue ADD COLUMN priority INTEGER NOT NULL DEFAULT 0');
   }

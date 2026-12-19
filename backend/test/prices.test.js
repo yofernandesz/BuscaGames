@@ -10,6 +10,18 @@ const seed = (db, id = 1) => {
 };
 const paid = { is_free: false, price_overview: { currency: 'BRL', initial: 19990, final: 5997 } };
 
+test('Brazilian Steam ratings override a zero required_age and stay tied to the exact app', () => {
+  const db = openCatalog(':memory:');
+  try {
+    const game = seed(db);
+    saveSteamPrice(db, game, '1', { ...paid, required_age: 0, ratings: { dejus: { rating: '18' } } });
+    assert.deepEqual(listGames(db).games[0].ageRating, { system: 'Steam', age: 18 });
+    saveSteamPrice(db, game, '1', {});
+    assert.equal(priceFields(db, game).ageRating.age, 18);
+    assert.equal(priceFields(db, { ...game, websites: [] }).ageRating, null);
+  } finally { db.close(); }
+});
+
 test('Steam URL variants use exact IDs and unlinked editions have an explicit status', () => {
   const db = openCatalog(':memory:');
   try {

@@ -102,6 +102,52 @@ test('theme backfill refreshes old unchanged games and resumes after failure', a
   } finally { db.close(); }
 });
 
+test('age ratings reach lists and details and are backfilled for unchanged games', async () => {
+  const db = openCatalog(':memory:');
+  const app = createApp(db);
+  const classified = (name, rating) => ({ organization: { name }, rating_category: { rating } });
+  const ratings = [
+    [classified('PEGI', '18'), classified('CLASS_IND', 'Livre')],
+    [classified('ESRB', 'Mature 17+'), classified('PEGI', '18')],
+    [classified('ClassInd', 'CLASS_IND_Eighteen')],
+    [classified('ESRB', 'Rating Pending')],
+    [classified('Classificação Indicativa', '6 anos')],
+    [classified('ESRB', 'Mature 17+')],
+  ];
+  try {
+    upsertGames(db, ratings.map((_, index) => game(index + 1)));
+    db.exec("UPDATE games SET data=json_remove(data, '$.ageRating')");
+    setState(db, 'importComplete', true);
+    let interrupted = true;
+    const requested = [];
+    const client = { query: async (endpoint, body) => {
+      const match = body.match(/where id = \(([\d,]+)\); limit 2;/);
+      if (endpoint !== 'games' || !match) return [];
+      assert.ok(body.includes('age_ratings.organization.name,age_ratings.rating_category.rating'));
+      const ids = match[1].split(',').map(Number);
+      requested.push(ids);
+      if (ids[0] === 3 && interrupted) throw new Error('age rating outage');
+      return ids.map((id) => game(id, { age_ratings: ratings[id - 1] }));
+    } };
+    await assert.rejects(synchronize(db, client, { now, pageSize: 2 }), /age rating outage/);
+    assert.equal(getState(db, 'ageRatingCursor'), 2);
+    interrupted = false;
+    await synchronize(db, client, { now, pageSize: 2 });
+    assert.deepEqual(requested, [[1, 2], [3, 4], [3, 4], [5, 6]]);
+    const { games } = listGames(db);
+    assert.deepEqual(games.map((entry) => entry.ageRating), [
+      { system: 'PEGI', age: 18 }, { system: 'PEGI', age: 18 },
+      { system: 'ClassInd', age: 18 }, null,
+      { system: 'ClassInd', age: 6 }, { system: 'ESRB', age: 17 },
+    ]);
+    await new Promise((resolve) => app.listen(0, '127.0.0.1', resolve));
+    const detail = await fetch(`http://127.0.0.1:${app.address().port}/api/games/igdb-3`).then((response) => response.json());
+    assert.deepEqual(detail.ageRating, games[2].ageRating);
+    await synchronize(db, client, { now, pageSize: 2 });
+    assert.equal(requested.length, 4);
+  } finally { if (app.listening) await new Promise((resolve) => app.close(resolve)); db.close(); }
+});
+
 test('persistent upsert, optional data, accent search, literal wildcards and atomic rollback', () => {
   const dir = mkdtempSync(join(tmpdir(), 'buscagames-'));
   let db = openCatalog(join(dir, 'catalog.sqlite'));

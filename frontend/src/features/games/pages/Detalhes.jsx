@@ -12,6 +12,8 @@ import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "../components/GameImage";
 import GenreTags from "../components/GenreTags";
 import ShareButton from "../../../components/ui/ShareButton";
+import AgeRating from "../components/AgeRating";
+import { resolveAgeRating } from "../../../../../shared/ageRatings.mjs";
 
 export default function Detalhes() {
   const { id } = useParams();
@@ -38,7 +40,7 @@ export default function Detalhes() {
     );
   }
 
-  return <GameDetails key={game.id} game={game} rateGame={rateGame} />;
+  return <GameEntry key={game.id} game={game} rateGame={rateGame} />;
 }
 
 function RemoteDetails({ id, rateGame }) {
@@ -49,7 +51,36 @@ function RemoteDetails({ id, rateGame }) {
     {loading ? <Skeleton variant="details" label="Carregando detalhes..." /> : <p role="alert">{error}</p>}
     <Link className="back-link" to="/">Voltar ao catálogo</Link>
   </main></>;
-  return <GameDetails game={{ ...data, rating: game?.rating ?? 0 }} rateGame={rateGame} />;
+  return <GameEntry game={{ ...data, rating: game?.rating ?? 0 }} rateGame={rateGame} />;
+}
+
+function GameEntry({ game, rateGame }) {
+  const [confirmed, setConfirmed] = useState(false);
+  const heading = useRef(null);
+  const age = resolveAgeRating(game.id, game.ageRating)?.age;
+  const unknown = !Number.isInteger(age) || age < 0;
+  const requiresConfirmation = (unknown || age >= 18) && !confirmed;
+  useEffect(() => {
+    if (requiresConfirmation) heading.current?.focus({ preventScroll: true });
+  }, [requiresConfirmation]);
+
+  if (!requiresConfirmation) return <GameDetails game={game} rateGame={rateGame} />;
+  return (
+    <>
+      <Header />
+      <main className="age-confirmation">
+        <section className="age-confirmation-panel" aria-labelledby="age-confirmation-title">
+          <AgeRating game={game} variant="gate" />
+          <h1 id="age-confirmation-title" ref={heading} tabIndex={-1}>Confirme sua idade</h1>
+          <p>{unknown && "Ainda não temos uma classificação confirmada. "}Para abrir a ficha de <strong>{game.title}</strong>, confirme que você tem 18 anos ou mais.</p>
+          <div className="age-confirmation-actions">
+            <button type="button" className="btn-details" onClick={() => setConfirmed(true)}>Tenho 18 anos ou mais</button>
+            <Link className="btn-ghost" to="/" replace>Voltar ao catálogo</Link>
+          </div>
+        </section>
+      </main>
+    </>
+  );
 }
 
 function GameGallery({ game }) {
@@ -144,10 +175,21 @@ function GameDetails({ game, rateGame }) {
           <header className="details-heading page-masthead">
             <h1 className="details-title" ref={heading} tabIndex={-1}>{game.title}</h1>
             <FavoriteButton game={game} />
+            <AgeRating game={game} variant="detail" />
             <GenreTags game={game} />
             <ShareButton key={game.id} to={`/jogo/${encodeURIComponent(game.id)}`} title={game.title} label="Compartilhar jogo" />
           </header>
-          <GameGallery game={game} />
+          <div className="details-overview">
+            <GameGallery game={game} />
+            <section className="details-about" aria-labelledby="details-about-title">
+              <h2 id="details-about-title">Sobre o jogo</h2>
+              <p className="details-summary" lang="pt-BR">{game.summary || (
+                game.summaryStatus === "quota" ? "A tradução aguarda a renovação da cota diária. Uma nova tentativa será feita automaticamente." :
+                game.summaryStatus === "unavailable" ? "Não foi possível obter a descrição em português agora. O sistema tentará novamente automaticamente." :
+                game.summaryPending ? "Descrição em português aguardando processamento automático." : "Descrição ainda não disponibilizada pela fonte."
+              )}</p>
+            </section>
+          </div>
           <div className="details-body">
             <div className="card-modes">
               {game.modes.map((mode) => (
@@ -160,7 +202,6 @@ function GameDetails({ game, rateGame }) {
             {game.source && <section className="details-facts" aria-labelledby="details-facts-title">
               <h2 id="details-facts-title">Informações da IGDB</h2>
               <p>{game.type} · {game.releaseDate || "Data de lançamento não informada"}</p>
-              <p>Plataformas: {game.platforms?.join(", ") || "Não informadas"}</p>
               <p>{game.sourceRating == null ? "IGDB: sem nota" : `IGDB: ${game.sourceRating.toFixed(1)}/100 (${game.sourceRatingCount} avaliações)`}</p>
               <p>Empresas: {game.companies?.join(", ") || "Não informadas"}</p>
               <a href={game.sourceUrl} target="_blank" rel="noreferrer">Ver fonte na IGDB</a>
@@ -176,12 +217,8 @@ function GameDetails({ game, rateGame }) {
               onChange={(rating) => rateGame(game.id, rating)}
             />
             <section className="details-description-block">
-              <h2>Sobre o jogo</h2>
-              <p className="details-summary" lang="pt-BR">{game.summary || (
-                game.summaryStatus === "quota" ? "A tradução aguarda a renovação da cota diária. Uma nova tentativa será feita automaticamente." :
-                game.summaryStatus === "unavailable" ? "Não foi possível obter a descrição em português agora. O sistema tentará novamente automaticamente." :
-                game.summaryPending ? "Descrição em português aguardando processamento automático." : "Descrição ainda não disponibilizada pela fonte."
-              )}</p>
+              <h2>Plataformas que rodam o jogo</h2>
+              <div className="card-modes">{game.platforms?.length ? game.platforms.map((platform) => <span className="mode-chip" key={platform}>{platform}</span>) : <p>Plataformas não informadas pela fonte.</p>}</div>
             </section>
             <section className="details-description-block">
               <h2>Requisitos mínimos (PC)</h2>
@@ -192,8 +229,6 @@ function GameDetails({ game, rateGame }) {
                 "Requisitos mínimos de PC não disponibilizados pela fonte."
               )}</p>
               {game.requirementsSource && <a href={game.requirementsSource} target="_blank" rel="noreferrer">Consultar requisitos na Steam ↗</a>}
-              <h2>Plataformas que rodam o jogo</h2>
-              <div className="card-modes">{game.platforms?.length ? game.platforms.map((platform) => <span className="mode-chip" key={platform}>{platform}</span>) : <p>Plataformas não informadas pela fonte.</p>}</div>
             </section>
           </div>
         </article>

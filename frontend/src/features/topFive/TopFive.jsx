@@ -4,6 +4,7 @@ import Skeleton from '../../components/ui/Skeleton';
 import { useCommunityQuery } from '../../hooks/useCommunityQuery';
 import { communityApi } from '../../lib/communityApi';
 import GameImage from '../games/components/GameImage';
+import AgeRating from '../games/components/AgeRating';
 import StarRating from '../games/components/StarRating';
 import { useCatalog } from '../games/hooks/useCatalog';
 import { useGames } from '../games/hooks/useGames';
@@ -40,6 +41,7 @@ export function TopFiveSection({ games, own = false }) {
           <div>
             <strong>{game.title}</strong>
             <small>{[game.releaseDate?.slice(0, 4), game.genres?.[0]].filter(Boolean).join(' · ')}</small>
+            <AgeRating game={game} />
             {game.rating > 0 && <span className="top-five-score">Nota do perfil · {game.rating}/5</span>}
           </div>
         </Link>

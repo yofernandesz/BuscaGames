@@ -1,6 +1,9 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { combinedAgeRating, steamAgeRating } from './age-rating.js';
+
 const MAX_AGE = 6 * 3600000;
+
 export const steamAppId = (game) => (game.websites || [])
   .map((site) => site.url?.match(/^https?:\/\/(?:www\.)?store\.steampowered\.com\/app\/([1-9]\d*)(?:[/?#]|$)/i)?.[1]).find(Boolean) || null;
 
@@ -57,6 +60,7 @@ async function requestSteamApp(db, appId, language, fetcher) {
 export function needsPriceRefresh(game, saved) {
   const appId = steamAppId(game);
   if (!appId) return false;
+  if (!game.ageRating && saved?.age_rating === null && saved.status !== 'error') return true;
   const maxAge = saved?.status === 'unavailable' ? 24 * 3600000 : MAX_AGE;
   return !(saved?.app_id === appId && saved.status !== 'error' && Date.now() - Date.parse(saved.checked_at) < maxAge);
 }
@@ -89,9 +93,14 @@ export function saveSteamPrice(db, game, appId, data) {
   const amount = paid ? offer.final : free ? 0 : null;
   const initial = paid ? offer.initial : free ? 0 : null;
   const status = paid ? 'ready' : free ? 'free' : 'unavailable';
-  db.prepare(`INSERT OR REPLACE INTO game_prices
-    (game_id, app_id, amount, initial, status, checked_at, retry_at) VALUES (?, ?, ?, ?, ?, ?, NULL)`)
-    .run(game.sourceId, appId, amount, initial, status, new Date().toISOString());
+  const age = steamAgeRating(data);
+  db.prepare(`INSERT INTO game_prices
+    (game_id, app_id, amount, initial, status, checked_at, retry_at, age_rating) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)
+    ON CONFLICT(game_id) DO UPDATE SET app_id=excluded.app_id, amount=excluded.amount,
+      initial=excluded.initial, status=excluded.status, checked_at=excluded.checked_at, retry_at=NULL,
+      age_rating=CASE WHEN app_id=excluded.app_id AND excluded.age_rating='null'
+        THEN coalesce(age_rating,'null') ELSE excluded.age_rating END`)
+    .run(game.sourceId, appId, amount, initial, status, new Date().toISOString(), JSON.stringify(age));
   db.prepare('DELETE FROM price_queue WHERE game_id=?').run(game.sourceId);
   invalidatePrices(db);
 }
@@ -103,6 +112,7 @@ export function priceFields(db, game, saved = db.prepare('SELECT * FROM game_pri
   const retryAt = [appId && cooldown, current?.retry_at]
     .filter((value) => Date.parse(value) > Date.now()).sort().at(-1) || null;
   return {
+    ageRating: combinedAgeRating(game, current),
     price: current?.amount == null ? null : current.amount / 100,
     priceInitial: current?.initial == null ? null : current.initial / 100,
     priceCurrency: appId ? 'BRL' : null,
@@ -138,6 +148,7 @@ export async function processPrices(db, fetcher = fetch) {
         ON CONFLICT(game_id) DO UPDATE SET status='error', retry_at=excluded.retry_at,
           amount=CASE WHEN app_id=excluded.app_id THEN amount ELSE NULL END,
           initial=CASE WHEN app_id=excluded.app_id THEN initial ELSE NULL END,
+          age_rating=CASE WHEN app_id=excluded.app_id THEN age_rating ELSE NULL END,
           checked_at=CASE WHEN app_id=excluded.app_id THEN checked_at ELSE NULL END,
           app_id=excluded.app_id`)
         .run(game.sourceId, appId, retryAt);

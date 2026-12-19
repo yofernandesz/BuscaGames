@@ -170,6 +170,7 @@ it("permite escolher com armazenamento bloqueado e falha ao consultar a sessão"
 describe("Catálogo sincronizado", () => {
   const remoteGame = {
     id: "igdb-42", title: "Jogo real da API", source: "IGDB", sourceUrl: "https://www.igdb.com/games/test",
+    ageRating: { system: "ClassInd", age: 12 },
     genre: "Ação", modes: [], platforms: ["PC"], price: null, rating: 0,
     sourceRating: 87.4, sourceRatingCount: 120, type: "Main Game", summary: "Resumo da fonte",
     description: "Descrição completa da fonte", relatedIds: ["igdb-43"],
@@ -284,6 +285,62 @@ describe("Catálogo sincronizado", () => {
     fireEvent.click(screen.getByRole("link", { name: "Conteúdo 1" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Expansão" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ver jogo base" })).toHaveAttribute("href", "/jogo/igdb-42");
+  });
+
+  it("pede confirmação em cada ficha 18+ antes de montar a galeria ou os comentários", async () => {
+    localStorage.setItem("buscagames:cookie-choice", "rejected");
+    vi.mocked(fetch).mockImplementation(async (url) => ({ ok: true, json: async () => {
+      if (url.endsWith("igdb-43")) return {
+        ...remoteGame, id: "igdb-43", title: "Expansão", ageRating: { system: "PEGI", age: 18 }, relatedIds: [],
+      };
+      if (url === "/api/home") return { sections: [], catalog: emptyPage, status: {} };
+      return { ...remoteGame, ageRating: { system: "ClassInd", age: 18 } };
+    } }));
+    render(<MemoryRouter initialEntries={["/jogo/igdb-42"]}><App /></MemoryRouter>);
+    const gate = await screen.findByRole("heading", { name: "Confirme sua idade" });
+    expect(gate).toHaveFocus();
+    expect(screen.getByText("18 anos · ClassInd")).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Imagens do jogo" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Comentários da comunidade" })).not.toBeInTheDocument();
+    expect(vi.mocked(communityApi).mock.calls.some(([url]) => url.includes("/comments"))).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Tenho 18 anos ou mais" }));
+    expect(screen.getByRole("heading", { level: 1, name: remoteGame.title })).toHaveFocus();
+    expect(screen.getByRole("group", { name: "Imagens do jogo" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Conteúdo 1" }));
+    expect(await screen.findByRole("heading", { name: "Confirme sua idade" })).toHaveFocus();
+    expect(screen.getByText("18 anos · PEGI")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Voltar ao catálogo" }));
+    expect(screen.queryByRole("heading", { name: "Confirme sua idade" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Expansão" })).not.toBeInTheDocument();
+  });
+
+  it("pede confirmação quando falta classificação sem atribuir uma faixa inventada", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ ...remoteGame, ageRating: null }) });
+    render(<MemoryRouter initialEntries={["/jogo/igdb-42#comentarios"]}><App /></MemoryRouter>);
+    expect(await screen.findByRole("heading", { name: "Confirme sua idade" })).toHaveFocus();
+    expect(screen.getByText("Não informada")).toBeInTheDocument();
+    expect(screen.queryByText(remoteGame.summary)).not.toBeInTheDocument();
+  });
+
+  it.each([["igdb-1020", "PEGI"], ["igdb-134709", "Xbox Brasil"]])("mostra 18 anos para %s com API antiga", async (id, system) => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({
+      ...remoteGame, id, title: "Grand Theft Auto V", ageRating: undefined,
+    }) });
+    render(<MemoryRouter initialEntries={[`/jogo/${id}`]}><App /></MemoryRouter>);
+    expect(await screen.findByText(`18 anos · ${system}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tenho 18 anos ou mais" }));
+    expect(screen.getByText(`18 anos · ${system}`)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Imagens do jogo" })).toBeInTheDocument();
+  });
+
+  it("exibe 16 anos na ficha sem pedir confirmação", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({
+      ...remoteGame, ageRating: { system: "ClassInd", age: 16 },
+    }) });
+    render(<MemoryRouter initialEntries={["/jogo/igdb-42"]}><App /></MemoryRouter>);
+    expect(await screen.findByText("16 anos · ClassInd")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Imagens do jogo" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Confirme sua idade" })).not.toBeInTheDocument();
   });
 
   it("combina categoria e busca, mantém o filtro na paginação e permite removê-lo", async () => {

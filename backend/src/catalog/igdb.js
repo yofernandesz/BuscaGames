@@ -3,7 +3,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 export const GAME_FIELDS = `name,slug,summary,storyline,updated_at,first_release_date,
   cover.image_id,screenshots.image_id,genres.name,themes.name,platforms.name,platforms.generation,
   game_modes.name,total_rating,total_rating_count,game_type.type,parent_game,dlcs,expansions,
-  standalone_expansions,involved_companies.company.name,release_dates.*,websites.*`;
+  standalone_expansions,involved_companies.company.name,release_dates.*,websites.*,
+  age_ratings.organization.name,age_ratings.rating_category.rating`;
 
 export class IgdbClient {
   constructor({ clientId, clientSecret, fetcher = fetch, wait = sleep }) {

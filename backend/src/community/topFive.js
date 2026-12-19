@@ -1,4 +1,6 @@
 import { accountTransaction } from './accountEmail.js';
+import { combinedAgeRating } from '../catalog/age-rating.js';
+import { steamAppId } from '../catalog/prices.js';
 
 export function initializeTopFive(db) {
   accountTransaction(db, () => db.exec(`
@@ -23,12 +25,15 @@ export function needsTopFive(db, userId) {
 }
 
 export function readTopFive(db, userId) {
-  return db.prepare(`SELECT t.position, g.data, r.rating
+  return db.prepare(`SELECT t.position, g.data, r.rating, p.app_id, p.age_rating
     FROM user_top_five t JOIN games g ON g.id=t.game_id
+    LEFT JOIN game_prices p ON p.game_id=t.game_id
     LEFT JOIN user_ratings r ON r.user_id=t.user_id AND r.game_id=t.game_id
-    WHERE t.user_id=? ORDER BY t.position`).all(userId).map(({ position, data, rating }) => {
-    const { id, title, cover, releaseDate, genres } = JSON.parse(data);
-    return { id, title, cover, releaseDate, genres, position, rating };
+    WHERE t.user_id=? ORDER BY t.position`).all(userId).map(({ position, data, rating, ...saved }) => {
+    const game = JSON.parse(data);
+    const { id, title, cover, releaseDate, genres } = game;
+    const ageRating = combinedAgeRating(game, saved.app_id === steamAppId(game) ? saved : null);
+    return { id, title, cover, releaseDate, genres, ageRating, position, rating };
   });
 }
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "./GameImage";
+import AgeRating from "./AgeRating";
 
 const TRACKS = [
   { title: "Flower In A Hurricane", artist: "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard", videoId: "5dPwBWvmcbQ" },
@@ -23,6 +24,7 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
       <h2 className="gta-award"><span className="gta-award-title">goty</span><span className="gta-award-label">Jogo do Ano</span></h2>
       <p className="gta-location">LEONIDA · VICE CITY</p>
       <h3 className="gta-game-title">Grand Theft Auto <span>VI</span></h3>
+      <AgeRating game={game} />
       <p className="gta-tagline">Um golpe que dá errado. Uma conspiração em Leonida.</p>
       <dl className="gta-facts">
         <div>

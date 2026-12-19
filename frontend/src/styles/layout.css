@@ -362,7 +362,7 @@ main {
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: var(--text-lo);
-  margin: 10px 0 8px;
+  margin: 0 0 8px;
 }
 
 .details-description {

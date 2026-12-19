@@ -686,7 +686,12 @@
   gap: 12px;
 }
 .details-heading .genre-tags, .details-heading .share-action { grid-column: 1 / -1; }
-.details-media, .details-body {
+.details-overview {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.details-media, .details-about, .details-body {
   padding: clamp(12px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -726,6 +731,12 @@
   color: var(--text-hi);
   overflow-wrap: anywhere;
   letter-spacing: -.04em;
+}
+
+.details-about h2 {
+  margin-bottom: 8px;
+  color: var(--text-hi);
+  font: 700 1.125rem/1.3 var(--font-display);
 }
 
 .details-summary {
@@ -825,7 +836,7 @@
   from { opacity: .65; }
   to { opacity: 1; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .details { grid-template-columns: minmax(0, 1fr); }
 }
 
