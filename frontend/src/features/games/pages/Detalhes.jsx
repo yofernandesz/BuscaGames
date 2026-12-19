@@ -12,8 +12,8 @@ import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "../components/GameImage";
 import GenreTags from "../components/GenreTags";
 import ShareButton from "../../../components/ui/ShareButton";
-import AgeRating from "../components/AgeRating";
-import { resolveAgeRating } from "../../../../../shared/ageRatings.mjs";
+import { isAdultGame } from "../../../../../shared/adultGames.mjs";
+import "../styles/age-confirmation.css";
 
 export default function Detalhes() {
   const { id } = useParams();
@@ -57,9 +57,7 @@ function RemoteDetails({ id, rateGame }) {
 function GameEntry({ game, rateGame }) {
   const [confirmed, setConfirmed] = useState(false);
   const heading = useRef(null);
-  const age = resolveAgeRating(game.id, game.ageRating)?.age;
-  const unknown = !Number.isInteger(age) || age < 0;
-  const requiresConfirmation = (unknown || age >= 18) && !confirmed;
+  const requiresConfirmation = isAdultGame(game) && !confirmed;
   useEffect(() => {
     if (requiresConfirmation) heading.current?.focus({ preventScroll: true });
   }, [requiresConfirmation]);
@@ -70,9 +68,8 @@ function GameEntry({ game, rateGame }) {
       <Header />
       <main className="age-confirmation">
         <section className="age-confirmation-panel" aria-labelledby="age-confirmation-title">
-          <AgeRating game={game} variant="gate" />
           <h1 id="age-confirmation-title" ref={heading} tabIndex={-1}>Confirme sua idade</h1>
-          <p>{unknown && "Ainda não temos uma classificação confirmada. "}Para abrir a ficha de <strong>{game.title}</strong>, confirme que você tem 18 anos ou mais.</p>
+          <p>Para abrir a ficha de <strong>{game.title}</strong>, confirme que você tem 18 anos ou mais.</p>
           <div className="age-confirmation-actions">
             <button type="button" className="btn-details" onClick={() => setConfirmed(true)}>Tenho 18 anos ou mais</button>
             <Link className="btn-ghost" to="/" replace>Voltar ao catálogo</Link>
@@ -175,7 +172,6 @@ function GameDetails({ game, rateGame }) {
           <header className="details-heading page-masthead">
             <h1 className="details-title" ref={heading} tabIndex={-1}>{game.title}</h1>
             <FavoriteButton game={game} />
-            <AgeRating game={game} variant="detail" />
             <GenreTags game={game} />
             <ShareButton key={game.id} to={`/jogo/${encodeURIComponent(game.id)}`} title={game.title} label="Compartilhar jogo" />
           </header>

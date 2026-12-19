@@ -1,0 +1,48 @@
+.age-confirmation {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(1.5rem, 6vw, 4rem);
+}
+
+.age-confirmation-panel {
+  display: grid;
+  gap: .9rem;
+  inline-size: min(100%, 32rem);
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at top left, color-mix(in srgb, var(--neon-purple) 16%, transparent), transparent 66%),
+    var(--surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.age-confirmation-panel h1 {
+  justify-self: start;
+  color: var(--text-hi);
+  font: 700 clamp(1.5rem, 5vw, 2.1rem)/1.15 var(--font-display);
+  letter-spacing: -.03em;
+}
+.age-confirmation-panel h1:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 4px; }
+.age-confirmation-panel p { color: var(--text-lo); line-height: 1.55; }
+.age-confirmation-panel p strong { color: var(--text-hi); }
+.age-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .4rem;
+}
+.age-confirmation-actions > * { text-align: center; }
+
+@media (max-width: 460px) {
+  .age-confirmation-actions > * { inline-size: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .age-confirmation-panel { animation: age-confirmation-arrive .22s var(--motion-ease) backwards; }
+}
+
+@keyframes age-confirmation-arrive {
+  from { opacity: .55; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

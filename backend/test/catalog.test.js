@@ -135,14 +135,18 @@ test('age ratings reach lists and details and are backfilled for unchanged games
     await synchronize(db, client, { now, pageSize: 2 });
     assert.deepEqual(requested, [[1, 2], [3, 4], [3, 4], [5, 6]]);
     const { games } = listGames(db);
-    assert.deepEqual(games.map((entry) => entry.ageRating), [
+    assert.ok(games.every((entry) => !Object.hasOwn(entry, 'ageRating')));
+    assert.deepEqual(games.map((entry) => entry.adultOnly), [true, true, true, false, false, false]);
+    const stored = db.prepare('SELECT data FROM games ORDER BY id').all();
+    assert.deepEqual(stored.map(({ data }) => JSON.parse(data).ageRating), [
       { system: 'PEGI', age: 18 }, { system: 'PEGI', age: 18 },
       { system: 'ClassInd', age: 18 }, null,
       { system: 'ClassInd', age: 6 }, { system: 'ESRB', age: 17 },
     ]);
     await new Promise((resolve) => app.listen(0, '127.0.0.1', resolve));
     const detail = await fetch(`http://127.0.0.1:${app.address().port}/api/games/igdb-3`).then((response) => response.json());
-    assert.deepEqual(detail.ageRating, games[2].ageRating);
+    assert.equal(detail.adultOnly, true);
+    assert.equal(Object.hasOwn(detail, 'ageRating'), false);
     await synchronize(db, client, { now, pageSize: 2 });
     assert.equal(requested.length, 4);
   } finally { if (app.listening) await new Promise((resolve) => app.close(resolve)); db.close(); }

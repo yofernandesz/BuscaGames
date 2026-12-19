@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Header from '../../../components/layout/Header';
 import Skeleton from '../../../components/ui/Skeleton';
 import GameImage from '../components/GameImage';
-import AgeRating from '../components/AgeRating';
 import RouletteWheel, { SegmentSwatch } from '../components/RouletteWheel';
 import { readCatalog } from '../hooks/useCatalog';
 import { cleanTitle, drawSpin, GENRES, hasDetails, MAX_GAMES, sampleGames, SPIN_DURATION, titleKey, uniqueGames } from '../model/roulette';
@@ -273,7 +272,6 @@ export default function RoletaGamer() {
               <div>
                 <p>O jogo escolhido foi...</p>
                 <h2>{winnerTitle}</h2>
-                {catalogGame && <AgeRating game={catalogGame} />}
               </div>
               {catalogGame && <span className="roulette-result-arrow" aria-hidden="true">↗</span>}
             </ResultCard>}

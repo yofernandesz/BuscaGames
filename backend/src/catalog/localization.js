@@ -95,7 +95,8 @@ export function localizeGame(db, game, stored) {
   const attempt = stored ? stored.attempt : db.prepare('SELECT * FROM localization_attempts WHERE game_id=?').get(game.sourceId);
   const valid = extra && extra.hash === localizationHash(game);
   const genres = [...new Set([...(game.genres || []), ...(game.themes || [])].map(label))];
-  return { ...game, ...priceFields(db, game, stored?.saved, stored?.retryAt), genres, genre: genres.length ? genres.join(', ') : game.genre,
+  const { ageRating: _ageRating, ...publicGame } = game;
+  return { ...publicGame, ...priceFields(db, game, stored?.saved, stored?.retryAt), genres, genre: genres.length ? genres.join(', ') : game.genre,
     themes: (game.themes || []).map(label),
     modes: (game.modes || []).map(label), type: label(game.type), platforms: (game.platforms || []).map(label),
     summary: valid && extra.summary ? extra.summary : '',

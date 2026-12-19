@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { combinedAgeRating, steamAgeRating } from './age-rating.js';
+import { adultOnly, steamAgeRating } from './age-rating.js';
 
 const MAX_AGE = 6 * 3600000;
 
@@ -112,7 +112,7 @@ export function priceFields(db, game, saved = db.prepare('SELECT * FROM game_pri
   const retryAt = [appId && cooldown, current?.retry_at]
     .filter((value) => Date.parse(value) > Date.now()).sort().at(-1) || null;
   return {
-    ageRating: combinedAgeRating(game, current),
+    adultOnly: adultOnly(game, current),
     price: current?.amount == null ? null : current.amount / 100,
     priceInitial: current?.initial == null ? null : current.initial / 100,
     priceCurrency: appId ? 'BRL' : null,
@@ -159,12 +159,32 @@ export async function processPrices(db, fetcher = fetch) {
   }
 }
 
+function queueSteamCatalogBatch(db) {
+  const cursorKey = 'steamAgeScanCursor';
+  const cursor = Number(db.prepare('SELECT value FROM state WHERE key=?').get(cursorKey)?.value ?? 0);
+  const rows = db.prepare(`SELECT g.id, g.data, p.app_id, p.age_rating FROM games g
+    LEFT JOIN game_prices p ON p.game_id=g.id WHERE g.id > ? ORDER BY g.id LIMIT 250`).all(cursor);
+  if (!rows.length) return;
+
+  const unchecked = rows.filter((row) => {
+    const appId = steamAppId(JSON.parse(row.data));
+    return appId && (row.app_id !== appId || row.age_rating == null);
+  });
+  enqueuePriceIds(db, unchecked.map((row) => row.id));
+  db.prepare('INSERT OR REPLACE INTO state VALUES (?, ?)').run(cursorKey, String(rows.at(-1).id));
+}
+
 export function startPrices(db) {
   let running = false;
   const tick = async () => {
     if (running) return;
     running = true;
-    try { await processPrices(db); }
+    try {
+      // Reuse the price worker and its rate limits to cover unvisited Steam links.
+      const queued = db.prepare('SELECT count(*) AS count FROM (SELECT 1 FROM price_queue LIMIT 50)').get().count;
+      if (queued < 50 && !steamRetryAt(db)) queueSteamCatalogBatch(db);
+      await processPrices(db);
+    }
     catch (error) { console.warn('Fila de preços:', error.message); }
     finally { running = false; }
   };

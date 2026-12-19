@@ -5,7 +5,6 @@ import { useGames } from "../hooks/useGames";
 import StarRating from "./StarRating";
 import GameImage from "./GameImage";
 import GenreTags from "./GenreTags";
-import AgeRating from "./AgeRating";
 
 export default function GameCard({ game }) {
   const { rateGame, accountLoading } = useGames();
@@ -26,7 +25,6 @@ export default function GameCard({ game }) {
       </div>
       <div className="card-body">
         <h2 className="card-title">{game.title}</h2>
-        <AgeRating game={game} />
         <GenreTags game={game} />
         {game.source && <p className="catalog-note">
           {game.type} · {game.releaseDate || "Data não informada"}<br />

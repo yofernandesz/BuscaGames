@@ -8,7 +8,6 @@ import FavoriteButton from "../components/FavoriteButton";
 import GameImage from "../components/GameImage";
 import StarRating from "../components/StarRating";
 import LibraryInsights from "../components/LibraryInsights";
-import AgeRating from "../components/AgeRating";
 import { useGames } from "../hooks/useGames";
 import { readCatalog } from "../hooks/useCatalog";
 import { libraryValues, normalize } from "../model/gameModel";
@@ -123,7 +122,6 @@ export default function Biblioteca() {
                 </Link>
                 <div className="library-card-body">
                   <div className="library-card-heading"><h2><Link to={`/jogo/${id}`}>{game?.title || `Jogo ${id}`}</Link></h2><FavoriteButton game={game || { id, title: `Jogo ${id}` }} /></div>
-                  <AgeRating game={game} />
                   <p className="library-platform">{game?.platforms?.join(" · ") || (game ? "Plataforma não informada" : "Detalhes aguardando consulta")}</p>
                   <StarRating disabled={accountLoading} label="Sua avaliação" name={`library-${id}`} value={rating} onChange={(value) => rateGame(id, value)} />
                   <Comments gameId={id} compact />

@@ -1,4 +1,4 @@
-import { resolveAgeRating } from '../../../shared/ageRatings.mjs';
+import { isAdultGame } from '../../../shared/adultGames.mjs';
 
 const ratingSystems = [
   {
@@ -15,6 +15,10 @@ const ratingSystems = [
     ages: { e: 0, everyone: 0, e10: 10, everyone10: 10, t: 13, teen: 13,
       m: 17, m17: 17, mature: 17, mature17: 17, ao: 18, ao18: 18, adultsonly: 18, adultsonly18: 18 },
   },
+  { system: 'CERO', names: ['cero', 'computerentertainmentratingorganization'], ages: { z: 18 } },
+  { system: 'USK', names: ['usk', 'unterhaltungssoftwareselbstkontrolle'], ages: { 18: 18 } },
+  { system: 'GRAC', names: ['grac', 'gameratingandadministrationcommittee'], ages: { 18: 18, eighteen: 18 } },
+  { system: 'ACB', names: ['acb', 'australianclassificationboard'], ages: { r18: 18 } },
 ];
 
 const normalized = (name) => typeof name === 'string'
@@ -30,7 +34,7 @@ export function selectAgeRating(ratings) {
     const rule = ratingSystems.find(({ names }) => names.includes(organization));
     if (!rule) continue;
     const code = normalized(entry.rating_category?.rating)
-      .replace(/^(classind|pegi|esrb)/, '').replace(/anos$/, '');
+      .replace(/^(classind|pegi|esrb|cero|usk|grac|acb)/, '').replace(/anos$/, '');
     if (!Object.hasOwn(rule.ages, code)) continue;
     const rating = { system: rule.system, age: rule.ages[code] };
     if (rule.system === 'ClassInd') {
@@ -56,13 +60,7 @@ export function steamAgeRating(data) {
   return international;
 }
 
-export function combinedAgeRating(game, saved) {
+export function adultOnly(game, saved) {
   const steam = saved?.age_rating && JSON.parse(saved.age_rating);
-  if (game.ageRating?.age === 18) return game.ageRating;
-  if (steam?.age !== 18) {
-    const verified = resolveAgeRating(game.id, game.ageRating);
-    if (!steam || verified?.age === 18) return verified;
-  }
-  if (steam.age === 18 || !game.ageRating) return steam;
-  return game.ageRating.system === 'ClassInd' || steam.system !== 'Steam' ? game.ageRating : steam;
+  return steam?.age === 18 || isAdultGame(game);
 }
