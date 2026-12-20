@@ -1,7 +1,10 @@
-# Publicar somente o frontend e suas regras compartilhadas.
+# Publicar o frontend, a função de compartilhamento e as regras compartilhadas.
 *
 !vercel.json
 !package.json
+!package-lock.json
+!api/
+!api/**
 !frontend/
 !frontend/**
 !shared/
