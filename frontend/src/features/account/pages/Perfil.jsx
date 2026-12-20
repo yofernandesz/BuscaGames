@@ -42,7 +42,7 @@ export default function Perfil({ onCookieSettings }) {
 
   return <>
     <Header />
-    <main className="profile-page">
+    <main id="conteudo" tabIndex={-1} className="profile-page">
       <div className="profile-heading page-masthead">
         <div><p className="profile-eyebrow">SEU ESPAÇO NO BUSCAGAMES</p><h1 ref={heading} tabIndex={-1}>Perfil<span aria-hidden="true">.</span></h1></div>
         <span className="profile-preview">{accountLoading ? "Consultando sessão…" : user ? "Sessão iniciada" : "Sem sessão iniciada"}</span>
@@ -69,9 +69,8 @@ export default function Perfil({ onCookieSettings }) {
           <div className="profile-pass-footer"><span>BUSCAGAMES / PLAYER</span><span>{user ? "Biblioteca da conta" : "Visitante"}</span></div>
         </div>
         <div className="profile-welcome">
-          <span className="profile-eyebrow">UM LUGAR PARA O SEU LADO GAMER</span>
-          <h2>Os jogos mudam.<br />E <em>você?</em></h2>
-          <p>Guarde os que marcaram você, dê sua nota e encontre o próximo favorito. Este é o ponto de encontro da sua jornada.</p>
+          <h2>Seu perfil de jogador</h2>
+          <p>{user ? "Abra sua coleção ou veja como seu perfil aparece para a comunidade." : "Entre para reunir seus jogos favoritos, suas avaliações e seu Top 5."}</p>
           <Link className="btn-ghost" to="/biblioteca">Abrir minha biblioteca <span aria-hidden="true">↗</span></Link>
           {user && <Link className="btn-ghost" to={`/perfil/${user.id}`}>Ver meu perfil público <span aria-hidden="true">↗</span></Link>}
           {user && <ShareButton key={user.id} to={`/perfil/${encodeURIComponent(user.id)}`} title={user.name} label="Compartilhar perfil" />}
@@ -98,8 +97,8 @@ export default function Perfil({ onCookieSettings }) {
         </section>
         <aside className="profile-next" aria-labelledby="next-title">
           <span className="profile-eyebrow">{total ? "A DESCOBERTA CONTINUA" : "SUA JORNADA COMEÇA AQUI"}</span>
-          <h2 id="next-title">{total ? "Sempre cabe mais um favorito." : "Todo jogador tem um primeiro favorito."}</h2>
-          <p>{total ? "Volte ao catálogo. Seu próximo grande jogo pode estar a uma descoberta de distância." : "Explore o catálogo e toque no coração de um jogo. Ele passa a fazer parte da sua biblioteca."}</p>
+          <h2 id="next-title">{user ? "Descobertas para você" : total ? "Sua biblioteca neste navegador" : "Encontre seu primeiro favorito"}</h2>
+          <p>{user ? "Suas escolhas ajudam a encontrar jogos de que você pode gostar. Abra o catálogo para ver as sugestões." : "Explore o catálogo e toque no coração para guardar um jogo na sua biblioteca."}</p>
           <Link className="btn-details" to="/">Explorar jogos <span aria-hidden="true">↗</span></Link>
           <div className="profile-privacy"><Link to="/privacidade">Privacidade e seus dados</Link><button type="button" onClick={onCookieSettings}>Preferências de cookies</button></div>
         </aside>

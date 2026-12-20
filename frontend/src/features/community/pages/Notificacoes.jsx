@@ -12,7 +12,7 @@ export default function Notificacoes() {
   const { user, accountLoading, requestLogin } = useGames();
   const heading = useRef(null);
   useEffect(() => { document.title = 'Notificações | BuscaGames'; heading.current?.focus(); }, []);
-  return <><Header /><main className="notifications-page">
+  return <><Header /><main id="conteudo" tabIndex={-1} className="notifications-page">
     <div className="notifications-heading page-masthead">
       <h1 tabIndex={-1} ref={heading}>Notificações</h1>
       <p className="notifications-intro">Acompanhe novos seguidores, curtidas e respostas aos seus comentários.</p>

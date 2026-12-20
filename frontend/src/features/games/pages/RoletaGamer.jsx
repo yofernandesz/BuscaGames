@@ -197,7 +197,7 @@ export default function RoletaGamer() {
 
   return <>
     <Header />
-    <main className="roulette-page">
+    <main id="conteudo" tabIndex={-1} className="roulette-page">
       <div className="roulette-intro page-masthead">
         <h1 tabIndex={-1} ref={heading}>Roleta <span>Gamer</span></h1>
         <p>Descubra qual vai ser seu próximo jogo.</p>

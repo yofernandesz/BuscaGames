@@ -69,7 +69,7 @@ function Login({ onLogin }) {
     catch (e) { setError(e); }
     finally { setBusy(false); }
   }
-  return <main className="admin-login"><div className="admin-login-brand"><Logo /></div>
+  return <main id="conteudo" tabIndex={-1} className="admin-login"><div className="admin-login-brand"><Logo /></div>
     <section className="admin-login-card auth-form"><span className="admin-shield"><Icon name="verificacoes" /></span>
       <h1>Acesso administrativo</h1><p>Entre com a conta autorizada a administrar o BuscaGames.</p>
       <button type="button" className="auth-google" disabled={busy || !googleEnabled} onClick={googleLogin}>Entrar com Google</button>
@@ -170,6 +170,10 @@ export default function Admin() {
   const [actionError, setActionError] = useState('');
   const url = '/api/admin/' + section + '?page=' + page;
   const valid = Object.hasOwn(sections, section);
+  const adminTitle = result?.url === url && result.error?.status === 401 ? 'Acesso administrativo' : sections[section]?.[0];
+  useEffect(() => {
+    document.title = `${adminTitle || 'Administração'} — BuscaGames`;
+  }, [adminTitle]);
   useEffect(() => {
     if (!valid) return;
     const controller = new AbortController();
@@ -193,7 +197,7 @@ export default function Admin() {
   const data = result?.url === url && result.data;
   const error = result?.url === url && result.error;
   if (error?.status === 401) return <Login onLogin={() => { setResult(null); setActionError(''); refresh(); }} />;
-  if (!data) return <main className="admin-loading">{error ? <p role="alert">{error.message}</p> : <Skeleton variant={["dashboard", "relatorios"].includes(section) ? "dashboard" : "table"} count={6} label="Carregando painel…" />}{error && <button className="btn-ghost" onClick={refresh}>Tentar novamente</button>}</main>;
+  if (!data) return <main id="conteudo" tabIndex={-1} className="admin-loading">{error ? <p role="alert">{error.message}</p> : <Skeleton variant={["dashboard", "relatorios"].includes(section) ? "dashboard" : "table"} count={6} label="Carregando painel…" />}{error && <button className="btn-ghost" onClick={refresh}>Tentar novamente</button>}</main>;
   async function request(body, logout = false, onError = setActionError) {
     if (busy) return false;
     setBusy(true); setActionError(''); setNotice(null);
@@ -212,7 +216,7 @@ export default function Admin() {
       return false;
     } finally { setBusy(false); }
   }
-  return <main className={'admin-shell' + (collapsed ? ' is-compact' : '')}>
+  return <main id="conteudo" tabIndex={-1} className={'admin-shell' + (collapsed ? ' is-compact' : '')}>
     <aside className="admin-rail"><div className="admin-identity"><span className="admin-shield"><Avatar src={data.admin.avatarUrl}><Icon name="administradores" /></Avatar></span><div><strong>{data.admin.name}<ReviewBadge reviewed={data.admin.reviewed} /></strong><small>Administrador</small></div></div>
       <button className="admin-toggle" type="button" aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? '›' : '‹'}</button>
       {[Object.keys(sections).slice(0, 4), Object.keys(sections).slice(4)].map((group, index) => <nav key={index} aria-label={index ? 'Registros' : 'Administração'}>{index === 1 && <h2>Registros</h2>}

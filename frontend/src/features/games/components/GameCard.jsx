@@ -6,7 +6,7 @@ import StarRating from "./StarRating";
 import GameImage from "./GameImage";
 import GenreTags from "./GenreTags";
 
-export default function GameCard({ game }) {
+export default function GameCard({ game, heading: Heading = "h2" }) {
   const { rateGame, accountLoading } = useGames();
   const detailsUrl = `/jogo/${game.id}`;
 
@@ -24,7 +24,7 @@ export default function GameCard({ game }) {
         <FavoriteButton game={game} />
       </div>
       <div className="card-body">
-        <h2 className="card-title">{game.title}</h2>
+        <Heading className="card-title">{game.title}</Heading>
         <GenreTags game={game} />
         {game.source && <p className="catalog-note">
           {game.type} · {game.releaseDate || "Data não informada"}<br />

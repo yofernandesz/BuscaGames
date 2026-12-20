@@ -20,9 +20,9 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
   const cover = game?.cover || "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg";
   return <section className="gta-spotlight" aria-label="Destaque da vez: Grand Theft Auto VI">
     <div className="gta-copy">
-      <h2 className="gta-award"><span className="gta-award-title">goty</span><span className="gta-award-label">Jogo do Ano</span></h2>
+      <p className="gta-location">DESTAQUE EDITORIAL</p>
+      <h2 className="gta-game-title">Grand Theft Auto <span>VI</span></h2>
       <p className="gta-location">LEONIDA · VICE CITY</p>
-      <h3 className="gta-game-title">Grand Theft Auto <span>VI</span></h3>
       <p className="gta-tagline">Um golpe que dá errado. Uma conspiração em Leonida.</p>
       <dl className="gta-facts">
         <div>

@@ -238,7 +238,7 @@ describe("Catálogo sincronizado", () => {
     const navigation = screen.getByRole("navigation", { name: "Explorar categorias" });
     expect(within(navigation).getAllByRole("link")).toHaveLength(6);
     titles.forEach((title, index) => {
-      expect(within(navigation).getByRole("link", { name: `Explorar ${title}` })).toHaveAttribute("href", `#shelf-${sectionIds[index]}`);
+      expect(within(navigation).getByRole("link", { name: new RegExp(`^${title}`) })).toHaveAttribute("href", `#shelf-${sectionIds[index]}`);
     });
     expect(screen.getByRole("link", { name: /Todos os jogos/ })).toHaveAttribute("href", "#shelf-all");
     const weekly = screen.getByRole("region", { name: titles[0] });

@@ -1,5 +1,5 @@
 vi.mock("../../../lib/communityApi", () => ({ communityApi: vi.fn(async () => ({ user: null, comments: [], own: null, nextCursor: null })) }));
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { communityApi } from "../../../lib/communityApi";
@@ -27,7 +27,7 @@ it('altera o nickname, preserva o texto em conflito e mostra o próximo prazo', 
   fireEvent.click(screen.getByRole('button', { name: 'Salvar nickname' }));
   expect(await screen.findByText('Este nickname já está em uso. Escolha outro.')).toBeInTheDocument();
   expect(input).toHaveValue('Ocupado');
-  expect(input).toHaveFocus();
+  await waitFor(() => expect(input).toHaveFocus());
   fireEvent.change(input, { target: { value: 'Nova Ana' } });
   fireEvent.click(screen.getByRole('button', { name: 'Salvar nickname' }));
   expect(await screen.findByText('Nickname atualizado.')).toBeInTheDocument();
@@ -44,7 +44,7 @@ it("abre a prévia sem inventar uma sessão e oferece navegação e revisão de 
   expect(screen.getByRole("heading", { name: "Informações da conta" })).toBeInTheDocument();
   expect(statistic("Jogos na biblioteca")).toHaveTextContent("0");
   expect(statistic("Sua nota média")).toHaveTextContent("—");
-  expect(screen.getByText("Todo jogador tem um primeiro favorito.")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Encontre seu primeiro favorito" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Abrir minha biblioteca/ })).toHaveAttribute("href", "/biblioteca");
   fireEvent.click(await screen.findByRole("button", { name: "Recusar opcionais" }));
   fireEvent.click(within(screen.getByRole("main")).getByRole("button", { name: "Preferências de cookies" }));
@@ -64,7 +64,7 @@ it("conta jogos únicos e calcula a média apenas das notas positivas persistida
   expect(statistic("Sua nota média")).toHaveTextContent("3,5");
   expect(screen.getByRole("link", { name: /Ver favoritos/ })).toHaveAttribute("href", "/biblioteca?filtro=favoritos");
   expect(screen.getByRole("link", { name: /Ver avaliações/ })).toHaveAttribute("href", "/biblioteca?filtro=avaliados");
-  expect(screen.getByText("Sempre cabe mais um favorito.")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Sua biblioteca neste navegador" })).toBeInTheDocument();
 });
 
 it("exibe a foto recebida no login diretamente no cartão de jogador", async () => {

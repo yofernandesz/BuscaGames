@@ -7,11 +7,12 @@ import { normalizeEmail, validateAccount } from '../../../shared/accountPolicy.m
 import { REPLY_MAX_LENGTH } from '../../../shared/commentPolicy.mjs';
 import { initializeSocial, handleSocial } from './social.js';
 import { initializeNicknames, changeNickname, nicknameAvailability } from './nicknames.js';
-import { validateBackground } from './profileBackground.js';
+import { validateAvatar, validateBackground } from './profileBackground.js';
 import { initializeNotifications, handleNotifications } from './notifications.js';
 import { accountEmailDelivery, accountEmailRoutes, accountTransaction, handleAccountEmail, initializeAccountEmail, issueAccountEmailToken } from './accountEmail.js';
 import { initializeTopFive, needsTopFive, readTopFive, saveTopFive } from './topFive.js';
 import { banUser, initializeBans, insertUser, isBanned } from './bans.js';
+import { recommendations } from '../catalog/discovery.js';
 
 const deriveKey = promisify(scrypt);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
@@ -92,6 +93,7 @@ export function initializeCommunity(db) {
     }
     db.exec(`
       CREATE INDEX IF NOT EXISTS replies_parent_author ON comment_replies(comment_id, user_id);
+      CREATE INDEX IF NOT EXISTS replies_parent_cursor ON comment_replies(comment_id, id);
       CREATE TRIGGER IF NOT EXISTS replies_limit BEFORE INSERT ON comment_replies
       WHEN (SELECT COUNT(*) FROM comment_replies WHERE comment_id=NEW.comment_id AND user_id=NEW.user_id) >= 2
       BEGIN SELECT RAISE(ABORT, 'reply_limit'); END;
@@ -110,7 +112,8 @@ export function initializeCommunity(db) {
 }
 
 async function readJsonBody(req, maxBytes = 8192) {
-  if (!req.headers['content-type']?.startsWith('application/json') || req.headers['x-buscagames-request'] !== '1'
+  const mediaType = req.headers['content-type']?.split(';', 1)[0].trim().toLowerCase();
+  if (mediaType !== 'application/json' || req.headers['x-buscagames-request'] !== '1'
     || req.headers['sec-fetch-site'] === 'cross-site') fail(403, 'Requisição não autorizada.');
   const chunks = [];
   let size = 0;
@@ -287,10 +290,12 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
         return adminCookie(next, 8 * 3600);
       };
       if (adminRoute && !adminLogin) {
-        const admin = adminToken && db.prepare(`SELECT u.id,u.name,u.avatarUrl, EXISTS(SELECT 1 FROM admin_reviews WHERE user_id=u.id) AS reviewed FROM admin_sessions s
+        const findAdmin = () => adminToken && db.prepare(`SELECT u.id,u.name,u.avatarUrl, EXISTS(SELECT 1 FROM admin_reviews WHERE user_id=u.id) AS reviewed FROM admin_sessions s
           JOIN administrators a ON a.user_id=s.user_id JOIN admin_user_profiles u ON u.id=a.user_id
           WHERE s.token=? AND s.expires>? AND NOT EXISTS
-            (SELECT 1 FROM account_emails WHERE user_id=s.user_id AND verified_at IS NULL)`).get(hash(adminToken), Date.now());
+            (SELECT 1 FROM account_emails WHERE user_id=s.user_id AND verified_at IS NULL)
+            AND NOT EXISTS (SELECT 1 FROM blocked_users WHERE user_id=s.user_id)`).get(hash(adminToken), Date.now());
+        const admin = findAdmin();
         if (!admin) fail(401, 'Entre com uma conta administrativa.');
         const section = url.pathname.slice('/api/admin/'.length);
         if (req.method === 'GET') {
@@ -302,7 +307,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
         }
         if (req.method !== 'POST') fail(405, 'Método não permitido.');
         const body = await readBody(req);
-        if (!db.prepare('SELECT 1 FROM admin_sessions WHERE token=? AND expires>?').get(hash(adminToken), Date.now())) fail(401, 'Entre com uma conta administrativa.');
+        if (!findAdmin()) fail(401, 'Entre com uma conta administrativa.');
         const recordChange = (target, event, sql, ...args) => auditedChange(db, {
           target, event, sql, args, actor: `${admin.name} (#${admin.id})`,
         });
@@ -357,6 +362,11 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
       if (url.pathname === '/api/auth/me' && req.method === 'GET') {
         send(200, { user: userId ? profile(userId) : null, googleEnabled: googleConfigured() }); return true;
       }
+      if (url.pathname === '/api/auth/recommendations' && req.method === 'GET') {
+        if (!userId) fail(401, 'Entre na sua conta para ver suas recomendações.');
+        requireActive(userId);
+        send(200, recommendations(db, userId)); return true;
+      }
       if (gameRoute && req.method === 'GET' && gameRoute[2] === 'comments') {
         const gameId = Number(gameRoute[1]);
         if (!db.prepare('SELECT 1 FROM games WHERE id=?').get(gameId)) fail(404, 'Jogo não encontrado.');
@@ -407,10 +417,8 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
         if (photo === null) {
           db.prepare('UPDATE profile_photos SET custom_png=NULL, custom_url=NULL WHERE user_id=?').run(userId);
         } else {
-          const png = typeof photo === 'string' ? Buffer.from(photo, 'base64') : Buffer.alloc(0);
-          if (png.length < 45 || png.subarray(0, 16).toString('hex') !== '89504e470d0a1a0a0000000d49484452'
-            || png.readUInt32BE(16) !== 128 || png.readUInt32BE(20) !== 128
-            || png.subarray(-12).toString('hex') !== '0000000049454e44ae426082') fail(400, 'Imagem inválida. Escolha outra foto.');
+          const png = validateAvatar(photo);
+          if (!png) fail(400, 'Imagem inválida. Escolha outra foto.');
           const path = `/api/avatars/${userId}/${hash(png)}.png`;
           db.prepare(`INSERT INTO profile_photos(user_id,custom_png,custom_url) VALUES (?,?,?)
             ON CONFLICT(user_id) DO UPDATE SET custom_png=excluded.custom_png, custom_url=excluded.custom_url`).run(userId, png, path);

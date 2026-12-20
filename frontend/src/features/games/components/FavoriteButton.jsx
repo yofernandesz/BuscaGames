@@ -20,9 +20,9 @@ export default function FavoriteButton({ game }) {
       onClick={async () => {
         if (busy || accountLoading) return;
         if (!user) { toggleFavorite(game.id); return; }
-        setBurst((current) => selected ? 0 : current + 1);
+        setBurst(0);
         setBusy(true);
-        try { await toggleFavorite(game.id); }
+        try { if (await toggleFavorite(game.id) && !selected) setBurst(1); }
         finally { setBusy(false); }
       }}
     >

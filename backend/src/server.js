@@ -9,6 +9,18 @@ import { enqueueLocalization, localizeGame, localizationHash, startLocalization 
 import { enqueuePrice, startPrices } from './catalog/prices.js';
 import { communityHandler } from './community/community.js';
 import { startNotificationEmails } from './community/notifications.js';
+import { similarGames } from './catalog/discovery.js';
+
+function catalogOptions(params) {
+  const page = Number(params.get('page') || 1);
+  const limit = Number(params.get('limit') || 12);
+  const section = params.get('section') || '';
+  const query = (params.get('q') || '').trim();
+  const genre = (params.get('genre') || '').trim();
+  if (!Number.isSafeInteger(page) || page < 1 || page > 100000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 48
+    || query.length > 120 || genre.length > 120 || (section && !SECTIONS.some((s) => s.id === section))) return null;
+  return { page, limit, section, query, genre, nameOnly: Boolean(query) && params.get('nameOnly') === '1' };
+}
 
 export function createApp(db, configured = false, accountEmail) {
   // Catalog traffic is served from SQLite and a bounded response cache.
@@ -23,14 +35,20 @@ export function createApp(db, configured = false, accountEmail) {
         res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end();
       }
       if (url.pathname === '/api/health') {
-        db.prepare('SELECT 1').get();
+        db.prepare('SELECT 1 FROM games LIMIT 1').get();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ ok: true }));
       }
-      const key = url.pathname + url.search;
+      const options = url.pathname === '/api/games' ? catalogOptions(url.searchParams) : null;
+      if (url.pathname === '/api/games' && !options) {
+        res.writeHead(400); return res.end('Parâmetros inválidos');
+      }
+      // Equivalent requests share one entry. Preview only changes queue priority.
+      const key = options ? `${url.pathname}:${JSON.stringify(options)}` : url.pathname;
       const revision = getState(db, 'priceRevision', 0);
       if (revision !== priceRevision) { cache.clear(); priceRevision = revision; }
       const detailId = /^\/api\/games\/igdb-\d+$/.test(url.pathname) ? Number(url.pathname.split('igdb-')[1]) : null;
+      const relatedId = /^\/api\/games\/igdb-(\d+)\/related$/.exec(url.pathname)?.[1];
       const detailRow = Number.isSafeInteger(detailId) && db.prepare('SELECT data FROM games WHERE id=?').get(detailId);
       const detailGame = detailRow ? JSON.parse(detailRow.data) : null;
       if (detailGame && req.method === 'GET') enqueuePrice(db, detailGame, url.searchParams.get('preview') === '1' ? 0 : 1);
@@ -56,16 +74,9 @@ export function createApp(db, configured = false, accountEmail) {
               importComplete: getState(db, 'importComplete', false), pendingUpdates: Boolean(getState(db, 'pendingWindow')) },
           };
         } else if (url.pathname === '/api/games') {
-          const page = Number(url.searchParams.get('page') || 1);
-          const limit = Number(url.searchParams.get('limit') || 12);
-          const section = url.searchParams.get('section') || '';
-          const query = (url.searchParams.get('q') || '').trim();
-          const genre = (url.searchParams.get('genre') || '').trim();
-          if (!Number.isSafeInteger(page) || page < 1 || page > 100000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 48 || query.length > 120 || genre.length > 120 || (section && !SECTIONS.some((s) => s.id === section))) {
-            res.writeHead(400); return res.end('Parâmetros inválidos');
-          }
-          const nameOnly = url.searchParams.get('nameOnly') === '1';
-          data = listGames(db, { page, limit, section, query, genre, nameOnly });
+          data = listGames(db, options);
+        } else if (relatedId && Number.isSafeInteger(Number(relatedId))) {
+          data = similarGames(db, Number(relatedId));
         } else if (detailGame) {
           data = localizeGame(db, detailGame);
         }

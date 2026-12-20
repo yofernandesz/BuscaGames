@@ -8,6 +8,7 @@ import Header from "../../../components/layout/Header";
 import EmptyState from "../../../components/ui/EmptyState";
 import GameCard from "../components/GameCard";
 import GameImage from "../components/GameImage";
+import GameDiscovery from "../components/GameDiscovery";
 
 const SHELF_INTROS = {
   weekly: "Descubra os títulos que despertam interesse — índice de visitas da IGDB.",
@@ -31,13 +32,13 @@ function CategoryLink({ section }) {
   const style = CATEGORY_STYLES[section.id] || CATEGORY_STYLES.weekly;
   const cover = section.games.find((game) => game.cover)?.cover;
   return (
-    <a className="category-card" href={`#shelf-${section.id}`} aria-label={`Explorar ${section.title}`} style={{ "--category-color": style.color }}>
+    <a className="category-card" href={`#shelf-${section.id}`} style={{ "--category-color": style.color }}>
       {cover && <GameImage className="category-art" src={cover} alt="" loading="lazy" />}
       <span className="category-topline">
         <span className="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={style.icon} /></svg></span>
       </span>
-      <span className="category-title">{section.title}</span>
-      <span className="category-hint">{style.hint}</span>
+      <span className="category-title">{section.title}</span>{" "}
+      <span className="category-hint">{style.hint}</span>{" "}
       <span className="category-footer">
         <span>{section.total > 0 ? `${section.total.toLocaleString("pt-BR")} títulos para explorar` : "Conheça a seleção"}</span>
         <span className="category-arrow" aria-hidden="true">↗</span>
@@ -53,9 +54,11 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
   const [hasMore, setHasMore] = useState(initial.hasMore);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const currentRequest = useRef(null);
   const byId = new Map(games.map((game) => [game.id, game]));
   const displayed = [...new Map([...initial.games, ...extra].map((game) => [game.id, game])).values()];
   const shelfRef = useRef(null);
+  useEffect(() => () => currentRequest.current?.abort(), []);
   const [edges, setEdges] = useState({ start: true, end: true });
   useEffect(() => {
     if (!section) return;
@@ -66,11 +69,15 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
       setEdges((current) => current.start === start && current.end === end ? current : { start, end });
     };
     updateEdges();
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(shelf);
-    for (const card of shelf.children) observer.observe(card);
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(updateEdges) : null;
+    observer?.observe(shelf);
+    for (const card of shelf.children) observer?.observe(card);
+    if (!observer) window.addEventListener("resize", updateEdges);
     shelf.addEventListener("scroll", updateEdges, { passive: true });
-    return () => { observer.disconnect(); shelf.removeEventListener("scroll", updateEdges); };
+    return () => {
+      observer?.disconnect(); shelf.removeEventListener("scroll", updateEdges);
+      if (!observer) window.removeEventListener("resize", updateEdges);
+    };
   }, [section, displayed.length]);
   function scrollShelf(direction) {
     if (direction < 0 ? edges.start : edges.end) return;
@@ -81,13 +88,20 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
     });
   }
   async function loadMore() {
+    if (currentRequest.current) return;
+    const controller = new AbortController();
+    currentRequest.current = controller;
     setLoading(true); setError("");
     try {
-      const data = await readCatalog(`/api/games?${new URLSearchParams({ section, q: query, page: page + 1, limit: initial.limit })}`);
+      const data = await readCatalog(`/api/games?${new URLSearchParams({ section, q: query, page: page + 1, limit: initial.limit })}`, controller.signal);
+      if (controller.signal.aborted) return;
       rememberGames(data.games); setExtra((current) => [...current, ...data.games]);
       setPage(data.page); setHasMore(data.hasMore);
-    } catch (failure) { setError(failure.message); }
-    finally { setLoading(false); }
+    } catch (failure) { if (!controller.signal.aborted) setError(failure.message); }
+    finally {
+      currentRequest.current = null;
+      if (!controller.signal.aborted) setLoading(false);
+    }
   }
   return (
     <section id={`shelf-${section || "all"}`} className={`catalog-section ${section ? "discovery-shelf" : ""}`} aria-label={title}>
@@ -100,7 +114,7 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg>
       </button>}
       <div ref={shelfRef} id={section ? `games-${section}` : undefined} className="games-grid" tabIndex={section && displayed.length ? 0 : undefined} role={section ? "group" : undefined} aria-label={section ? `Jogos de ${title}; role para explorar` : undefined}>
-        {displayed.map((game) => <GameCard key={game.id} game={{ ...(byId.get(game.id) || game), metric: game.metric }} />)}
+        {displayed.map((game) => <GameCard key={game.id} heading="h3" game={{ ...(byId.get(game.id) || game), metric: game.metric }} />)}
       </div>
       {section && displayed.length > 0 && <button type="button" className="shelf-arrow" aria-label={`Próximos jogos em ${title}`} aria-controls={`games-${section}`} aria-disabled={edges.end} tabIndex={edges.end ? -1 : undefined} onClick={() => scrollShelf(1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
@@ -166,6 +180,7 @@ function CatalogHero({ data }) {
 }
 
 export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) {
+  const { user } = useGames();
   const [params, setParams] = useSearchParams();
   const [composition, setComposition] = useState(null);
   const searchInput = useRef(null);
@@ -183,10 +198,12 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
   const setSection = (value) => updateSearch("section", value);
   const { data, error, loading, retry } = useCatalog("/api/home");
   const searching = Boolean(query.trim() || section);
+  useEffect(() => { document.title = searching ? "Busca no catálogo — BuscaGames" : "BuscaGames — encontre seu próximo jogo"; }, [searching]);
   const sectionTitle = data?.sections.find((item) => item.id === section)?.title;
 
   return (
     <>
+      {searching && <meta name="robots" content="noindex" />}
       <Header>
         <div className="search-tools" role="search" aria-label="Pesquisar no catálogo">
         <div className="search-wrap">
@@ -217,7 +234,6 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             <span>Filtros</span>{section && <span className="filter-badge" aria-label="1 filtro ativo">1</span>}
           </summary>
           <div className="filter-panel">
-            <span className="filter-eyebrow">UMA DESCOBERTA MAIS SUA</span>
             <label htmlFor="categoryFilter">Explorar por categoria</label>
             <select ref={categoryFilter} id="categoryFilter" value={section} onChange={(event) => setSection(event.target.value)}>
               <option value="">Todas as categorias</option>
@@ -231,9 +247,8 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
           </div>
         </details>
         </div>
-        <span className="result-count">{data && <><strong>{data.catalog.total.toLocaleString("pt-BR")}</strong><span>jogos para descobrir</span></>}</span>
       </Header>
-      <main className="catalog-page">
+      <main id="conteudo" tabIndex={-1} className="catalog-page">
         {!searching && <CatalogHero data={data} />}
         <section id="catalogo" className="catalog-discovery" aria-labelledby="catalog-section-title">
           <div className="catalog-heading">
@@ -246,7 +261,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             </a>}
           </div>
           {searching && <div className="search-context" role="status">
-            <span>{query.trim() ? <>Buscando por <strong>“{query.trim()}”</strong></> : "Explorando o catálogo"}</span>
+            <span>{query.trim() ? <>Busca por <strong>“{query.trim()}”</strong></> : "Explorando o catálogo"}</span>
             {sectionTitle && <span className="active-filter">{sectionTitle}<button type="button" aria-label={`Remover filtro ${sectionTitle}`} onClick={() => {
               setSection(""); searchInput.current.focus();
             }}>×</button></span>}
@@ -258,6 +273,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
             {data.sections.map((section) => <CategoryLink key={section.id} section={section} />)}
           </nav>}
         </section>
+        {!searching && user && <GameDiscovery key={user.id} />}
         {!searching && <FeaturedGame cookiesAccepted={cookiesAccepted} onCookieSettings={onCookieSettings} />}
         {data && <details className="catalog-sync"><summary>
           <span className="sync-indicator" aria-hidden="true" />

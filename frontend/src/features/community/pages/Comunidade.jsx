@@ -89,7 +89,7 @@ export default function Comunidade() {
   const query = useCommunityQuery(`/api/users?${new URLSearchParams({ q, page })}`);
   useEffect(() => { input.current.value = q; }, [q]);
   useEffect(() => { document.title = 'Comunidade — BuscaGames'; heading.current?.focus({ preventScroll: true }); }, []);
-  return <><Header /><main className="community-page community-directory">
+  return <><Header /><main id="conteudo" tabIndex={-1} className="community-page community-directory">
     <header className="directory-masthead">
       <div className="community-heading"><p className="catalog-eyebrow">BuscaGames / Jogadores</p><h1 ref={heading} tabIndex={-1}>Comunidade<span>.</span></h1><p>Encontre jogadores, visite suas bibliotecas e acompanhe quem joga como você.</p></div>
       <form className="community-search" role="search" noValidate onSubmit={event => { event.preventDefault(); setParams(input.current.value.trim() ? { q: input.current.value.trim() } : {}); }}>
@@ -129,7 +129,7 @@ function PublicProfile({ id }) {
     document.title = `${profile?.name || (profileQuery.error ? 'Perfil indisponível' : 'Carregando perfil')} — BuscaGames`;
     heading.current?.focus({ preventScroll: true });
   }, [profile?.name, profileQuery.error]);
-  return <><Header /><main className="community-page">
+  return <><Header /><main id="conteudo" tabIndex={-1} className="community-page">
     <Link className="community-back" to="/comunidade">← Comunidade</Link>
     <QueryState query={profileQuery} variant="profile">
       {profile && <>

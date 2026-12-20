@@ -75,7 +75,7 @@ export default function Biblioteca() {
 
   return <>
     <Header />
-    <main className="library">
+    <main id="conteudo" tabIndex={-1} className="library">
       <section className="library-heading page-masthead" aria-labelledby="library-title">
         <div>
           <p className="catalog-eyebrow">SEU ESPAÇO NO BUSCAGAMES</p>

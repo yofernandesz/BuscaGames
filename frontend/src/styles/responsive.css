@@ -2,7 +2,6 @@
   :root {
     font-size: 16px;
   }
-  .result-count { display: none; }
 }
 
 @media (max-width: 720px) {

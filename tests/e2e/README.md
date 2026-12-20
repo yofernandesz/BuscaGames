@@ -24,6 +24,7 @@ somente na verificação e não é dependência da aplicação.
 | `node tests/e2e/profile-social-browser.cjs` | Conexões e conteúdo dos perfis |
 | `node tests/e2e/rating-browser.cjs` | Notas, teclado e animações |
 | `node tests/e2e/responsive-browser.cjs` | Layout e controles em telas estreitas |
+| `node tests/e2e/product-audit.mjs` | Build de produção, 18 rotas em 320/390/1440px, teclado, sugestões, aviso etário, contribuições, biblioteca e recuperação da ficha |
 
 Os scripts iniciam servidores locais temporários e usam respostas simuladas ou
 SQLite em memória. Execute um por vez: alguns usam portas fixas. Capturas ficam
@@ -32,3 +33,15 @@ em `evidencias/capturas/`; resultados JSON ficam em `evidencias/resultados/`.
 Os testes de componente continuam junto do código em `frontend/src/`; os testes
 da API continuam em `backend/test/`. São executados pelos comandos npm existentes
 e pela integração contínua. Os scripts desta pasta são verificações adicionais.
+
+Para a auditoria de produto, gere primeiro `npm --prefix frontend run build`.
+O teste abre um servidor HTTP local e SQLite em memória. Verifique os
+resultados em `BUSCAGAMES_ARTIFACTS`, ou no diretório padrão
+`evidencias/resultados/product-audit/`. As capas podem ser fornecidas no
+subdiretório `covers/` com os nomes do próprio cenário. Na ausência de uma
+capa o teste usa a marca local. `BUSCAGAMES_BROWSER` pode indicar um
+executável Chromium ou Edge local. `BUSCAGAMES_BASELINE` pode apontar para
+um build anterior para gerar capturas comparáveis. Para medir Lighthouse,
+informe `LIGHTHOUSE_MODULE` com o caminho do pacote instalado fora do
+projeto e use `BUSCAGAMES_AUDIT_MODE=metrics` para medir sem repetir a
+navegação funcional.

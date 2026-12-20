@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Privacidade from "../pages/Privacidade";
-import Admin from "../features/admin/pages/Admin";
 import Perfil from "../features/account/pages/Perfil";
-import AccountEmail from "../features/account/pages/AccountEmail";
 import Comunidade, { PerfilPublico } from "../features/community/pages/Comunidade";
 import Footer from "../components/layout/Footer";
 import { GamesProvider } from "../features/games/context/GamesProvider";
@@ -14,14 +12,46 @@ import Biblioteca from "../features/games/pages/Biblioteca";
 import RoletaGamer from "../features/games/pages/RoletaGamer";
 import ScrollToTop from "./ScrollToTop";
 import Notificacoes from '../features/community/pages/Notificacoes';
+import Header from "../components/layout/Header";
+import Skeleton from "../components/ui/Skeleton";
 
 import TopFivePage from "../features/topFive/TopFive";
+
+const Admin = lazy(() => import("../features/admin/pages/Admin"));
+const AccountEmail = lazy(() => import("../features/account/pages/AccountEmail"));
 
 export default function App() {
   return <GamesProvider><AppContent /></GamesProvider>;
 }
 
 const cookieChoiceKey = "buscagames:cookie-choice";
+const privateRoutes = /^\/(?:perfil\/?$|(?:admin|biblioteca|notificacoes|meu-top-5|confirmacao-pendente|verificar-email|recuperar-senha|redefinir-senha)(?:\/|$))/i;
+
+function MissingPage() {
+  useEffect(() => { document.title = "Página não encontrada — BuscaGames"; }, []);
+  return <><meta name="robots" content="noindex" /><Header /><main id="conteudo" tabIndex={-1} className="route-state">
+    <h1>Página não encontrada</h1>
+    <p>Confira o endereço ou volte ao catálogo para explorar os jogos.</p>
+    <Link className="btn-details" to="/">Abrir catálogo</Link>
+  </main></>;
+}
+
+class RouteBoundary extends Component {
+  state = { failed: false, pathname: this.props.pathname };
+  static getDerivedStateFromProps({ pathname }, state) {
+    return pathname === state.pathname ? null : { pathname, failed: false };
+  }
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <><Header /><main id="conteudo" tabIndex={-1} className="route-state">
+      <h1>Esta página não pôde ser carregada</h1>
+      <p>Recarregue a página para tentar novamente.</p>
+      <button type="button" className="btn-details" onClick={() => window.location.reload()}>Recarregar página</button>
+      <Link className="btn-ghost" to="/">Voltar ao catálogo</Link>
+    </main></>;
+  }
+}
 
 function readCookieChoice() {
   try {
@@ -32,6 +62,7 @@ function readCookieChoice() {
 
 function AppContent() {
   const { user, accountLoading } = useGames();
+  const { pathname } = useLocation();
   const [cookieChoice, setCookieChoice] = useState(readCookieChoice);
   useEffect(() => {
     function syncChoice(event) {
@@ -66,9 +97,19 @@ function AppContent() {
     setReviewingCookies(true);
     requestAnimationFrame(() => cookieBanner.current?.focus());
   }
-  if (user?.topFivePending) return <div className="app"><TopFivePage key={user.id} onboarding /></div>;
+  const skipLink = <a className="skip-link" href="#conteudo" onClick={(event) => {
+    const main = document.getElementById("conteudo");
+    if (!main) return;
+    event.preventDefault();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: "start", behavior: "instant" });
+  }}>Pular para o conteúdo</a>;
+  if (user?.topFivePending) return <div className="app"><meta name="robots" content="noindex" />{skipLink}<TopFivePage key={user.id} onboarding /></div>;
+  const routeLoading = /^\/admin(?:\/|$)/.test(pathname) ? (/^\/admin(?:\/dashboard)?\/?$/.test(pathname) ? "dashboard" : "table") : "form";
   return (
       <div className="app">
+        {privateRoutes.test(pathname) && <meta name="robots" content="noindex" />}
+        {skipLink}
         <ScrollToTop />
         {showCookieNotice && <section className="cookie-notice" aria-labelledby="cookie-title" tabIndex={-1} ref={cookieBanner} onKeyDown={(event) => {
           if (event.key === "Escape") { event.stopPropagation(); chooseCookies("rejected"); }
@@ -103,6 +144,8 @@ function AppContent() {
             <button type="button" className="btn-ghost" onClick={() => chooseCookies("accepted")}>Aceitar cookies</button>
           </div>
         </section>}
+        <RouteBoundary pathname={pathname}>
+        <Suspense fallback={<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant={routeLoading} label="Carregando página…" /></main>}>
         <Routes>
           <Route path="/notificacoes" element={<Notificacoes />} />
           <Route path="/admin/:section?" element={<Admin />} />
@@ -120,8 +163,10 @@ function AppContent() {
           <Route path="/biblioteca" element={<Biblioteca />} />
           <Route path="/roleta-gamer" element={<RoletaGamer />} />
           <Route path="/jogo/:id" element={<Detalhes />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<MissingPage />} />
         </Routes>
+        </Suspense>
+        </RouteBoundary>
 
         <Footer cookieSettingsRef={cookieSettings} onCookieSettings={reviewCookies} />
       </div>

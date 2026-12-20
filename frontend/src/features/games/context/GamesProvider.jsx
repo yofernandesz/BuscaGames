@@ -82,6 +82,7 @@ export function GamesProvider({ children }) {
       try {
         const data = await communityApi(`/api/games/${id}/${kind}`, { method: 'PUT', body });
         updateUser(data.user, user.id, true); setAccountError('');
+        return sessionUserId.current === user.id;
       } catch (error) {
         if (sessionUserId.current !== user.id) return;
         if (error.status === 401) { updateUser(null); requestLogin(kind, 'Sua sessão expirou. Entre novamente para continuar.'); }

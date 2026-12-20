@@ -113,13 +113,17 @@ Uma fila persistente independente da tradução consulta até dez jogos por cicl
 
 Falhas preservam o valor anterior da mesma edição com indicação de atualização pendente. Dados inválidos adiam apenas aquele jogo por 15 minutos, sem bloquear os demais. Falhas de rede/5xx pausam consultas Steam por cinco minutos; 403/429 por pelo menos uma hora, respeitando `Retry-After`. Preços e localização compartilham essa pausa. Uma resposta válida sem oferta remove o preço anterior. Atualizações invalidam o cache HTTP; preços pendentes são revistos no frontend após 15 segundos, erros e valores antigos após um minuto. O catálogo não depende de uma chamada à loja durante a resposta HTTP. A disponibilidade e o preço final devem ser conferidos na loja, pois o endpoint público pode mudar ou limitar consultas.
 
-- `GET /api/health`: disponibilidade do serviço e banco; não mede a saúde da IGDB.
+- `GET /api/health`: disponibilidade do serviço e acesso à tabela de jogos. O primeiro boot pode estar saudável enquanto aguarda a primeira coleta da IGDB.
 - `GET /api/home`: seis seções, primeira página do catálogo e estado de sincronização.
 - `GET /api/games?page=1&limit=12&q=termo&section=retro`: busca e paginação; `section` é opcional (`weekly`, `trending`, `retro`, `classics`, `new`, `upcoming`). Limite máximo: 48 itens; busca: 120 caracteres.
 - A mesma lista aceita `genre=Adventure` para filtrar pelo nome original e exato de um gênero IGDB (até 120 caracteres). O filtro usa o gênero registrado, independentemente de título, texto ou tema.
 - `GET /api/games/igdb-123`: detalhes completos, inclusive relações de DLC/expansões.
+- `GET /api/games/igdb-123/related`: até três títulos de gêneros em comum, distribuídos pelos gêneros e ordenados por volume de avaliações dentro de cada gênero. Retorna lista vazia quando faltam candidatos e 404 quando o jogo de referência está ausente.
+- `GET /api/auth/recommendations`: até três sugestões privadas e indicador `hasInterests`. A seleção usa os gêneros do Top 5, de até 20 favoritos e de até 20 jogos avaliados com quatro ou cinco estrelas. Exclui jogos já avaliados, favoritados ou presentes no Top 5. Exige sessão ativa e responde com `Cache-Control: no-store`.
 
-Respostas têm ETag e revalidação HTTP a cada consulta e cache interno de 60 segundos. O cache em memória tem teto de 200 respostas. Listagens omitem galerias e descrições longas. A interface faz debounce da busca, usa imagens lazy e atualiza listagens abertas a cada cinco minutos e detalhes a cada minuto. Uma falha externa preserva o catálogo salvo e exibe atualização pendente.
+Respostas do catálogo público têm ETag e revalidação HTTP a cada consulta, com cache interno de 60 segundos. O cache em memória tem teto de 200 respostas. Listagens omitem galerias e descrições longas. A interface faz debounce da busca, usa imagens lazy e atualiza listagens abertas a cada cinco minutos e detalhes a cada minuto. Uma falha externa preserva o catálogo salvo e exibe atualização pendente.
+
+No catálogo público, a chave do cache usa os filtros e a paginação efetivos. A migração `replies_parent_cursor` roda na inicialização dentro da transação de migração de respostas. Ela acrescenta um índice por comentário e cursor sem regravar as contribuições.
 
 ## Português brasileiro e requisitos de PC
 

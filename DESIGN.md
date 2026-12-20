@@ -259,6 +259,19 @@ indisponível. As categorias vêm antes do destaque editorial de GTA VI e
 usam duas colunas em telas estreitas, com ícone, título e contagem.
 A busca tem um cabeçalho compacto e mantém os estados de carregamento existentes.
 
+`GameDiscovery.jsx` apresenta “Para você” no catálogo de contas conectadas
+e “Jogos semelhantes” na ficha. Cada link reúne capa, nome e gênero. A
+grade passa de três colunas para uma conforme a largura útil. Erros oferecem
+nova tentativa e o vazio pessoal sugere favoritos, notas altas ou Top 5.
+O componente usa o carregamento de linhas do `Skeleton.jsx` e as cores
+de `base.css`. O título do destaque editorial identifica o jogo e a trilha
+mantém a autorização do player.
+
+O atalho “Pular para o conteúdo” aparece no foco de teclado e direciona
+ao marco principal da rota. Rotas explícitas de erro identificam o destino e
+retêm um caminho de volta ao catálogo. Fichas e estados de erro têm transição
+curta de opacidade quando o movimento reduzido está desativado.
+
 Biblioteca, Roleta, Comunidade, Notificações, Perfil e Privacidade usam o
 mesmo tratamento de abertura em `components.css`. Fichas, painéis e estados
 de destaque reutilizam `--surface-raised` em `base.css`. As ações têm

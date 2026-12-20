@@ -60,7 +60,7 @@ it('mantém leitura livre e pede login nas três ações, sem gravar como visita
   expect(localStorage.getItem('buscagames:ratings')).toBeNull();
 });
 
-it('anima o clique de adicionar, preserva o estado na falha e permite repetir após remover', async () => {
+it('anima após confirmar o favorito, preserva o estado na falha e permite repetir após remover', async () => {
   user = { id: 1, name: 'Ana', favorites: [], ratings: {}, commentCount: 0 };
   render(<MemoryRouter><GamesProvider><Actions /></GamesProvider></MemoryRouter>);
   const button = screen.getByRole('button', { name: 'Adicionar Aventura aos favoritos' });
@@ -69,25 +69,22 @@ it('anima o clique de adicionar, preserva o estado na falha e permite repetir ap
   fireEvent.click(button);
   fireEvent.click(button);
   expect(button).toBeDisabled();
-  expect(button.querySelector('.is-bursting')).toBeInTheDocument();
+  expect(button.querySelector('.is-bursting')).not.toBeInTheDocument();
   await screen.findByText('Não foi possível salvar.');
   expect(button).toHaveAttribute('aria-pressed', 'false');
   expect(fetch.mock.calls.filter(([, options]) => options.method === 'PUT')).toHaveLength(1);
-  fireEvent.animationEnd(button.querySelector('svg'));
-  // React uses the WebKit event fallback when jsdom lacks AnimationEvent.
-  fireEvent(button.querySelector('svg'), new Event('webkitAnimationEnd', { bubbles: true }));
   expect(button.querySelector('.is-bursting')).not.toBeInTheDocument();
 
   failWrite = 0;
   fireEvent.click(button);
-  expect(button.querySelector('.is-bursting')).toBeInTheDocument();
   await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+  expect(button.querySelector('.is-bursting')).toBeInTheDocument();
   fireEvent.click(button);
   expect(button.querySelector('.is-bursting')).not.toBeInTheDocument();
   await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'));
   fireEvent.click(button);
-  expect(button.querySelector('.is-bursting')).toBeInTheDocument();
   await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+  expect(button.querySelector('.is-bursting')).toBeInTheDocument();
 });
 
 it('valida, mostra senha, preserva e-mail no erro e autentica sem duplicar envio; permite ações na conta', async () => {

@@ -47,10 +47,7 @@
   align-items: center;
   aspect-ratio: 1.54;
   min-width: 0;
-  background:
-    radial-gradient(ellipse at center, transparent 45%, var(--line) 45.3%, transparent 45.8%, transparent 60%, var(--line) 60.4%, transparent 61%),
-    repeating-linear-gradient(90deg, transparent 0 31px, var(--line) 31px 32px) center / 85% 68% no-repeat,
-    radial-gradient(ellipse at center, color-mix(in srgb, var(--neon-purple) 24%, transparent), transparent 67%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--neon-purple) 28%, transparent), transparent 70%);
 }
 .catalog-picks {
   display: grid;
@@ -64,6 +61,7 @@
 }
 .catalog-picks li { display: grid; justify-items: center; min-width: 0; }
 .catalog-picks li:nth-child(2) { translate: 0 -8%; }
+.catalog-picks li:nth-child(2) .catalog-pick { border-color: color-mix(in srgb, var(--neon-cyan) 53%, var(--line)); }
 .catalog-pick {
   position: relative;
   isolation: isolate;
@@ -90,8 +88,56 @@
   font: 700 clamp(.73rem, 1.35vw, .95rem)/1.16 var(--font-body);
   overflow-wrap: anywhere;
 }
-.catalog-pick:is(:hover, :focus-visible) { border-color: var(--neon-cyan); }
+.catalog-picks .catalog-pick:is(:hover, :focus-visible) { border-color: var(--neon-cyan); }
 .catalog-pick:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+
+.game-discovery {
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(118deg, color-mix(in srgb, var(--neon-purple) 10%, var(--bg-1)), var(--bg-1) 68%);
+}
+.game-discovery h2 {
+  font: 700 clamp(1.25rem, 3vw, 1.65rem)/1.2 var(--font-display);
+  color: var(--text-hi);
+}
+.game-discovery p { margin-block: .45rem .85rem; color: var(--text-lo); max-width: 65ch; }
+.game-discovery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+  margin: 0;
+  gap: .65rem;
+  list-style: none;
+}
+.game-discovery-link {
+  display: grid;
+  grid-template-columns: 2.55rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .55rem;
+  min-height: 4.3rem;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 3px);
+  color: var(--text-hi);
+  background: var(--bg-0);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.game-discovery-link:is(:hover, :focus-visible) { border-color: var(--neon-cyan); }
+.game-discovery-link > span:last-child { color: var(--neon-cyan); }
+.game-discovery-link small { display: block; color: var(--text-lo); margin-top: .2rem; }
+.game-discovery-cover { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 5px; background: var(--bg-2); }
+.game-discovery-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .game-discovery-link { transition: border-color .16s ease, background-color .16s ease; }
+  .game-discovery-link:hover { background-color: var(--bg-2); }
+  .route-state, .game-details-page { animation: content-appear .18s ease-out; }
+  @keyframes content-appear { from { opacity: .65; } to { opacity: 1; } }
+}
 
 .catalog-discovery {
   position: relative;
@@ -966,26 +1012,6 @@
     radial-gradient(ellipse at 86% 18%, #efc87026, transparent 55%),
     linear-gradient(130deg, #1c1c1c, #080808 68%);
 }
-.gta-award {
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-  margin-bottom: 22px;
-  color: var(--gta-gold);
-}
-.gta-award-title {
-  font: 700 clamp(3.5rem, 9vw, 7.5rem)/.9 var(--font-display);
-  letter-spacing: -.065em;
-  text-transform: uppercase;
-  text-shadow: 0 0 24px #efc87050;
-}
-.gta-award-label {
-  border-top: 1px solid var(--gta-gold-line);
-  padding-top: 8px;
-  font-size: .85rem;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-}
 .gta-eyebrow { color: var(--gta-gold); letter-spacing: .14em; font-size: .75rem; font-weight: 700; }
 .gta-location { color: var(--gta-muted); letter-spacing: .18em; font-size: .75rem; }
 .gta-game-title { font: 700 clamp(1.65rem, 3.6vw, 3rem)/1.08 var(--font-display); margin: 6px 0 12px; }
@@ -1065,33 +1091,9 @@
     pointer-events: none;
     box-shadow: inset 0 0 28px #efc87048;
     opacity: 0;
-    animation: gta-gold-rim 2.3s ease-in-out 2;
+    animation: gta-gold-rim .9s ease-out;
   }
   @keyframes gta-gold-rim {
     50% { opacity: 1; }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports (background-clip: text) {
-    .gta-award-title {
-      color: transparent;
-      text-shadow: none;
-      background-image: linear-gradient(110deg,
-        var(--gta-gold) 32%,
-        var(--gta-gold-light) 41%,
-        #fff 44%,
-        var(--gta-gold) 49%,
-        var(--gta-gold-light) 53%,
-        var(--gta-gold) 59%);
-      background-size: 300% 100%;
-      background-clip: text;
-      filter: drop-shadow(0 0 12px #efc87050);
-      animation: gta-gold-sweep 4.8s ease-in-out infinite;
-    }
-    @keyframes gta-gold-sweep {
-      0% { background-position: 100% 50%; }
-      65%, 100% { background-position: 0% 50%; }
-    }
   }
 }

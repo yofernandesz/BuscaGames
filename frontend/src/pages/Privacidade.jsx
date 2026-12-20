@@ -28,7 +28,7 @@ export default function Privacidade({ onCookieSettings }) {
 
   return <>
     <Header />
-    <main className="privacy-page">
+    <main id="conteudo" tabIndex={-1} className="privacy-page">
       <Link className="back-link" to="/">← Voltar ao catálogo</Link>
       <header className="privacy-heading page-masthead">
         <p className="privacy-eyebrow">BuscaGames · Transparência</p>

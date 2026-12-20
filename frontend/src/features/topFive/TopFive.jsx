@@ -236,7 +236,7 @@ export default function TopFivePage({ onboarding = false, rating = false }) {
     navigate('/', { replace: true });
   }
 
-  return <main className="top-five-page">
+  return <main id="conteudo" tabIndex={-1} className="top-five-page">
     <header className="top-five-masthead">
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
       <p>{onboarding ? 'Escolha os cinco jogos que mais marcaram sua história. Mostre à comunidade quem você é no universo dos games.'

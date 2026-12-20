@@ -4,7 +4,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { openCatalog } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
-import { validateBackground } from '../src/community/profileBackground.js';
+import { validateAvatar, validateBackground } from '../src/community/profileBackground.js';
 
 function chunk(type, data) {
   const result = Buffer.alloc(data.length + 12);
@@ -29,6 +29,13 @@ test('background PNG validation rejects corrupt, oversized and malformed images'
   for (const value of [undefined, {}, '', 'a'.repeat(1600001), '<svg/>', corrupt.toString('base64'), image(128, 128).toString('base64'), image(900, 300, 5).toString('base64'), png.subarray(0, -1).toString('base64')]) {
     assert.equal(validateBackground(value), null);
   }
+});
+
+test('avatar shares bounded PNG validation with the background', () => {
+  const png = image(128, 128);
+  assert.deepEqual(validateAvatar(png.toString('base64')), png);
+  assert.equal(validateAvatar(image(128, 128, 5).toString('base64')), null);
+  assert.equal(validateAvatar(image(900, 300).toString('base64')), null);
 });
 
 test('background is public, account-owned, persists on reload and can be replaced or removed', async () => {

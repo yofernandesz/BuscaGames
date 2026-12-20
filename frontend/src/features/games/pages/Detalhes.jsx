@@ -11,6 +11,7 @@ import StarRating from "../components/StarRating";
 import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "../components/GameImage";
 import GenreTags from "../components/GenreTags";
+import GameDiscovery from "../components/GameDiscovery";
 import ShareButton from "../../../components/ui/ShareButton";
 import { isAdultGame } from "../../../../../shared/adultGames.mjs";
 import "../styles/age-confirmation.css";
@@ -23,8 +24,9 @@ export default function Detalhes() {
   if (!game) {
     return (
       <>
+        <meta name="robots" content="noindex" />
         <Header />
-        <main>
+        <main id="conteudo" tabIndex={-1}>
           <EmptyState
             glyph="?"
             title="Jogo não encontrado."
@@ -45,10 +47,18 @@ export default function Detalhes() {
 
 function RemoteDetails({ id, rateGame }) {
   const { games } = useGames();
-  const { data, error, loading } = useCatalog(`/api/games/${id}`);
+  const { data, error, loading, retry } = useCatalog(`/api/games/${id}`);
   const game = games.find((item) => item.id === id);
-  if (!data) return <><Header /><main>
-    {loading ? <Skeleton variant="details" label="Carregando detalhes..." /> : <p role="alert">{error}</p>}
+  const notFound = error === "Jogo não encontrado.";
+  useEffect(() => {
+    document.title = `${data?.title || (notFound ? "Jogo não encontrado" : "Ficha do jogo")} — BuscaGames`;
+  }, [data?.title, notFound]);
+  if (!data) return <>{notFound && <meta name="robots" content="noindex" />}<Header /><main id="conteudo" tabIndex={-1} className="game-details-page">
+    <h1>{notFound ? "Jogo não encontrado" : "Ficha do jogo"}</h1>
+    {loading ? <Skeleton variant="details" label="Carregando detalhes..." /> : <div className="game-discovery" role="alert">
+      <p>{error}</p>
+      {!notFound && <button className="btn-ghost" type="button" onClick={retry}>Tentar novamente</button>}
+    </div>}
     <Link className="back-link" to="/">Voltar ao catálogo</Link>
   </main></>;
   return <GameEntry game={{ ...data, rating: game?.rating ?? 0 }} rateGame={rateGame} />;
@@ -66,7 +76,7 @@ function GameEntry({ game, rateGame }) {
   return (
     <>
       <Header />
-      <main className="age-confirmation">
+      <main id="conteudo" tabIndex={-1} className="age-confirmation">
         <section className="age-confirmation-panel" aria-labelledby="age-confirmation-title">
           <h1 id="age-confirmation-title" ref={heading} tabIndex={-1}>Confirme sua idade</h1>
           <p>Para abrir a ficha de <strong>{game.title}</strong>, confirme que você tem 18 anos ou mais.</p>
@@ -166,7 +176,7 @@ function GameDetails({ game, rateGame }) {
   return (
     <>
       <Header />
-      <main className="game-details-page">
+      <main id="conteudo" tabIndex={-1} className="game-details-page">
         <Link className="back-link" to="/"><span aria-hidden="true">←</span> Voltar ao catálogo</Link>
         <article className="details">
           <header className="details-heading page-masthead">
@@ -229,6 +239,7 @@ function GameDetails({ game, rateGame }) {
           </div>
         </article>
         <div id="comentarios" ref={comments} tabIndex={-1} className="game-comments-anchor"><Comments gameId={game.id} /></div>
+        {/^igdb-\d+$/.test(game.id) && <GameDiscovery gameId={game.id} />}
       </main>
     </>
   );
