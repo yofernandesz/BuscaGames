@@ -1,9 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm --prefix frontend ci",
+  "installCommand": "npm ci && npm --prefix frontend ci",
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/game-share.mjs": { "includeFiles": "{frontend/dist/index.html,frontend/public/buscagames-icon.png}" }
+  },
   "headers": [
     {
       "source": "/((?!api(?:/|$)).*)",
@@ -15,9 +18,11 @@
     }
   ],
   "rewrites": [
+    { "source": "/jogo/:id", "destination": "/api/game-share?id=:id" },
+    { "source": "/social/game/:cover.jpg", "destination": "/api/game-share?cover=:cover" },
     {
-      "source": "/api/:path*",
-      "destination": "https://api-buscagames.duckdns.org/api/:path*"
+      "source": "/api/:path((?!game-share$).*)",
+      "destination": "https://api-buscagames.duckdns.org/api/:path"
     },
     {
       "source": "/((?!api(?:/|$)).*)",
