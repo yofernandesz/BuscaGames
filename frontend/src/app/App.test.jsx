@@ -196,6 +196,11 @@ describe("Catálogo sincronizado", () => {
 
   it("desloca a categoria nos dois sentidos e desativa as setas nos limites", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    const observe = vi.fn();
+    vi.stubGlobal("ResizeObserver", class {
+      observe(element) { observe(element); }
+      disconnect() {}
+    });
     vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({
       status: { configured: true }, catalog: emptyPage,
       sections: [{ ...emptyPage, id: "weekly", title: titles[0], games: [remoteGame] }],
@@ -204,6 +209,7 @@ describe("Catálogo sincronizado", () => {
     const shelf = await screen.findByRole("group", { name: `Jogos de ${titles[0]}; role para explorar` });
     Object.defineProperties(shelf, { clientWidth: { value: 300 }, scrollWidth: { value: 900 } });
     shelf.scrollBy = vi.fn();
+    await waitFor(() => expect(observe).toHaveBeenCalledWith(shelf));
     fireEvent.scroll(shelf);
     const previous = screen.getByRole("button", { name: `Jogos anteriores em ${titles[0]}` });
     const next = screen.getByRole("button", { name: `Próximos jogos em ${titles[0]}` });
@@ -298,16 +304,16 @@ describe("Catálogo sincronizado", () => {
     } }));
     render(<MemoryRouter initialEntries={["/jogo/igdb-42"]}><App /></MemoryRouter>);
     const gate = await screen.findByRole("heading", { name: "Confirme sua idade" });
-    expect(gate).toHaveFocus();
+    await waitFor(() => expect(gate).toHaveFocus());
     expect(screen.queryByText("Classificação indicativa")).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Imagens do jogo" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Comentários da comunidade" })).not.toBeInTheDocument();
     expect(vi.mocked(communityApi).mock.calls.some(([url]) => url.includes("/comments"))).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Tenho 18 anos ou mais" }));
-    expect(screen.getByRole("heading", { level: 1, name: remoteGame.title })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: remoteGame.title })).toHaveFocus());
     expect(screen.getByRole("group", { name: "Imagens do jogo" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: "Conteúdo 1" }));
-    expect(await screen.findByRole("heading", { name: "Confirme sua idade" })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Confirme sua idade" })).toHaveFocus());
     fireEvent.click(screen.getByRole("link", { name: "Voltar ao catálogo" }));
     expect(screen.queryByRole("heading", { name: "Confirme sua idade" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Expansão" })).not.toBeInTheDocument();
