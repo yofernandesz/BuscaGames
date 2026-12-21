@@ -1,3 +1,4 @@
+import InstallReminder from "../../pwa/InstallReminder";
 import Skeleton from "../../../components/ui/Skeleton";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -179,7 +180,7 @@ function CatalogHero({ data }) {
   );
 }
 
-export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) {
+export default function Catalogo({ cookiesAccepted = false, onCookieSettings, showInstallReminder }) {
   const { user } = useGames();
   const [params, setParams] = useSearchParams();
   const [composition, setComposition] = useState(null);
@@ -199,6 +200,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
   const { data, error, loading, retry } = useCatalog("/api/home");
   const searching = Boolean(query.trim() || section);
   useEffect(() => { document.title = searching ? "Busca no catálogo — BuscaGames" : "BuscaGames — encontre seu próximo jogo"; }, [searching]);
+  const nextHeading = useRef(null);
   const sectionTitle = data?.sections.find((item) => item.id === section)?.title;
 
   return (
@@ -250,10 +252,11 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings }) 
       </Header>
       <main id="conteudo" tabIndex={-1} className="catalog-page">
         {!searching && <CatalogHero data={data} />}
+        {!searching && showInstallReminder && <InstallReminder onDismiss={() => nextHeading.current?.focus({ preventScroll: true })} />}
         <section id="catalogo" className="catalog-discovery" aria-labelledby="catalog-section-title">
           <div className="catalog-heading">
             <div>
-              {searching ? <h1 id="catalog-section-title">Busca no catálogo</h1> : <h2 id="catalog-section-title">Explore por categoria</h2>}
+              {searching ? <h1 id="catalog-section-title">Busca no catálogo</h1> : <h2 id="catalog-section-title" tabIndex={-1} ref={nextHeading}>Explore por categoria</h2>}
             </div>
             {data && !searching && <a className="catalog-browse" href="#shelf-all">
               <span>Todos os jogos <span aria-hidden="true">↗</span></span>

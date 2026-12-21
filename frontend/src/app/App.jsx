@@ -161,7 +161,9 @@ function AppContent() {
           <Route path="/perfil/:id" element={<PerfilPublico />} />
           <Route path="/comunidade" element={<Comunidade />} />
           <Route path="/privacidade" element={<Privacidade onCookieSettings={reviewCookies} />} />
-          <Route path="/" element={<Catalogo cookiesAccepted={cookieChoice === "accepted" && !reviewingCookies} onCookieSettings={reviewCookies} />} />
+          <Route path="/" element={<Catalogo cookiesAccepted={cookieChoice === "accepted" && !reviewingCookies} onCookieSettings={reviewCookies}
+            showInstallReminder={import.meta.env.PROD && import.meta.env.VITE_GITHUB_PAGES !== "true"
+              && !accountLoading && !loginRequest && !showCookieNotice && user?.pwaInstallTutorialAvailable !== true} />} />
           <Route path="/biblioteca" element={<Biblioteca />} />
           <Route path="/roleta-gamer" element={<RoletaGamer />} />
           <Route path="/jogo/:id" element={<Detalhes />} />
