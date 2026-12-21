@@ -695,3 +695,13 @@ a página anuncia novas interações com ação explícita para atualizar, prese
 posição e leitura. Cards entram em 450ms; botões respondem a hover e pressão.
 Todos os movimentos são finitos e respeitam movimento reduzido. Sem novas fontes,
 cores de marca ou dependências. API projeta somente dados públicos do ator.
+
+### Tutorial de instalação
+
+O tutorial usa o dialog nativo, foco no título de cada etapa e retorno ao
+controle de origem ao fechar. A marca do app na tela inicial ilustra o atalho
+do sistema. Superfície, tipografia, indicadores e foco usam os tokens de
+`base.css`. A opção permanente fica em **Perfil → Aplicativo BuscaGames**.
+A apresentação automática aguarda uma visita ao catálogo com sessão ativa,
+depois do Top 5, e é reservada uma vez por conta. A confirmação de fechamento
+aguarda a API, com opção de repetir a ação quando a rede falhar.

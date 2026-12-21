@@ -1,0 +1,63 @@
+.pwa-tutorial {
+  width: min(32rem, calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right))));
+  max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom)));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text-hi);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: 0 24px 80px #000a;
+}
+.pwa-tutorial::backdrop { background: #05040cc9; backdrop-filter: blur(6px); }
+.pwa-tutorial-inner { position: relative; padding: clamp(1rem, 4vw, 2rem); }
+.pwa-tutorial .pwa-close {
+  position: absolute; inset: .65rem .65rem auto auto; z-index: 1;
+  min-width: 44px; min-height: 44px; padding: 0; font-size: 1.45rem; line-height: 1; justify-content: center;
+}
+.pwa-progress { display: flex; align-items: center; gap: .75rem; padding-inline-end: 2.8rem; color: var(--text-lo); font-size: .85rem; font-weight: 700; }
+.pwa-progress > span:last-child { display: inline-flex; gap: .22rem; }
+.pwa-progress i { display: block; width: .65rem; height: .18rem; background: var(--text-lo); border-radius: 1rem; }
+.pwa-progress i[data-active="true"] { background: var(--neon-cyan); }
+.pwa-step h2 { margin-block: .65rem .45rem; font: 700 clamp(1.35rem, 5.7vw, 2.2rem)/1.12 var(--font-display); text-wrap: balance; }
+.pwa-step p, .pwa-error, .pwa-save-status { line-height: 1.45; }
+.pwa-step > p:not(.pwa-progress), .pwa-instructions p, .pwa-save-status { color: var(--text-lo); font-size: 1rem; }
+.pwa-mockup {
+  display: grid; place-items: center; overflow: hidden; height: clamp(8rem, 25dvh, 11.5rem); margin-top: 1rem;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--neon-purple) 39%, transparent), transparent 65%),
+    repeating-linear-gradient(115deg, transparent 0 25px, var(--line) 26px 27px, transparent 28px 49px),
+    var(--bg-0);
+}
+.pwa-phone {
+  align-self: start; transform: rotate(-9deg); width: 7.9rem; min-height: 12rem; margin-top: .48rem;
+  display: flex; align-items: center; flex-direction: column; gap: .28rem; padding-top: .35rem;
+  border: 2px solid var(--text-lo); border-radius: 1.15rem; box-shadow: 0 12px 40px #000b;
+  background: radial-gradient(ellipse at 50% 68%, var(--bg-2), var(--bg-0));
+  font-weight: 700; font-size: .76rem;
+}
+.pwa-phone img { margin-top: .6rem; border-radius: .85rem; box-shadow: 0 0 0 1px var(--line), 0 8px 24px #0009; }
+.pwa-phone-camera { width: 1.65rem; height: .28rem; background: var(--text-lo); opacity: .55; border-radius: 1rem; }
+.pwa-instructions { display: grid; gap: .75rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.pwa-instructions li { display: flex; gap: .7rem; padding: .65rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-0); }
+.pwa-instruction-icon { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; color: var(--neon-cyan); border-radius: .5rem; background: var(--bg-2); }
+.pwa-error { margin-top: .6rem; color: var(--text-hi); border-inline-start: 3px solid var(--neon-magenta); padding-inline-start: .65rem; }
+.pwa-save-status { margin-top: .6rem; }
+.pwa-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: flex-end; margin-top: 1.15rem; }
+.pwa-actions button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; }
+.pwa-actions > :first-child { margin-inline-end: auto; }
+.pwa-tutorial button[aria-disabled="true"] { opacity: .65; cursor: wait; }
+.pwa-tutorial button:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+.pwa-tutorial h2:focus { outline: none; }
+@media (max-width: 420px) {
+  .pwa-actions > :last-child { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pwa-tutorial[open], .pwa-step { animation: pwa-arrive 200ms var(--motion-ease) both; }
+  .pwa-actions svg { transition: transform 160ms var(--motion-ease); }
+  .pwa-actions button:hover svg { transform: translateX(2px); }
+}
+@keyframes pwa-arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }

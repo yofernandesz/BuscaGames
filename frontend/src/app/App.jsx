@@ -14,6 +14,8 @@ import ScrollToTop from "./ScrollToTop";
 import Notificacoes from '../features/community/pages/Notificacoes';
 import Header from "../components/layout/Header";
 import Skeleton from "../components/ui/Skeleton";
+import InstallOnboarding from "../features/pwa/InstallOnboarding";
+import PwaUpdate from "../features/pwa/PwaUpdate";
 
 import TopFivePage from "../features/topFive/TopFive";
 
@@ -61,8 +63,8 @@ function readCookieChoice() {
 }
 
 function AppContent() {
-  const { user, accountLoading } = useGames();
-  const { pathname } = useLocation();
+  const { user, accountLoading, loginRequest } = useGames();
+  const { pathname, search } = useLocation();
   const [cookieChoice, setCookieChoice] = useState(readCookieChoice);
   useEffect(() => {
     function syncChoice(event) {
@@ -168,6 +170,10 @@ function AppContent() {
         </Suspense>
         </RouteBoundary>
 
+        {pathname === "/" && !search && !accountLoading && !loginRequest && !reviewingCookies && user && (
+          <InstallOnboarding key={user.id} accountId={user.id} available={user.pwaInstallTutorialAvailable === true} />
+        )}
+        <PwaUpdate />
         <Footer cookieSettingsRef={cookieSettings} onCookieSettings={reviewCookies} />
       </div>
   );

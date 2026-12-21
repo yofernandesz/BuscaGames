@@ -1,6 +1,6 @@
 import Skeleton from "../../../components/ui/Skeleton";
 import ReviewBadge from "../../../components/ui/ReviewBadge";
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Account from "../components/Account";
 import Avatar from "../../../components/ui/Avatar";
@@ -14,6 +14,8 @@ import { OwnTopFive } from "../../topFive/TopFive";
 import { useGames } from "../../games/hooks/useGames";
 import "../styles/profile.css";
 
+const InstallTutorial = lazy(() => import("../../pwa/InstallTutorial"));
+
 function ProfileConnections({ id }) {
   const query = useCommunityQuery(`/api/users/${id}`);
   return <div className="profile-connections" aria-busy={query.loading}>
@@ -25,6 +27,7 @@ function ProfileConnections({ id }) {
 
 export default function Perfil({ onCookieSettings }) {
   const heading = useRef(null);
+  const [showInstallTutorial, setShowInstallTutorial] = useState(false);
   const { favorites, ratings, user, accountLoading } = useGames();
   const rated = Object.entries(ratings).filter(([, rating]) => rating > 0);
   const favoriteCount = new Set(favorites).size;
@@ -94,6 +97,13 @@ export default function Perfil({ onCookieSettings }) {
         <section className="profile-account" aria-labelledby="account-title">
           <div className="profile-section-heading"><h2 id="account-title">Informações da conta</h2></div>
           <Account />
+          {import.meta.env.VITE_GITHUB_PAGES !== 'true' && <section className="profile-app-settings" aria-labelledby="profile-app-title">
+            <h3 id="profile-app-title">Aplicativo BuscaGames</h3>
+            <button type="button" className="btn-ghost" onClick={() => setShowInstallTutorial(true)}>Como instalar o BuscaGames</button>
+            {showInstallTutorial && <Suspense fallback={<p role="status">Carregando tutorial…</p>}>
+              <InstallTutorial onFinish={() => setShowInstallTutorial(false)} />
+            </Suspense>}
+          </section>}
         </section>
         <aside className="profile-next" aria-labelledby="next-title">
           <span className="profile-eyebrow">{total ? "A DESCOBERTA CONTINUA" : "SUA JORNADA COMEÇA AQUI"}</span>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a12">
+  <meta name="robots" content="noindex">
+  <title>Sem conexão — BuscaGames</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: #0b0a12; color: #f1eeff; font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100%, 29rem); padding: clamp(1.25rem, 5vw, 2.5rem); border: 1px solid #5b5084; border-radius: 14px; background: #121026; }
+    h1 { line-height: 1.15; }
+    p { color: #c0b9dd; }
+    button { min-height: 44px; padding: .55rem 1rem; border: 1px solid currentColor; border-radius: 8px; color: #34f0e0; background: transparent; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #34f0e0; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/pwa/icon-192.png" width="64" height="64" alt="BuscaGames">
+    <h1>Você está sem conexão</h1>
+    <p>Reconecte-se para acessar o catálogo, sua conta e os recursos da comunidade.</p>
+    <button type="button" onclick="location.reload()">Tentar novamente</button>
+  </main>
+</body>
+</html>

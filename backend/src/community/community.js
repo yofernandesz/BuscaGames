@@ -32,6 +32,10 @@ export function initializeCommunity(db) {
       id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL, salt TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS pwa_install_tutorial (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      attempt_id TEXT NOT NULL, offered_at TEXT NOT NULL, seen_at TEXT
+    );
     CREATE TABLE IF NOT EXISTS profile_photos (
       user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       google_url TEXT, custom_png BLOB, custom_url TEXT
@@ -162,6 +166,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
     const user = db.prepare('SELECT id, name, email, COALESCE(custom_url, google_url) AS avatarUrl, custom_url IS NOT NULL AS customPhoto FROM users LEFT JOIN profile_photos ON user_id=id WHERE id=?').get(id);
     return { ...user, backgroundUrl: db.prepare('SELECT url FROM profile_backgrounds WHERE user_id=?').get(id)?.url ?? null,
       topFivePending: needsTopFive(db, id),
+      pwaInstallTutorialAvailable: !db.prepare('SELECT 1 FROM pwa_install_tutorial WHERE user_id=?').get(id),
       emailVerified: Boolean(db.prepare('SELECT verified_at FROM account_emails WHERE user_id=?').get(id)?.verified_at),
       ...nicknameAvailability(db, id),
       reviewed: Boolean(db.prepare('SELECT 1 FROM admin_reviews WHERE user_id=?').get(id)),
@@ -357,6 +362,31 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
           limit(`top-five:${userId}`, 40, res);
           send(200, { games: saveTopFive(db, userId, gameIds, fail), onboardingPending: false });
         } else fail(405, 'Método não permitido.');
+        return true;
+      }
+      if (url.pathname === '/api/auth/pwa-install-tutorial') {
+        if (req.method !== 'PUT') fail(405, 'Método não permitido.');
+        if (!userId) fail(401, 'Entre na sua conta para continuar.');
+        const { action, accountId, attemptId } = await readBody(req, 512);
+        requireActive(userId);
+        if (accountId !== userId) fail(409, 'A conta ativa mudou. Abra o tutorial nas configurações.');
+        if (!['offer', 'finish'].includes(action) || typeof attemptId !== 'string'
+          || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(attemptId)) fail(400, 'Dados inválidos.');
+
+        const now = new Date().toISOString();
+        if (action === 'offer') {
+          if (needsTopFive(db, userId)) { send(200, { granted: false }); return true; }
+          // A reserva permanente evita reapresentação mesmo se a aba cair antes de confirmar o fechamento.
+          db.prepare('INSERT INTO pwa_install_tutorial VALUES (?,?,?,NULL) ON CONFLICT(user_id) DO NOTHING')
+            .run(userId, attemptId, now);
+          const row = db.prepare('SELECT attempt_id, seen_at FROM pwa_install_tutorial WHERE user_id=?').get(userId);
+          send(200, { granted: row.attempt_id === attemptId && row.seen_at === null });
+        } else {
+          const row = db.prepare(`UPDATE pwa_install_tutorial SET seen_at=COALESCE(seen_at,?)
+            WHERE user_id=? AND attempt_id=? RETURNING seen_at`).get(now, userId, attemptId);
+          if (!row) fail(409, 'Esta apresentação não está ativa para a sua conta.');
+          send(200, { seenAt: row.seen_at });
+        }
         return true;
       }
       if (url.pathname === '/api/auth/me' && req.method === 'GET') {

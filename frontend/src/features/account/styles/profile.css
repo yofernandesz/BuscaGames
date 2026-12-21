@@ -93,3 +93,7 @@
   .profile-pass { animation: profile-pass-arrive 650ms cubic-bezier(.22, 1, .36, 1) both; }
   @keyframes profile-pass-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+.profile-app-settings { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.profile-app-settings h3 { margin: 0 0 .5rem; font: 600 1rem/1.3 var(--font-display); }
+.profile-app-settings button { min-height: 44px; }

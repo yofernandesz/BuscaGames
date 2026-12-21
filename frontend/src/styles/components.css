@@ -143,3 +143,21 @@ html:has(.cookie-notice) { scroll-padding-bottom: calc(var(--cookie-space, 0px) 
 .share-action { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
 .share-action .btn-ghost { gap: .5rem; }
 .share-action [role="status"] { color: var(--text-hi); font-size: .875rem; }
+
+.pwa-update {
+  position: fixed;
+  z-index: 55;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(calc(1rem + var(--cookie-space, 0px)), env(safe-area-inset-bottom)) auto;
+  width: min(23rem, calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right))));
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  padding: .8rem;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px #0008;
+}
+.pwa-update span { flex: 1 0 100%; }
+.pwa-update button { min-height: 44px; }

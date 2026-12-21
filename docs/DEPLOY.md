@@ -204,3 +204,36 @@ mantendo o volume e as duas tabelas novas. O código anterior ignora essas
 tabelas. Isso preserva seleções feitas depois do deploy para uma retomada futura.
 Reserve a restauração do backup para corrupção confirmada, após fazer uma nova
 cópia do volume atual e avaliar as gravações posteriores ao backup.
+
+## PWA e reserva do tutorial de instalação
+
+O Service Worker da Vercel mantém somente assets públicos da build e a tela
+sem conexão. Navegações são obtidas da rede, e as requisições de API não passam
+pelo cache do Service Worker. O aviso de atualização aguarda ação explícita.
+
+O backend cria a tabela `pwa_install_tutorial` ao abrir o SQLite. Cada conta
+pode reservar uma apresentação automática e confirmar o fechamento pelo
+`PUT /api/auth/pwa-install-tutorial`. As mutações usam a sessão atual e
+rejeitam uma troca de conta durante o fluxo. Acesso manual em **Perfil →
+Aplicativo BuscaGames** funciona independentemente da reserva. Uma aba fechada
+abruptamente pode deixar uma reserva sem `seen_at`, o que mantém a garantia
+de apresentação automática única e deixa o guia manual disponível.
+
+A atualização do frontend é compatível com a API anterior. A apresentação
+automática aguarda a disponibilidade informada pela API atualizada. Na EC2,
+valide um backup antes de iniciar qualquer imagem nova:
+
+1. Gere uma cópia consistente do banco em execução com `backup()` de
+   `node:sqlite`, a partir de uma conexão de leitura. Use o caminho
+   `DATABASE_PATH` verificado e um destino novo, com acesso restrito.
+2. Valide `PRAGMA integrity_check` e `PRAGMA foreign_key_check` na cópia.
+   Guarde-a fora do volume que será atualizado. Em uma segunda cópia e ambiente
+   isolado, inicie a nova imagem, confira a nova tabela e valide uma sessão e o
+   tutorial.
+3. Com acesso e autorização à VM, registre a imagem atual, atualize a API e
+   confira `/api/health` e o fluxo com uma conta de teste autenticada.
+4. Em caso de falha da aplicação, volte à imagem anterior primeiro. A tabela é
+   aditiva e a imagem anterior pode continuar usando o banco. Se houver
+   corrupção comprovada, preserve o volume afetado, pare os escritores e
+   restaure a cópia validada em um volume separado. Considere as gravações
+   realizadas depois do backup antes de trocar o volume em produção.
