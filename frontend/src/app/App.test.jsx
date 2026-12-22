@@ -248,7 +248,7 @@ describe("Catálogo sincronizado", () => {
     });
     expect(screen.getByRole("link", { name: /Todos os jogos/ })).toHaveAttribute("href", "#shelf-all");
     const weekly = screen.getByRole("region", { name: titles[0] });
-    expect(within(weekly).getByText("Preço indisponível")).toBeInTheDocument();
+    expect(within(weekly).getByText("Vale a jogada?")).toBeInTheDocument();
     expect(within(weekly).getByText(/87.4\/100/)).toBeInTheDocument();
     fireEvent.click(within(weekly).getByRole("radio", { name: "5 estrelas" }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();

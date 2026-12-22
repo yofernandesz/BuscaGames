@@ -35,11 +35,9 @@ export default function Price({ game }) {
   const source = /^https:\/\/store\.steampowered\.com\/app\/\d+\//.test(game.priceSource || "") ? game.priceSource : null;
   const messages = {
     pending: ["Consultando preço...", "A consulta é automática. O valor aparecerá aqui quando estiver disponível."],
-    no_source: ["Vale a jogada?", "Sem preço da Steam por aqui. Veja o jogo em ação ou deixe a sorte decidir."],
-    unavailable: ["Sem oferta em reais", "A Steam não retornou uma oferta em BRL para esta edição. Confira as opções na loja."],
     error: ["Consulta temporariamente indisponível", "Uma nova tentativa será feita automaticamente."],
   };
-  const [title, hint] = messages[game.priceStatus] || ["Preço indisponível", ""];
+  const [title, hint] = messages[game.priceStatus] || ["Vale a jogada?", "Sem preço em reais por aqui. Veja o jogo em ação ou deixe a sorte decidir."];
   const retryAt = Date.parse(game.priceRetryAt);
   return <div className="game-offer">
     {stale && <span className="offer-note">Último preço · atualização pendente</span>}
@@ -51,7 +49,7 @@ export default function Price({ game }) {
       </span>
     </div>
     {!available && hint && <span className="offer-note">{hint}</span>}
-    {!available && game.priceStatus === "no_source" && <UnpricedActions key={game.id} title={game.title} />}
+    {!available && !messages[game.priceStatus] && <UnpricedActions key={game.id} title={game.title} />}
     {Number.isFinite(retryAt) && (!available || stale) && <time className="offer-note" dateTime={game.priceRetryAt}>
       Nova tentativa a partir de {new Date(retryAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
     </time>}

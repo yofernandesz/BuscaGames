@@ -71,7 +71,7 @@ O incremental acompanha inclusões e atualizações. Exclusões na fonte não s�
 - **Lançamentos:** primeiro lançamento nos últimos 90 dias.
 - **Próximos lançamentos:** primeiro lançamento previsto nos próximos 365 dias. Datas ausentes não são inventadas.
 
-Os dados podem vir em inglês. A nota agregada da fonte é mostrada em escala 0–100, separada das estrelas pessoais. Preço ausente significa “Preço indisponível”. Registros antigos de visitante permanecem no navegador para leitura. Novos favoritos exigem sessão e ficam em user_favorites. Avaliações autenticadas ficam em tabela própria e não alteram os registros da IGDB.
+Os dados podem vir em inglês. A nota agregada da fonte é mostrada em escala 0–100, separada das estrelas pessoais. Preço ausente aparece como “Vale a jogada?”, com vídeo e roleta. Registros antigos de visitante permanecem no navegador para leitura. Novos favoritos exigem sessão e ficam em user_favorites. Avaliações autenticadas ficam em tabela própria e não alteram os registros da IGDB.
 
 Referência: [IGDB PopScore e indicadores disponíveis](https://api-docs.igdb.com/#popscore).
 

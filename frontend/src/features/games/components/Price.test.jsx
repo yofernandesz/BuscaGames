@@ -23,24 +23,26 @@ it("exibe oferta em reais, desconto, loja e data; diferencia gratuito de promoç
   expect(screen.queryByLabelText("Desconto de 70%")).not.toBeInTheDocument();
 });
 
-it("explica ausência de oferta e falha temporária com recuperação", () => {
-  const game = { price: null, priceSource: "https://store.steampowered.com/app/1/", priceStatus: "unavailable" };
-  const view = render(<Price game={game} />);
-  expect(screen.getByText("Sem oferta em reais")).toBeInTheDocument();
+it("mantém a Steam sem oferta em reais e explica falha temporária com recuperação", () => {
+  const game = { price: null, priceSource: "https://store.steampowered.com/app/1/", priceStatus: "unavailable", title: "GTA" };
+  const view = render(<Price game={game} />, { wrapper: MemoryRouter });
+  expect(screen.getByText("Vale a jogada?")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Pôr na roleta/ })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Conferir na Steam/ })).toHaveAttribute("target", "_blank");
   view.rerender(<Price game={{ ...game, priceStatus: "error", priceRetryAt: "2099-01-01T00:00:00Z" }} />);
   expect(screen.getByText("Consulta temporariamente indisponível")).toBeInTheDocument();
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
   expect(screen.getByText(/Nova tentativa a partir de/)).toBeInTheDocument();
   view.rerender(<Price game={{ ...game, priceSource: "https://evil.test/app/1/" }} />);
-  expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: /Conferir na Steam/ })).not.toBeInTheDocument();
 });
 
 it("não inventa preços nem apresenta dados inválidos ou de outra moeda como grátis", () => {
-  const view = render(<Price game={{ price: null, priceStatus: "pending" }} />);
+  const view = render(<Price game={{ price: null, priceStatus: "pending" }} />, { wrapper: MemoryRouter });
   expect(screen.getByText("Consultando preço...")).toBeInTheDocument();
   for (const game of [{ price: null }, { price: NaN }, { price: -1 }, { price: 10, priceCurrency: "USD" }, { price: "0" }]) {
     view.rerender(<Price game={game} />);
-    expect(screen.getByText("Preço indisponível")).toBeInTheDocument();
+    expect(screen.getByText("Vale a jogada?")).toBeInTheDocument();
     expect(screen.queryByText("Grátis")).not.toBeInTheDocument();
   }
 });

@@ -227,8 +227,8 @@ validade e tentativas. `useCatalog.js` atualiza dados e cancela leituras antigas
 | --- | --- |
 | ready / free | Valor confirmado; desconto só quando atual; grátis somente quando explícito |
 | pending | Consultando preço; atualização automática |
-| no_source | “Vale a jogada?”; informa a falta de preço da Steam e oferece ver o jogo em ação (busca de vídeos no YouTube) ou pôr na Roleta Gamer |
-| unavailable | Sem oferta em reais; oferece conferir a Steam quando há vínculo |
+| no_source | “Vale a jogada?”; informa a falta de preço em reais e oferece ver o jogo em ação (busca de vídeos no YouTube) ou pôr na Roleta Gamer |
+| unavailable | Mesma apresentação de no_source; mantém o link para conferir a Steam quando há vínculo |
 | error | Falha temporária; nova tentativa automática e horário quando conhecido |
 | stale | Preserva último valor e data, com aviso; sem destaque de desconto |
 
