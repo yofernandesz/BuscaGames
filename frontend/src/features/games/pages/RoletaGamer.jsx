@@ -5,12 +5,12 @@ import Skeleton from '../../../components/ui/Skeleton';
 import GameImage from '../components/GameImage';
 import RouletteWheel, { SegmentSwatch } from '../components/RouletteWheel';
 import { readCatalog } from '../hooks/useCatalog';
-import { cleanTitle, drawSpin, GENRES, hasDetails, MAX_GAMES, sampleGames, SPIN_DURATION, titleKey, uniqueGames } from '../model/roulette';
+import { cleanTitle, drawSpin, GENRES, hasDetails, manualGame, MAX_GAMES, readRoster, sampleGames, saveRoster, SPIN_DURATION, titleKey, uniqueGames } from '../model/roulette';
 import '../styles/roulette.css';
 
 export default function RoletaGamer() {
   const [mode, setMode] = useState('manual');
-  const [manual, setManual] = useState([]);
+  const [manual, setManual] = useState(readRoster);
   const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState(null);
   const [validation, setValidation] = useState('');
@@ -53,6 +53,8 @@ export default function RoletaGamer() {
     };
   }, []);
 
+  useEffect(() => { saveRoster(manual); }, [manual]);
+
   useEffect(() => {
     if (!winnerTitle || !manualMode || winnerTitle.length > 120) return;
     const controller = new AbortController();
@@ -88,7 +90,7 @@ export default function RoletaGamer() {
     setValidation(error);
     if (error) { input.current.focus(); return; }
     clearWinner();
-    if (editing === null) setManual([...manual, { id: `manual-${++sequence.current}`, title }]);
+    if (editing === null) setManual([...manual, manualGame(title)]);
     else setManual(manual.map((game) => game.id === editing ? { ...game, title } : game));
     setEditing(null);
     setDraft('');

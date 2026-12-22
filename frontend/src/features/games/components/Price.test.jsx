@@ -1,5 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { expect, it } from "vitest";
+import { readRoster, saveRoster } from "../model/roulette";
 import Price from "./Price";
 
 it("exibe oferta em reais, desconto, loja e data; diferencia gratuito de promoção a zero", () => {
@@ -21,7 +23,7 @@ it("exibe oferta em reais, desconto, loja e data; diferencia gratuito de promoç
   expect(screen.queryByLabelText("Desconto de 70%")).not.toBeInTheDocument();
 });
 
-it("explica ausência de oferta, falta de vínculo e falha temporária com recuperação", () => {
+it("explica ausência de oferta e falha temporária com recuperação", () => {
   const game = { price: null, priceSource: "https://store.steampowered.com/app/1/", priceStatus: "unavailable" };
   const view = render(<Price game={game} />);
   expect(screen.getByText("Sem oferta em reais")).toBeInTheDocument();
@@ -29,9 +31,6 @@ it("explica ausência de oferta, falta de vínculo e falha temporária com recup
   view.rerender(<Price game={{ ...game, priceStatus: "error", priceRetryAt: "2099-01-01T00:00:00Z" }} />);
   expect(screen.getByText("Consulta temporariamente indisponível")).toBeInTheDocument();
   expect(screen.getByText(/Nova tentativa a partir de/)).toBeInTheDocument();
-  view.rerender(<Price game={{ priceStatus: "no_source", price: null }} />);
-  expect(screen.getByText("Preço não monitorado")).toBeInTheDocument();
-  expect(screen.queryByRole("link")).not.toBeInTheDocument();
   view.rerender(<Price game={{ ...game, priceSource: "https://evil.test/app/1/" }} />);
   expect(screen.queryByRole("link")).not.toBeInTheDocument();
 });
@@ -44,4 +43,24 @@ it("não inventa preços nem apresenta dados inválidos ou de outra moeda como g
     expect(screen.getByText("Preço indisponível")).toBeInTheDocument();
     expect(screen.queryByText("Grátis")).not.toBeInTheDocument();
   }
+});
+
+it("oferece vídeo e roleta para jogo sem preço, sem duplicar nem passar do limite", () => {
+  saveRoster([]);
+  const show = (title) => render(<MemoryRouter><Price game={{ id: title, title, price: null, priceStatus: "no_source" }} /></MemoryRouter>);
+  const view = show("Mario & Luigi");
+  expect(screen.getByRole("link", { name: /Ver em ação/ })).toHaveAttribute("href", "https://www.youtube.com/results?search_query=Mario+%26+Luigi+trailer+gameplay");
+  expect(screen.queryByRole("link", { name: /Abrir a roleta/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Pôr na roleta/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Na roleta/ }));
+  expect(screen.getByRole("status")).toHaveTextContent("Na roleta: 1 de 6 jogos.");
+  expect(screen.getByRole("link", { name: /Abrir a roleta/ })).toHaveAttribute("href", "/roleta-gamer");
+  expect(readRoster().map((game) => game.title)).toEqual(["Mario & Luigi"]);
+  view.unmount();
+  saveRoster(Array.from({ length: 6 }, (_, id) => ({ id, title: `Jogo ${id}` })));
+  show("Zelda");
+  fireEvent.click(screen.getByRole("button", { name: /Pôr na roleta/ }));
+  expect(screen.getByRole("status")).toHaveTextContent("A roleta já tem 6 jogos.");
+  expect(readRoster()).toHaveLength(6);
+  saveRoster([]);
 });

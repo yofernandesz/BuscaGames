@@ -4,6 +4,20 @@ export const cleanTitle = (title) => title.trim().replace(/\s+/g, ' ');
 export const titleKey = (title) => cleanTitle(title).normalize('NFC').toLocaleLowerCase('pt-BR');
 export const hasDetails = (game) => /^igdb-\d+$/.test(game?.id);
 
+// Em memória: a lista sobrevive à navegação entre páginas e some ao recarregar.
+let roster = [];
+let rosterId = 0;
+export const manualGame = (title) => ({ id: `manual-${++rosterId}`, title });
+export const readRoster = () => roster;
+export const saveRoster = (games) => { roster = games; };
+export const inRoster = (title) => roster.some((game) => titleKey(game.title) === titleKey(title));
+export function addToRoster(title) {
+  if (inRoster(title)) return true;
+  if (roster.length >= MAX_GAMES) return false;
+  roster = [...roster, manualGame(cleanTitle(title))];
+  return true;
+}
+
 export const GENRES = [
   ['Adventure', 'Aventura'], ['Arcade', 'Arcade'], ['Card & Board Game', 'Cartas e tabuleiro'],
   ['Racing', 'Corrida'], ['Sport', 'Esportes'], ['Strategy', 'Estratégia'], ['Indie', 'Independente'],

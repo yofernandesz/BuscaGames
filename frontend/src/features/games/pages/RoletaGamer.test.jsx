@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { readCatalog } from '../hooks/useCatalog';
-import { drawSpin, segmentCenter, SPIN_DURATION } from '../model/roulette';
+import { addToRoster, drawSpin, saveRoster, segmentCenter, SPIN_DURATION } from '../model/roulette';
 import RoletaGamer from './RoletaGamer';
 
 vi.mock('../../../components/layout/Header', () => ({ default: () => null }));
@@ -18,6 +18,7 @@ const add = (title) => {
 const mockGames = Array.from({ length: 8 }, (_, index) => ({ id: `igdb-${index + 1}`, title: `Jogo ${index + 1}`, genres: ['RPG', 'Tiro'], cover: '/cover.png' }));
 
 beforeEach(() => {
+  saveRoster([]);
   vi.mocked(readCatalog).mockReset().mockResolvedValue({ games: [] });
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })));
 });
@@ -50,6 +51,17 @@ it('valida cadastro, edita, remove e mantém o rascunho ao alternar o modo', () 
   fireEvent.click(button('Remover Outer Wilds'));
   expect(button('Adicionar jogo')).toBeEnabled();
   expect(screen.getByText('5 de 6 jogos')).toBeInTheDocument();
+});
+
+it('recebe jogos enviados pelo catálogo e preserva a lista ao sair e voltar', () => {
+  addToRoster('Super Mario 64');
+  const view = render(<MemoryRouter><RoletaGamer /></MemoryRouter>);
+  add('Celeste');
+  view.unmount();
+  render(<MemoryRouter><RoletaGamer /></MemoryRouter>);
+  expect(within(list()).getAllByRole('listitem')).toHaveLength(2);
+  expect(list()).toHaveTextContent('Super Mario 64');
+  expect(button('Girar roleta')).toBeEnabled();
 });
 
 it('consulta o gênero, pagina quando necessário, filtra duplicatas e reutiliza a lista', async () => {

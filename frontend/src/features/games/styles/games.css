@@ -682,6 +682,9 @@
 }
 .game-offer { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .offer-source { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; min-height: 32px; color: var(--neon-cyan); font-size: .8rem; font-weight: 600; text-underline-offset: 4px; cursor: pointer; }
+.offer-actions { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+button.offer-source { padding: 0; border: 0; background: none; font-family: inherit; }
+button.offer-source[aria-disabled="true"] { color: var(--text-lo); cursor: default; }
 .offer-source:hover { color: var(--text-hi); }
 .offer-source:active { color: var(--text-lo); }
 .offer-source:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; border-radius: 3px; }

@@ -1,4 +1,31 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { addToRoster, inRoster, MAX_GAMES, readRoster } from "../model/roulette";
+
 const money = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function UnpricedActions({ title }) {
+  const [added, setAdded] = useState(() => inRoster(title));
+  const [status, setStatus] = useState("");
+  const video = `https://www.youtube.com/results?${new URLSearchParams({ search_query: `${title} trailer gameplay` })}`;
+
+  function addGame() {
+    const accepted = addToRoster(title);
+    setAdded(accepted);
+    setStatus(accepted ? `Na roleta: ${readRoster().length} de ${MAX_GAMES} jogos.` : `A roleta já tem ${MAX_GAMES} jogos.`);
+  }
+
+  return <>
+    <div className="offer-actions">
+      <a className="offer-source" href={video} target="_blank" rel="noreferrer" aria-label={`Ver em ação: ${title} no YouTube (abre em nova aba)`}><span aria-hidden="true">▶</span> Ver em ação</a>
+      <button className="offer-source" type="button" aria-disabled={added} aria-label={`${added ? "Na roleta" : "Pôr na roleta"}: ${title}`} onClick={addGame}>
+        <span aria-hidden="true">{added ? "✓" : "✦"}</span> {added ? "Na roleta" : "Pôr na roleta"}
+      </button>
+    </div>
+    <span className="offer-note" role="status">{status}</span>
+    {(added || status) && <Link className="offer-source" to="/roleta-gamer">Abrir a roleta <span aria-hidden="true">→</span></Link>}
+  </>;
+}
 
 export default function Price({ game }) {
   const value = game.price;
@@ -8,7 +35,7 @@ export default function Price({ game }) {
   const source = /^https:\/\/store\.steampowered\.com\/app\/\d+\//.test(game.priceSource || "") ? game.priceSource : null;
   const messages = {
     pending: ["Consultando preço...", "A consulta é automática. O valor aparecerá aqui quando estiver disponível."],
-    no_source: ["Preço não monitorado", "Esta edição não tem vínculo com a Steam no catálogo."],
+    no_source: ["Vale a jogada?", "Sem preço da Steam por aqui. Veja o jogo em ação ou deixe a sorte decidir."],
     unavailable: ["Sem oferta em reais", "A Steam não retornou uma oferta em BRL para esta edição. Confira as opções na loja."],
     error: ["Consulta temporariamente indisponível", "Uma nova tentativa será feita automaticamente."],
   };
@@ -24,6 +51,7 @@ export default function Price({ game }) {
       </span>
     </div>
     {!available && hint && <span className="offer-note">{hint}</span>}
+    {!available && game.priceStatus === "no_source" && <UnpricedActions key={game.id} title={game.title} />}
     {Number.isFinite(retryAt) && (!available || stale) && <time className="offer-note" dateTime={game.priceRetryAt}>
       Nova tentativa a partir de {new Date(retryAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
     </time>}
