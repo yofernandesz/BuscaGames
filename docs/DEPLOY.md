@@ -237,3 +237,18 @@ valide um backup antes de iniciar qualquer imagem nova:
    corrupção comprovada, preserve o volume afetado, pare os escritores e
    restaure a cópia validada em um volume separado. Considere as gravações
    realizadas depois do backup antes de trocar o volume em produção.
+
+## Publicação do Radar Gamer
+
+O push na `main` publica só o frontend. O minigame depende da API na EC2:
+
+1. Faça o backup do SQLite, atualize o código e reinicie `buscagames-api`,
+   como em "Atualizações de código e notificações". A tabela `radar_rounds` é
+   nova e não altera as demais. Nenhuma variável de ambiente é necessária.
+2. Confirme que `GET /api/radar` responde 200 com `{"round":null,"stats":null}`
+   e que `GET /api/auth/me` traz `"radarEnabled":true`.
+3. Jogue uma rodada em `/radar-gamer` como visitante e outra com login.
+
+A ordem é segura nos dois sentidos: enquanto a API é antiga, o link fica fora do
+menu e a página informa que o minigame está sendo preparado. A EC2 precisa
+acessar `images.igdb.com` para montar as capas.

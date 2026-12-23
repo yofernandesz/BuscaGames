@@ -17,6 +17,7 @@ export function GamesProvider({ children }) {
   const [accountLoading, setAccountLoading] = useState(true);
   const [accountError, setAccountError] = useState("");
   const [googleEnabled, setGoogleEnabled] = useState(false);
+  const [radarEnabled, setRadarEnabled] = useState(false);
   const [loginRequest, setLoginRequest] = useState(null);
   const requestLogin = useCallback((reason = 'account', message = '') => setLoginRequest({ reason, message }), []);
   const closeLogin = useCallback(() => setLoginRequest(null), []);
@@ -27,7 +28,7 @@ export function GamesProvider({ children }) {
   const refreshAccount = useCallback(() => {
     const generation = accountGeneration.current;
     return communityApi('/api/auth/me').then((data) => {
-      if (generation === accountGeneration.current) { sessionUserId.current = data.user?.id || null; setUser(data.user || null); setGoogleEnabled(Boolean(data.googleEnabled)); setAccountError(''); }
+      if (generation === accountGeneration.current) { sessionUserId.current = data.user?.id || null; setUser(data.user || null); setGoogleEnabled(Boolean(data.googleEnabled)); setRadarEnabled(data.radarEnabled === true); setAccountError(''); }
     }).catch(() => { if (generation === accountGeneration.current) setAccountError('Não foi possível consultar sua conta. Tente novamente.'); })
       .finally(() => { if (generation === accountGeneration.current) setAccountLoading(false); });
   }, []);
@@ -95,8 +96,8 @@ export function GamesProvider({ children }) {
   const toggleFavorite = useCallback((id) => savePersonal(id, 'favorite', { favorite: !favorites.includes(id) }), [favorites, savePersonal]);
 
   const value = useMemo(
-    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin }),
-    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, loginRequest, requestLogin, closeLogin]
+    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin }),
+    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin]
   );
 
   return <GamesContext.Provider value={value}>{accountError && <div className="catalog-note" role="alert">{accountError} <button className="btn-ghost" onClick={refreshAccount}>Consultar conta novamente</button></div>}{children}<LoginDialog /></GamesContext.Provider>;

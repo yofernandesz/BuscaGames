@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useHref } from "react-router-dom";
 
-export default function ShareButton({ to, title, label }) {
+export default function ShareButton({ to, title, label, text }) {
   const href = useHref(to);
   const [copied, setCopied] = useState(false);
 
@@ -10,17 +10,17 @@ export default function ShareButton({ to, title, label }) {
     setCopied(false);
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, url, ...(text && { text }) });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
       }
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(text ? `${text}\n${url}` : url);
       setCopied(true);
     } catch {
-      window.prompt("Copie o link para compartilhar", url);
+      window.prompt(text ? "Copie o resultado para compartilhar" : "Copie o link para compartilhar", text ? `${text} ${url}` : url);
     }
   }
 
@@ -31,6 +31,6 @@ export default function ShareButton({ to, title, label }) {
       </svg>
       {label}
     </button>
-    <span role="status">{copied && "Link copiado!"}</span>
+    <span role="status">{copied && (text ? "Resultado copiado!" : "Link copiado!")}</span>
   </div>;
 }

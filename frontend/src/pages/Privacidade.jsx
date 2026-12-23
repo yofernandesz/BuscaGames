@@ -34,7 +34,7 @@ export default function Privacidade({ onCookieSettings }) {
         <p className="privacy-eyebrow">BuscaGames · Transparência</p>
         <h1 ref={title} tabIndex={-1}>Política de Privacidade</h1>
         <p>Entenda quais dados são usados, o que fica no seu navegador e como controlar suas escolhas.</p>
-        <p className="privacy-updated">Última atualização: <time dateTime="2026-11-18">18 de novembro de 2026</time></p>
+        <p className="privacy-updated">Última atualização: <time dateTime="2026-12-22">22 de dezembro de 2026</time></p>
       </header>
       <aside className="privacy-summary" aria-label="Resumo de privacidade">
         <h2>Antes de explorar</h2>
@@ -63,6 +63,7 @@ export default function Privacidade({ onCookieSettings }) {
             <li><strong>Dados técnicos:</strong> ao acessar o site, a infraestrutura que atende a conexão recebe informações como endereço IP, endereço solicitado, data e hora e características do navegador enviadas nas requisições. Registros técnicos podem ser gerados pela hospedagem para operação, diagnóstico e segurança.</li>
             <li><strong>Biblioteca pessoal:</strong> identificadores dos favoritos e notas escolhidas permitem montar sua coleção e suas estatísticas. Para exibir jogos salvos, o navegador consulta seus identificadores na API; novos favoritos e avaliações são vinculados à conta no servidor.</li>
             <li><strong>Conta e comentários:</strong> guardamos nome, e-mail e, no cadastro por senha, um resumo criptográfico da senha para autenticação. Se você escolher Google, recebemos nome, e-mail verificado e o identificador da conta Google para criar a conta ou vinculá-la à sessão que você já iniciou. Não recebemos sua senha do Google. Comentários, nome de exibição, data e nota ficam públicos nas páginas de jogos. Você pode editar ou excluir seus comentários; sair da conta não os apaga.</li>
+            <li><strong>Radar Gamer:</strong> guardamos os jogos sorteados, palpites, pistas abertas, pontos e horários das partidas para evitar repetições e montar suas estatísticas. Com login, ficam na conta. Sem login, ficam ligados a um código aleatório do navegador e são apagados do servidor após 90 dias, quando uma nova partida é iniciada no site.</li>
             <li><strong>Contato:</strong> ao enviar um e-mail, você fornece seu endereço, o conteúdo da mensagem e eventuais anexos para que sua solicitação seja atendida. Envie apenas o necessário.</li>
             <li><strong>Comunidade:</strong> nome, foto de perfil, plano de fundo, jogos favoritos, notas e listas de seguidores e pessoas seguidas podem ser consultados por visitantes. O plano de fundo enviado é salvo na conta e pode ser trocado ou removido no perfil. Relações de seguir e curtidas em comentários são armazenadas na conta; a interface mostra o total de curtidas e a sua própria escolha. Você pode deixar de seguir, descurtir, remover favoritos e ajustar ou remover notas. Registros antigos que existem apenas no navegador não são publicados.</li>
           </ul>
@@ -78,6 +79,7 @@ export default function Privacidade({ onCookieSettings }) {
         <section id="cookies">
           <h2>4. Cookies e suas escolhas</h2>
           <p>Ao entrar na conta, o navegador recebe o cookie essencial <code>bg_session</code>, válido por até 30 dias. Ele permite reconhecer sua conta e é removido ao sair. Recusar cookies opcionais não desativa esse recurso solicitado por você. Limpar o navegador não exclui comentários ou avaliações salvos na conta.</p>
+          <p>Ao começar uma partida do Radar Gamer sem login, o navegador recebe o cookie essencial <code>bg_radar</code>, válido por até 90 dias e enviado somente ao caminho <code>/api/radar</code>. Ele guarda um código aleatório para continuar a partida e o histórico. Se você entrar na conta, as partidas desse navegador passam para ela.</p>
           <p>O painel administrativo usa uma sessão separada. O cookie <code>bg_admin</code> é enviado ao caminho <code>/api/admin</code> por até oito horas. Os cookies de autenticação são HttpOnly, o que impede sua leitura pelo JavaScript da página.</p>
           <p>Cookies são pequenos registros usados por sites e serviços no navegador. No BuscaGames, a escolha sobre cookies opcionais controla a disponibilidade do player incorporado do YouTube. Aceitar não inicia o player sozinho: também é necessário acionar a opção de ouvir. Se essa opção já tiver sido acionada, a aceitação pode iniciar a reprodução.</p>
           <p>O player usa o domínio youtube-nocookie.com, no modo de privacidade aprimorada. Isso não significa ausência de comunicação com o Google: ao carregar ou reproduzir conteúdo, o serviço recebe dados técnicos e pode usar identificadores e armazenamento conforme sua política.</p>

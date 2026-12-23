@@ -10,6 +10,7 @@ import { enqueuePrice, startPrices } from './catalog/prices.js';
 import { communityHandler } from './community/community.js';
 import { startNotificationEmails } from './community/notifications.js';
 import { similarGames } from './catalog/discovery.js';
+import { loadPool } from './radar/pool.js';
 
 function catalogOptions(params) {
   const page = Number(params.get('page') || 1);
@@ -123,6 +124,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const stopLocalization = startLocalization(db);
     const stopPrices = startPrices(db);
     const stopNotificationEmails = startNotificationEmails(db);
+    loadPool(db).catch(() => {}); // Radar Gamer retries on demand.
     if (!configured) console.warn('IGDB não configurada. Catálogo persistido continua disponível.');
     app.listen(Number(process.env.PORT || 3001), '0.0.0.0', () => console.info('API BuscaGames pronta'));
     for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => {

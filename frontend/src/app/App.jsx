@@ -20,6 +20,7 @@ import PwaUpdate from "../features/pwa/PwaUpdate";
 import TopFivePage from "../features/topFive/TopFive";
 
 const Admin = lazy(() => import("../features/admin/pages/Admin"));
+const RadarGamer = lazy(() => import("../features/radar/RadarGamer"));
 const AccountEmail = lazy(() => import("../features/account/pages/AccountEmail"));
 
 export default function App() {
@@ -166,6 +167,7 @@ function AppContent() {
               && !accountLoading && !loginRequest && !showCookieNotice && user?.pwaInstallTutorialAvailable !== true} />} />
           <Route path="/biblioteca" element={<Biblioteca />} />
           <Route path="/roleta-gamer" element={<RoletaGamer />} />
+          <Route path="/radar-gamer" element={<RadarGamer />} />
           <Route path="/jogo/:id" element={<Detalhes />} />
           <Route path="*" element={<MissingPage />} />
         </Routes>

@@ -4,7 +4,7 @@ import { useGames } from '../../features/games/hooks/useGames';
 import NotificationButton from '../../features/community/components/NotificationButton';
 
 export default function Header({ children }) {
-  const { user, requestLogin, accountLoading } = useGames();
+  const { user, requestLogin, accountLoading, radarEnabled } = useGames();
   return (
     <header className="header">
       <div className="header-inner">
@@ -12,6 +12,7 @@ export default function Header({ children }) {
         <nav className="main-nav" aria-label="Navegação principal">
           <NavLink to="/" end>Catálogo</NavLink>
           <NavLink to="/roleta-gamer">Roleta Gamer</NavLink>
+          {radarEnabled && <NavLink to="/radar-gamer">Radar Gamer</NavLink>}
           <NavLink to="/biblioteca">Minha biblioteca</NavLink>
           <NavLink to="/comunidade">Comunidade</NavLink>
           <NavLink to="/perfil">Perfil</NavLink>

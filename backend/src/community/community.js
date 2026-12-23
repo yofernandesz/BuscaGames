@@ -13,6 +13,7 @@ import { accountEmailDelivery, accountEmailRoutes, accountTransaction, handleAcc
 import { initializeTopFive, needsTopFive, readTopFive, saveTopFive } from './topFive.js';
 import { banUser, initializeBans, insertUser, isBanned } from './bans.js';
 import { recommendations } from '../catalog/discovery.js';
+import { initializeRadar, radarHandler } from '../radar/radar.js';
 
 const deriveKey = promisify(scrypt);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
@@ -107,6 +108,7 @@ export function initializeCommunity(db) {
   initializeAccountEmail(db);
   initializeBans(db);
   initializeTopFive(db);
+  initializeRadar(db);
   if (!db.prepare('PRAGMA table_info(google_flows)').all().some(column => column.name === 'admin_login')) {
     db.exec('ALTER TABLE google_flows ADD COLUMN admin_login INTEGER NOT NULL DEFAULT 0');
   }
@@ -178,6 +180,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
     };
   };
   const handleGoogle = googleAuthHandler(db);
+  const handleRadar = radarHandler(db);
   return async (req, res, url) => {
     const emailRoute = url.pathname.startsWith('/api/auth/') && url.pathname.slice('/api/auth/'.length);
     const gameRoute = /^\/api\/games\/igdb-(\d+)\/(comments|rating|favorite)$/.exec(url.pathname);
@@ -188,8 +191,9 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
     const adminRoute = url.pathname.startsWith('/api/admin/');
     const adminLogin = url.pathname === '/api/admin/login';
     const notificationRoute = url.pathname === '/api/notifications' || url.pathname.startsWith('/api/notifications/');
+    const radarRoute = url.pathname === '/api/radar' || url.pathname.startsWith('/api/radar/');
     const socialRoute = url.pathname === '/api/users' || url.pathname.startsWith('/api/users/') || /^\/api\/comments\/\d+\/like$/.test(url.pathname);
-    if (!notificationRoute && !socialRoute && !adminRoute && !photoRoute && !backgroundRoute && !url.pathname.startsWith('/api/auth/') && !gameRoute && !commentRoute && !replyRoute) return false;
+    if (!notificationRoute && !radarRoute && !socialRoute && !adminRoute && !photoRoute && !backgroundRoute && !url.pathname.startsWith('/api/auth/') && !gameRoute && !commentRoute && !replyRoute) return false;
     const send = (status, data, headers = {}) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers });
       res.end(JSON.stringify(data));
@@ -274,6 +278,11 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
       }
       if (socialRoute && await handleSocial(db, req, url, { userId, readBody, requireActive, fail, send })) return true;
       const cookie = (value, age) => `bg_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${process.env.SESSION_COOKIE_SECURE === 'true' || req.socket.encrypted || (process.env.NODE_ENV === 'production' && process.env.SESSION_COOKIE_SECURE !== 'false') ? '; Secure' : ''}`;
+      if (radarRoute) {
+        const radarCookie = (value, age) => cookie(value, age).replace('bg_session=', 'bg_radar=').replace('Path=/;', 'Path=/api/radar;');
+        await handleRadar(req, res, url, { userId, readBody, requireActive, fail, send, cookie: radarCookie });
+        return true;
+      }
       const startSession = (id) => {
         requireActive(id);
         if (pendingEmail(id)) fail(403, 'Confirme seu e-mail antes de entrar.');
@@ -390,7 +399,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
         return true;
       }
       if (url.pathname === '/api/auth/me' && req.method === 'GET') {
-        send(200, { user: userId ? profile(userId) : null, googleEnabled: googleConfigured() }); return true;
+        send(200, { user: userId ? profile(userId) : null, googleEnabled: googleConfigured(), radarEnabled: true }); return true;
       }
       if (url.pathname === '/api/auth/recommendations' && req.method === 'GET') {
         if (!userId) fail(401, 'Entre na sua conta para ver suas recomendações.');

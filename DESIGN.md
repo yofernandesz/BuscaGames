@@ -272,7 +272,7 @@ ao marco principal da rota. Rotas explícitas de erro identificam o destino e
 retêm um caminho de volta ao catálogo. Fichas e estados de erro têm transição
 curta de opacidade quando o movimento reduzido está desativado.
 
-Biblioteca, Roleta, Comunidade, Notificações, Perfil e Privacidade usam o
+Biblioteca, Roleta, Radar, Comunidade, Notificações, Perfil e Privacidade usam o
 mesmo tratamento de abertura em `components.css`. Fichas, painéis e estados
 de destaque reutilizam `--surface-raised` em `base.css`. As ações têm
 transições breves de cor e uma compressão discreta ao pressionar, com a
@@ -705,3 +705,12 @@ do sistema. Superfície, tipografia, indicadores e foco usam os tokens de
 A apresentação automática aguarda uma visita ao catálogo com sessão ativa,
 depois do Top 5, e é reservada uma vez por conta. A confirmação de fechamento
 aguarda a API, com opção de repetir a ação quando a rede falhar.
+
+### Radar Gamer
+
+A tela do radar é o elemento marcante: a capa em mosaico é redesenhada por um
+feixe ciano a cada tentativa. O restante usa painéis, botões e cores já
+existentes. Ciano indica acerto e coincidência; magenta indica erro. Todo
+estado tem também texto, inclusive para leitores de tela. Cada pista mostra o
+custo antes da compra e "Desistir" pede uma segunda ação. Em telas estreitas a
+capa fica acima do palpite. Com movimento reduzido, a imagem troca sem animação.

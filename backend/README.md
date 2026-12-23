@@ -119,6 +119,7 @@ Falhas preservam o valor anterior da mesma edição com indicação de atualiza�
 - A mesma lista aceita `genre=Adventure` para filtrar pelo nome original e exato de um gênero IGDB (até 120 caracteres). O filtro usa o gênero registrado, independentemente de título, texto ou tema.
 - `GET /api/games/igdb-123`: detalhes completos, inclusive relações de DLC/expansões.
 - `GET /api/games/igdb-123/related`: até três títulos de gêneros em comum, distribuídos pelos gêneros e ordenados por volume de avaliações dentro de cada gênero. Retorna lista vazia quando faltam candidatos e 404 quando o jogo de referência está ausente.
+- `GET /api/radar`: rodada ativa do Radar Gamer e estatísticas da conta ou do visitante. Veja [Radar Gamer](#radar-gamer).
 - `GET /api/auth/recommendations`: até três sugestões privadas e indicador `hasInterests`. A seleção usa os gêneros do Top 5, de até 20 favoritos e de até 20 jogos avaliados com quatro ou cinco estrelas. Exclui jogos já avaliados, favoritados ou presentes no Top 5. Exige sessão ativa e responde com `Cache-Control: no-store`.
 
 Respostas do catálogo público têm ETag e revalidação HTTP a cada consulta, com cache interno de 60 segundos. O cache em memória tem teto de 200 respostas. Listagens omitem galerias e descrições longas. A interface faz debounce da busca, usa imagens lazy e atualiza listagens abertas a cada cinco minutos e detalhes a cada minuto. Uma falha externa preserva o catálogo salvo e exibe atualização pendente.
@@ -484,3 +485,29 @@ reenvia eventos do período desativado ao reativar. Uma requisição de envio j�
 andamento pode concluir. Contas bloqueadas não enviam/recebem esses emails.
 Ler no site não cancela um email pendente. O envio real depende das credenciais,
 domínio e disponibilidade do provedor; testes usam um transporte simulado.
+
+## Radar Gamer
+
+Minigame de adivinhação em `src/radar/`. O servidor sorteia, valida e pontua;
+o navegador recebe apenas a capa em mosaico e as pistas abertas. Título, ID e
+endereço da capa só aparecem na resposta depois do fim da rodada.
+
+- `GET /api/radar`: `{round, stats}`; retoma a rodada ativa.
+- `GET /api/radar/search?q=`: até oito palpites, com siglas, edições e pequenos
+  erros de grafia. Exige rodada ativa.
+- `GET /api/radar/scene?round=ID`: imagem da pista "cena", se comprada.
+- `POST /api/radar/rounds` `{difficulty}`: `facil`, `normal` ou `dificil`.
+  Com uma rodada ativa, devolve a mesma em vez de sortear outra.
+- `POST /api/radar/clues` `{roundId, clue}`, `/guesses` `{roundId, gameId}`
+  (`null` pula a tentativa) e `/surrender` `{roundId}`.
+
+O sorteio usa os 3.000 jogos mais avaliados que têm capa, ano, gênero,
+plataforma e empresa. A lista é refeita a cada 24 horas a partir do catálogo.
+Jogos inéditos para a pessoa vêm primeiro; quando a faixa acaba, voltam os
+vistos há mais tempo. A escolha equilibra época, gênero e popularidade e evita
+a franquia das últimas 12 rodadas.
+
+A tabela `radar_rounds` é criada na inicialização, sem alterar as existentes.
+Visitantes usam o cookie HttpOnly `bg_radar`; o banco guarda só o hash. As
+partidas passam para a conta no primeiro acesso autenticado. As de visitantes
+expiram em 90 dias. `radarEnabled` em `/api/auth/me` libera o link no menu.

@@ -27,6 +27,7 @@ O **BuscaGames** reúne um catálogo sincronizado diariamente com a IGDB, uma bi
 | --- | --- |
 | **Catálogo** | Buscar por título, gênero ou modo de jogo e explorar jogos em alta, clássicos, retrô e lançamentos. |
 | **Roleta Gamer** | Sortear um jogo quando estiver em dúvida sobre o que jogar. |
+| **Radar Gamer** | Descobrir o jogo escondido em uma capa pixelada, escolhendo quais pistas abrir. |
 | **Biblioteca e perfil** | Guardar favoritos, avaliar jogos e personalizar seu perfil público. |
 | **Comunidade** | Descobrir outros jogadores, acompanhar perfis e conversar nos comentários. |
 
