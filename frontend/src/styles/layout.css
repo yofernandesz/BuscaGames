@@ -1,16 +1,18 @@
 /* ---------- HEADER ---------- */
 .skip-link {
   position: fixed;
-  inset: .65rem auto auto .65rem;
+  inset: calc(env(safe-area-inset-top) + .65rem) auto auto calc(env(safe-area-inset-left) + .65rem);
   z-index: 1000;
   padding: .7rem 1rem;
   border-radius: var(--radius);
   background: var(--neon-cyan);
   color: var(--bg-0);
   font-weight: 700;
-  translate: 0 calc(-100% - 1rem);
 }
-.skip-link:focus { translate: 0; }
+.skip-link:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 .app main[tabindex="-1"] { scroll-margin-top: min(12vh, 7rem); }
 .route-state { width: min(100%, var(--page-max)); margin-inline: auto; padding: 2.5rem var(--space); }
 .route-state h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
