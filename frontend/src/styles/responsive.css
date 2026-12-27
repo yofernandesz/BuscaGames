@@ -4,6 +4,10 @@
   }
 }
 
+/* Wide monitors: more covers per row, same type size. */
+@media (min-width: 1800px) { :root { --page-max: 90rem; } }
+@media (min-width: 2400px) { :root { --page-max: 112rem; } }
+
 @media (max-width: 720px) {
   .logo-img { width: 44px; height: 44px; }
   .logo-name { font-size: 1.4rem; }
@@ -40,19 +44,47 @@
   }
 }
 
-@media (max-width: 520px) {
+/* Phones: the destinations become a thumb-reach tab bar. */
+@media (max-width: 720px) {
+  :root:has(.main-nav) { --tabbar-space: calc(60px + env(safe-area-inset-bottom)); }
+  .header { backdrop-filter: none; }
+  .header-account { margin-inline-start: auto; }
   .main-nav {
+    position: fixed;
+    inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    gap: 0;
+    height: var(--tabbar-space);
+    margin: 0;
+    padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(100deg, transparent, var(--neon-purple) 40%, var(--neon-cyan) 65%, transparent) top / 100% 1px no-repeat,
+      color-mix(in srgb, var(--bg-1) 97%, transparent);
+    box-shadow: 0 -10px 28px #0006;
   }
-
-  .main-nav a, .header-login {
-    padding-inline: 5px;
-    overflow-wrap: anywhere;
+  .main-nav a {
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    height: 52px;
+    padding: 4px 0 6px;
+    font-size: .72rem;
+    line-height: 1.1;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
+  .main-nav a.active { border-color: transparent; background: transparent; }
+  .main-nav a::after { inset: -4px 26% auto; }
+  .main-nav svg { display: block; width: 23px; height: 23px; }
+  .nav-main { display: inline-block; text-transform: capitalize; }
+  .nav-extra { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
-  .main-nav .notification-button { justify-self: center; }
+@media (max-width: 520px) {
   .footer-main { grid-template-columns: minmax(0, 1fr); }
   .footer-resources {
     padding: 16px 0 0;
@@ -71,8 +103,12 @@
 .gta-spotlight .discovery-actions { margin: 18px 0 0; }
 @media (max-width: 820px) {
   .header-inner { gap: 10px 16px; }
-  .main-nav { width: 100%; }
-  .main-nav a, .header-login { flex: 1 1 auto; }
+}
+@media (721px <= width <= 940px) {
+  .header-account { margin-inline-start: auto; }
+  .main-nav { order: 1; width: 100%; }
+  .main-nav a { flex: 1 1 auto; }
+  .header-tools { order: 2; }
 }
 @media (max-width: 480px) {
   .discovery-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -80,7 +116,6 @@
   .category-topline { margin-bottom: 12px; }
   .category-hint { display: none; }
   .category-title { font-size: .9rem; overflow-wrap: anywhere; }
-  .category-footer { font-size: .7rem; padding-top: 12px; }
+  .category-footer { font-size: .78rem; padding-top: 12px; }
   .category-arrow { display: none; }
-  .gta-poster { max-height: 220px; }
 }

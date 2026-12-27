@@ -1,4 +1,4 @@
-.main-nav .notification-button { position: relative; flex: 0 0 58px; justify-content: flex-start; width: 58px; height: 44px; padding: 10px; isolation: isolate; }
+.header-account .notification-button { position: relative; flex: 0 0 58px; justify-content: flex-start; width: 58px; height: 44px; padding: 10px; isolation: isolate; }
 .notification-bell { position: relative; display: grid; place-items: center; width: 24px; height: 24px; }
 .notification-bell::after { content: ''; position: absolute; inset: -6px; border: 1px solid var(--neon-cyan); border-radius: 50%; opacity: 0; pointer-events: none; }
 .notification-button svg { width: 24px; height: 24px; flex-shrink: 0; }

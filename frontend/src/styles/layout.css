@@ -29,7 +29,10 @@
   background: color-mix(in srgb, var(--bg-1) 68%, transparent);
 }
 
-.main-nav a, .header-login {
+.main-nav svg { display: none; }
+.header-account { display: flex; align-items: center; }
+
+.main-nav a, .header-account a, .header-login {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -44,18 +47,18 @@
   text-decoration: none;
 }
 
-.main-nav a:is(:hover, :focus-visible) {
+:is(.main-nav, .header-account) a:is(:hover, :focus-visible) {
   background: var(--bg-2);
   color: var(--text-hi);
 }
 
-.main-nav a.active {
+:is(.main-nav, .header-account) a.active {
   border-color: color-mix(in srgb, var(--neon-cyan) 24%, transparent);
   background: color-mix(in srgb, var(--neon-cyan) 8%, var(--bg-1));
   color: var(--neon-cyan);
 }
 
-.main-nav a::after {
+:is(.main-nav, .header-account) a::after {
   position: absolute;
   inset: auto 24% 0;
   height: 2px;
@@ -65,9 +68,9 @@
   opacity: 0;
 }
 
-.main-nav a:is(.active, :hover, :focus-visible)::after { opacity: 1; }
-.main-nav :is(a, button):focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
-.main-nav :is(a, button:not(:disabled)):active { opacity: .8; }
+:is(.main-nav, .header-account) a:is(.active, :hover, :focus-visible)::after { opacity: 1; }
+:is(.main-nav, .header-account) :is(a, button):focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+:is(.main-nav, .header-account) :is(a, button:not(:disabled)):active { opacity: .8; }
 
 .header-login {
   gap: 8px;
@@ -356,16 +359,16 @@ main {
 .site-footer a:active { opacity: .8; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.main-nav a, .header-login, .footer-developer-links a, .footer-bottom a) {
+  :is(.main-nav a, .header-account a, .header-login, .footer-developer-links a, .footer-bottom a) {
     transition: color .16s ease, background-color .18s ease, border-color .18s ease, scale .14s ease;
   }
 
-  .main-nav a::after {
+  :is(.main-nav, .header-account) a::after {
     scale: .35 1;
     transition: opacity .16s ease, scale .24s cubic-bezier(.22, 1, .36, 1);
   }
 
-  .main-nav a:is(.active, :hover, :focus-visible)::after { scale: 1; }
+  :is(.main-nav, .header-account) a:is(.active, :hover, :focus-visible)::after { scale: 1; }
   :is(.header-login > span, .footer-external, .footer-bottom a > span) { transition: translate .2s cubic-bezier(.22, 1, .36, 1); }
   .header-login:not(:disabled):is(:hover, :focus-visible) > span,
   .footer-developer-links a:is(:hover, :focus-visible) .footer-external,
@@ -385,12 +388,9 @@ main {
 }
 
 .details-description-block h2 {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--text-lo);
-  margin: 0 0 8px;
+  color: var(--text-hi);
+  font: 700 1.05rem/1.3 var(--font-display);
+  margin: 0 0 10px;
 }
 
 .details-description {
