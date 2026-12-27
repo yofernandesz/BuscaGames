@@ -93,10 +93,16 @@ juntas na ficha da biblioteca e nos cards, sem quebrar a quinta estrela para
 outra linha. Nome e e-mail da conta quebram palavras longas em `profile.css`,
 preservando o conteúdo completo e a largura dos botões do formulário.
 
-`--page-max` limita a página a 75rem. Cards usam grade fluida e seções de
+`--page-max` limita a página a 75rem, 90rem a partir de 1800px e 112rem a
+partir de 2400px: monitores largos mostram mais capas, sem aumentar o texto. Cards usam grade fluida e seções de
 descoberta mantêm rolagem horizontal própria. Blocos de oferta podem quebrar
 linhas; links permanecem acessíveis em 320px e não dependem de hover.
 Não usar alturas fixas ou truncamento para esconder motivos de indisponibilidade.
+
+Até 720px os destinos de `Header.jsx` formam uma barra fixa inferior, com ícone e
+rótulo curto; `.nav-extra` mantém o nome completo para leitores de tela. O sino e
+“Entrar” ficam ao lado da marca. `--tabbar-space` reserva a altura da barra no fim da
+página, no aviso de cookies e no aviso de atualização.
 
 ## Elevation & Depth
 
@@ -109,6 +115,30 @@ permanecem no fluxo do documento, sem modal, toast ou nova camada visual.
 de 7px já implementados; preços são conteúdo textual, sem caixa decorativa.
 
 ## Components
+
+### Imagens dos jogos
+
+As capas são a luz da interface. O hero abre três capas em leque sobre um brilho
+desfocado da capa central; categorias usam a capa com máscara gradual; a ficha usa
+a primeira imagem que não é a capa na abertura e um fundo desfocado da própria
+imagem na galeria, sem faixas pretas. Imagens de ambiente têm `alt` vazio.
+No card, a nota da IGDB aparece arredondada sobre a capa (decorativa para leitores de
+tela) e completa no texto. A origem da coleta fica no fim do card. Até 560px, a lista
+completa põe a capa ao lado dos dados. As prateleiras esmaecem no lado em que há mais jogos.
+
+### Movimento
+
+`styles/motion.css` reúne o que vale para todas as telas: entrada de rota no `main`,
+leque do hero, abertura de filtros, avisos e disclosures, e revelação na rolagem com
+`animation-timeline: view()`. Sem JavaScript; navegadores sem suporte mostram o conteúdo
+direto. Só opacity, translate, rotate e scale. Tudo depende de
+`prefers-reduced-motion: no-preference`. Reações de favorito e nota seguem em `games.css`.
+
+### Ação primária
+
+`.btn-details` usa `--action-primary` (ciano) em todas as telas; o destaque de GTA VI e
+a Roleta mantêm suas exceções. Títulos que recebem foco por script não exibem contorno;
+controles sempre exibem.
 
 ### Cabeçalho e rodapé
 
