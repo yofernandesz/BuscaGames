@@ -22,7 +22,7 @@ export default function GameDiscovery({ gameId }) {
             {data.games.map((game) => (
               <li key={game.id}>
                 <Link className="game-discovery-link" to={`/jogo/${game.id}`}>
-                  <span className="game-discovery-cover" aria-hidden="true"><GameImage src={game.cover} size="cover_small" alt="" loading="lazy" /></span>
+                  <span className="game-discovery-cover" aria-hidden="true"><GameImage src={game.cover} size="cover_big" alt="" loading="lazy" /></span>
                   <span><strong>{game.title}</strong><small>{game.genre}{game.year ? ` · ${game.year}` : ""}</small></span>
                   <span aria-hidden="true">↗</span>
                 </Link>

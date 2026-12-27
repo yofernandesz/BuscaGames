@@ -14,6 +14,7 @@ import GenreTags from "../components/GenreTags";
 import GameDiscovery from "../components/GameDiscovery";
 import ShareButton from "../../../components/ui/ShareButton";
 import { isAdultGame } from "../../../../../shared/adultGames.mjs";
+import { releaseLabel } from "../model/gameModel";
 import "../styles/age-confirmation.css";
 
 export default function Detalhes() {
@@ -122,9 +123,10 @@ function GameGallery({ game }) {
   return (
     <div className="details-media" role="group" aria-label="Imagens do jogo">
       <div className="details-cover">
-        {activeImage ? (
-          <GameImage key={activeImage} src={activeImage} size="1080p" alt={`Imagem de ${game.title}`} />
-        ) : (
+        {activeImage ? <>
+          <GameImage key={`backdrop-${activeImage}`} className="details-cover-backdrop" src={activeImage} size="cover_small" alt="" />
+          <GameImage key={activeImage} className="details-cover-image" src={activeImage} size="1080p" alt={`Imagem de ${game.title}`} />
+        </> : (
           <div className="details-cover-empty">Sem imagens</div>
         )}
       </div>
@@ -164,6 +166,7 @@ function GameDetails({ game, rateGame }) {
   const heading = useRef(null);
   const { hash } = useLocation();
   const { accountLoading } = useGames();
+  const artwork = game.images?.find((image) => image !== game.cover) || game.cover;
   useEffect(() => {
     if (hash === "#comentarios") {
       comments.current?.scrollIntoView();
@@ -180,6 +183,7 @@ function GameDetails({ game, rateGame }) {
         <Link className="back-link" to="/"><span aria-hidden="true">←</span> Voltar ao catálogo</Link>
         <article className="details">
           <header className="details-heading page-masthead">
+            {artwork && <GameImage className="details-artwork" src={artwork} size="screenshot_big" alt="" />}
             <h1 className="details-title" ref={heading} tabIndex={-1}>{game.title}</h1>
             <FavoriteButton game={game} />
             <GenreTags game={game} />
@@ -207,7 +211,7 @@ function GameDetails({ game, rateGame }) {
             <Price game={game} />
             {game.source && <section className="details-facts" aria-labelledby="details-facts-title">
               <h2 id="details-facts-title">Informações da IGDB</h2>
-              <p>{game.type} · {game.releaseDate || "Data de lançamento não informada"}</p>
+              <p>{game.type} · {releaseLabel(game.releaseDate) || "Data de lançamento não informada"}</p>
               <p>{game.sourceRating == null ? "IGDB: sem nota" : `IGDB: ${game.sourceRating.toFixed(1)}/100 (${game.sourceRatingCount} avaliações)`}</p>
               <p>Empresas: {game.companies?.join(", ") || "Não informadas"}</p>
               <a href={game.sourceUrl} target="_blank" rel="noreferrer">Ver fonte na IGDB</a>

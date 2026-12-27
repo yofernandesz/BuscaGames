@@ -1,15 +1,28 @@
 .comments { margin-block: 1.5rem; min-width: 0; }
+.game-comments-anchor .comments { margin-block: clamp(16px, 2.5vw, 30px); padding: clamp(14px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); }
+.comments > h2 { margin-bottom: 1.1rem; font: 700 clamp(1.25rem, 3vw, 1.65rem)/1.2 var(--font-display); }
+.own-comment h3 { margin: 0 0 .5rem; font: 600 1rem/1.3 var(--font-display); }
+.comment-count { color: var(--text-lo); font-size: .85rem; }
+.comment-empty { padding: 1.25rem; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--text-lo); }
+.comment-feedback:not(:empty) { margin-block: .75rem; color: var(--neon-cyan); font-weight: 600; }
 .community-form, .community-form form { display: grid; gap: .75rem; min-width: 0; }
 .community-form label { display: grid; gap: .35rem; }
-.community-form input, .community-form textarea { width: 100%; min-width: 0; box-sizing: border-box; background: var(--bg-0); color: var(--text-hi); border: 1px solid var(--text-lo); border-radius: 7px; padding: .75rem; font: inherit; }
+.community-form input, .community-form textarea { width: 100%; min-width: 0; box-sizing: border-box; background: var(--bg-0); color: var(--text-hi); border: 1px solid color-mix(in srgb, var(--text-lo) 70%, transparent); border-radius: 10px; padding: .75rem .9rem; font: inherit; line-height: 1.5; }
+.community-form :is(input, textarea):hover:not(:disabled) { border-color: var(--text-lo); }
 .community-form textarea { resize: none; min-height: 9rem; }
 .comment-actions, .comment-meta { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
 .comment-meta { color: var(--text-lo); font-size: .95rem; overflow-wrap: anywhere; }
 .comment-meta strong { color: var(--text-hi); }
-.comment-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.comment-items { list-style: none; padding: 0; margin: 0; }
-.comment-items li, .own-comment { padding-block: 1rem; border-bottom: 1px solid var(--text-lo); }
-.own-comment { border-left: 2px solid var(--neon-cyan); padding-inline: 1rem; margin-block: 1rem; }
+.comment-text { max-width: 75ch; margin-block: .35rem .8rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-items { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.comment-items li, .own-comment { min-width: 0; padding: .85rem 1rem 1rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 3px); background: color-mix(in srgb, var(--bg-0) 72%, transparent); }
+.own-comment { border-color: color-mix(in srgb, var(--neon-cyan) 38%, transparent); margin-block: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .community-form :is(input, textarea) { transition: border-color .16s ease; }
+  .own-comment, .comment-thread { animation: comment-arrive .36s var(--motion-ease) backwards; }
+  .comment-feedback:not(:empty) { animation: comment-arrive .3s var(--motion-ease) backwards; }
+  @keyframes comment-arrive { from { opacity: 0; translate: 0 8px; } }
+}
 .comment-list button:disabled, .community-form button:disabled { opacity: .6; cursor: not-allowed; }
 .community-form :focus-visible, .comments :focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
 .comment-login { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: 1rem; margin-block: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); color: var(--text-lo); }
@@ -19,5 +32,5 @@
 .comment-author:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
 .game-comments-anchor { scroll-margin-top: 120px; }
 .comment-replies { margin-top: .5rem; min-width: 0; }
-.comment-thread { margin-top: .75rem; margin-left: clamp(.5rem, 3vw, 2rem); padding-left: .75rem; border-left: 1px solid var(--text-lo); min-width: 0; }
+.comment-thread { margin-top: .75rem; margin-left: clamp(.5rem, 3vw, 2rem); padding-left: .75rem; border-left: 1px solid var(--line); min-width: 0; }
 .comment-thread .community-form { margin-top: 1rem; }

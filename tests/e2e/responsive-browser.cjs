@@ -65,8 +65,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         if (label === 'catalogo' || label === 'busca') {
           const card = page.locator('.card').first();
           assert.equal(await card.getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);
-          assert.ok(await card.locator('.game-offer').evaluate(offer =>
-            Math.abs(offer.getBoundingClientRect().width - offer.parentElement.querySelector('.card-title').getBoundingClientRect().width) < 1));
+          assert.ok(await card.locator('.game-offer').evaluate(offer => {
+            const inner = offer.getBoundingClientRect(), outer = offer.closest('.card').getBoundingClientRect();
+            const start = inner.left - outer.left, end = outer.right - inner.right;
+            return start < 24 && Math.abs(start - end) < 1;
+          }), 'O preço ocupa a largura do card');
         }
         if (label === 'biblioteca') {
           assert.equal(await page.locator('.library-card').getByRole('link', { name: 'Ver detalhes', exact: true }).count(), 0);

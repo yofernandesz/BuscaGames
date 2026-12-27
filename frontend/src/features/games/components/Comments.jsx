@@ -84,7 +84,7 @@ function CommentList({ gameId, user, revision, updateUser, accountLoading }) {
     {accountLoading ? <Skeleton variant="rows" count={1} label="Consultando sessão…" /> : !user ? <div className="comment-login"><p>Sua experiência também faz parte deste jogo.</p><button type="button" className="btn-ghost" onClick={() => requestLogin('comment')}>Adicionar comentário</button></div> : !loading && (!own || editing) && <form className="community-form" noValidate onSubmit={save}>
       <label htmlFor={fieldId}>{own ? 'Editar seu comentário' : 'Sua opinião sobre o jogo'}</label>
       <textarea className="resize-none" id={fieldId} value={draft} maxLength={500} rows={5} disabled={busy} aria-describedby={`${fieldId}-count`} onChange={(event) => setDraft(event.target.value)} />
-      <span id={`${fieldId}-count`} aria-live="polite">{draft.length}/500 caracteres</span>
+      <span className="comment-count" id={`${fieldId}-count`} aria-live="polite">{draft.length}/500 caracteres</span>
       <div className="comment-actions"><button className="btn-details" disabled={busy || invalid}>{busy ? 'Salvando…' : own ? 'Salvar comentário' : 'Publicar comentário'}</button>
         {own && <button className="btn-ghost" type="button" disabled={busy} onClick={() => { setEditing(false); setDraft(''); }}>Cancelar edição</button>}</div>
     </form>}
@@ -95,9 +95,9 @@ function CommentList({ gameId, user, revision, updateUser, accountLoading }) {
         <button className="btn-ghost" disabled={busy} onClick={(event) => save(event, true)}>Confirmar exclusão</button>
       </div></div> : <div className="comment-actions"><button className="btn-ghost" disabled={busy || loading} onClick={() => { setEditing(true); setEditVersion(own.version); setDraft(own.body); }}>Editar comentário</button><button className="btn-ghost" disabled={busy || loading} onClick={() => setDeleting(true)}>Excluir comentário</button></div>}
     </div>}
-    <p role="status">{message}</p>
+    <p className="comment-feedback" role="status">{message}</p>
     {error && <p role="alert">{error} <button className="btn-ghost" disabled={busy} onClick={() => setRetry((value) => value + 1)}>Recarregar comentários</button></p>}
-    {loading ? <Skeleton variant="rows" label="Carregando comentários…" /> : !error && !items.length && <p>Nenhum comentário ainda. Compartilhe sua opinião sobre este jogo.</p>}
+    {loading ? <Skeleton variant="rows" label="Carregando comentários…" /> : !error && !items.length && <p className="comment-empty">Nenhum comentário ainda. Compartilhe sua opinião sobre este jogo.</p>}
     <ol className="comment-items">{items.filter((item) => item.id !== own?.id).map((item) => <li key={item.id}><CommentBody key={`${item.id}:${user?.id}:${item.liked}:${item.likeCount}`} item={item} /></li>)}</ol>
     {next && <button className="btn-ghost" disabled={loading || busy} onClick={more}>{busy ? 'Carregando…' : 'Carregar mais comentários'}</button>}
   </div>;

@@ -114,7 +114,7 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
       {section && displayed.length > 0 && <button type="button" className="shelf-arrow" aria-label={`Jogos anteriores em ${title}`} aria-controls={`games-${section}`} aria-disabled={edges.start} tabIndex={edges.start ? -1 : undefined} onClick={() => scrollShelf(-1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg>
       </button>}
-      <div ref={shelfRef} id={section ? `games-${section}` : undefined} className="games-grid" tabIndex={section && displayed.length ? 0 : undefined} role={section ? "group" : undefined} aria-label={section ? `Jogos de ${title}; role para explorar` : undefined}>
+      <div ref={shelfRef} data-more-before={section && !edges.start ? "" : undefined} data-more-after={section && !edges.end ? "" : undefined} id={section ? `games-${section}` : undefined} className="games-grid" tabIndex={section && displayed.length ? 0 : undefined} role={section ? "group" : undefined} aria-label={section ? `Jogos de ${title}; role para explorar` : undefined}>
         {displayed.map((game) => <GameCard key={game.id} heading="h3" game={{ ...(byId.get(game.id) || game), metric: game.metric }} />)}
       </div>
       {section && displayed.length > 0 && <button type="button" className="shelf-arrow" aria-label={`Próximos jogos em ${title}`} aria-controls={`games-${section}`} aria-disabled={edges.end} tabIndex={edges.end ? -1 : undefined} onClick={() => scrollShelf(1)}>
@@ -157,6 +157,7 @@ function CatalogHero({ data }) {
 
   return (
     <section className="catalog-hero" aria-labelledby="catalog-title">
+      {picks.length > 0 && <GameImage key={picks[0].id} className="catalog-hero-ambient" src={picks[Math.min(1, picks.length - 1)].cover} size="cover_small" alt="" />}
       <div className="catalog-hero-copy">
         <p className="catalog-eyebrow">Catálogo de jogos</p>
         <h1 id="catalog-title">Descubra seu <em>próximo jogo.</em></h1>

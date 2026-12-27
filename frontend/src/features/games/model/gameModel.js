@@ -28,3 +28,8 @@ export function withDetails(game) {
   };
 }
 
+// Calendar date from the API; built from its parts so the time zone cannot shift the day.
+export function releaseLabel(value) {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "") || [];
+  return year ? `${day}/${month}/${year}` : value;
+}
