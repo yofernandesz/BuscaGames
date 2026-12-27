@@ -1,0 +1,35 @@
+/* Movement shared by every screen. Component feedback stays next to its component.
+   Only opacity, translate, rotate and scale: nothing here causes layout. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Each route mounts its own <main>, so this plays once per navigation. */
+  main { animation: page-enter .34s var(--motion-ease); }
+  @keyframes page-enter { from { opacity: .3; translate: 0 10px; } }
+
+  /* Home entrance: the three covers open like a hand of cards. */
+  .catalog-picks li { animation: hero-fan .8s var(--motion-ease) backwards; }
+  .catalog-picks li:first-child:not(:only-child) { --fan-from: 34%; }
+  .catalog-picks li:nth-child(3) { --fan-from: -34%; }
+  .catalog-hero-ambient { animation: ambient-light 1.2s ease-out backwards; }
+  @keyframes hero-fan { from { rotate: 0deg; translate: var(--fan-from, 0) 0; } }
+  @keyframes ambient-light { from { opacity: 0; } }
+
+  .filter-panel { animation: panel-open .2s var(--motion-ease); transform-origin: top right; }
+  @keyframes panel-open { from { opacity: 0; translate: 0 -8px; scale: .98; } }
+  .cookie-notice, .pwa-update { animation: notice-rise .36s var(--motion-ease) backwards; }
+  @keyframes notice-rise { from { opacity: 0; translate: 0 18px; } }
+  details:not(.search-filter)[open] > :not(summary) { animation: disclosure-open .24s var(--motion-ease); }
+  @keyframes disclosure-open { from { opacity: 0; translate: 0 -5px; } }
+  .empty-state { animation: disclosure-open .3s var(--motion-ease); }
+
+  /* Reveal on scroll, driven by the browser: no script, no observer.
+     Movement only: whoever stops halfway still reads the text at full contrast.
+     Browsers without view timelines show the content at once. */
+  @supports (animation-timeline: view()) {
+    .shelf-navigation, .gta-spotlight, .game-discovery-list, .library-card, .catalog-section:not(.discovery-shelf) .card {
+      animation: scroll-reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 14rem);
+    }
+    @keyframes scroll-reveal { from { translate: 0 40px; } }
+  }
+}

@@ -1,4 +1,4 @@
-.skeleton { --skeleton-base: color-mix(in srgb, var(--text-lo) 13%, var(--bg-1)); --skeleton-highlight: color-mix(in srgb, var(--text-lo) 23%, var(--bg-1)); width: 100%; min-width: 0; margin-block: 1rem; }
+.skeleton { --skeleton-base: color-mix(in srgb, var(--text-lo) 20%, var(--bg-1)); width: 100%; min-width: 0; margin-block: 1rem; }
 .skeleton-block { display: block; flex-shrink: 0; height: .85rem; width: 100%; border-radius: 5px; background: var(--skeleton-base); }
 .skeleton-heading { width: 72%; height: 1.4rem; }
 .skeleton-short { width: 44%; }
@@ -26,7 +26,7 @@
 .skeleton-feature--profile { min-height: 20rem; background: var(--bg-1); }
 .skeleton-feature--profile .skeleton-avatar { width: 6rem; height: 6rem; }
 .skeleton-form { display: grid; gap: 1.5rem; padding-block: 1rem; }
-@media (prefers-reduced-motion: no-preference) { .skeleton-block { animation: skeleton-pulse 1.8s ease-in-out infinite alternate; } @keyframes skeleton-pulse { to { background: var(--skeleton-highlight); } } }
+@media (prefers-reduced-motion: no-preference) { .skeleton-block { animation: skeleton-pulse 1.1s ease-in-out infinite alternate; } @keyframes skeleton-pulse { to { opacity: .45; } } }
 @media (max-width: 560px) { .skeleton-layout--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .skeleton-feature { grid-template-columns: 1fr; } .skeleton-feature > .skeleton-cover { max-width: 14rem; } }
 @media (forced-colors: active) { .skeleton-block { background: GrayText; animation: none; } }
 

@@ -1,6 +1,6 @@
 .profile-page { width: min(var(--page-max), 100%); margin: 0 auto; padding: 2.5rem var(--space) 4rem; }
 .profile-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.7rem; }
-.profile-eyebrow { color: var(--text-lo); font: 600 .62rem/1.5 var(--font-display); letter-spacing: .14em; }
+.profile-eyebrow { color: var(--text-lo); font: 600 .72rem/1.5 var(--font-display); letter-spacing: .1em; }
 .profile-heading h1 { font: 600 clamp(2rem, 5vw, 3rem)/1.2 var(--font-display); margin-top: .3rem; letter-spacing: -.04em; }
 .profile-heading h1 span { color: var(--neon-cyan); }
 .profile-preview { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; background: var(--bg-0); color: var(--text-hi); font-size: .75rem; }
@@ -21,12 +21,16 @@
 .profile-avatar svg { width: 4rem; height: 4rem; transform: rotate(5deg); }
 .profile-identity h2 { margin: .4rem 0 .65rem; font: 600 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display); overflow-wrap: anywhere; }
 .profile-identity-copy { color: var(--text-lo); line-height: 1.5; }
-.profile-pass-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; width: 100%; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font: 500 .55rem/1.5 var(--font-display); letter-spacing: .1em; color: var(--text-lo); }
+.profile-pass-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; width: 100%; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font: 500 .68rem/1.5 var(--font-display); letter-spacing: .06em; color: var(--text-lo); }
 .profile-pass-footer span:last-child { color: var(--neon-cyan); }
-.profile-welcome { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.2rem; padding: clamp(1.5rem, 4vw, 3rem); border-left: 1px dashed var(--line); }
+.profile-welcome { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .75rem; padding: clamp(1.5rem, 4vw, 3rem); border-left: 1px dashed var(--line); }
+.profile-welcome > :is(a, .share-action) { width: min(100%, 22rem); }
+.profile-welcome > a, .profile-welcome .share-action > .btn-ghost { justify-content: space-between; min-height: 3.2rem; padding-inline: 1.1rem; border-radius: calc(var(--radius) - 3px); background: var(--bg-0); }
+.profile-welcome .share-action { gap: 0; }
+.profile-welcome .share-action > .btn-ghost { flex: 1; flex-direction: row-reverse; }
 .profile-welcome h2 { font: 500 clamp(1.6rem, 3vw, 2.5rem)/1.25 var(--font-display); letter-spacing: -.04em; }
 .profile-welcome em { font-style: normal; color: var(--neon-cyan); }
-.profile-welcome > p { max-width: 27rem; color: var(--text-lo); line-height: 1.6; }
+.profile-welcome > p { max-width: 27rem; margin-bottom: .6rem; color: var(--text-lo); line-height: 1.6; }
 .profile-page .btn-ghost, .profile-page .btn-details { gap: 1.5rem; text-decoration: none; }
 .profile-collection { margin: 2rem 0; }
 .profile-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
