@@ -1,4 +1,4 @@
-import InstallReminder from "../../pwa/InstallReminder";
+import InstallReminder from "../../pwa/components/InstallReminder";
 import Skeleton from "../../../components/ui/Skeleton";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";

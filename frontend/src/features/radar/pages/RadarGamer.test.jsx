@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import Header from '../../components/layout/Header';
-import { GamesProvider } from '../games/context/GamesProvider';
+import Header from '../../../components/layout/Header';
+import { GamesProvider } from '../../games/context/GamesProvider';
 import RadarGamer from './RadarGamer';
 
 const active = (extra = {}) => ({ id: 7, difficulty: 'facil', status: 'active', maxAttempts: 5, missCost: 100, worth: 1000, picture: 'data:image/bmp;base64,QQ==',

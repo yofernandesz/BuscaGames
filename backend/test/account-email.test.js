@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, scryptSync } from 'node:crypto';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
-import { accountEmailDelivery } from '../src/community/accountEmail.js';
+import { accountEmailDelivery } from '../src/account/accountEmail.js';
 import { createApp } from '../src/server.js';
-import { testMailbox } from '../test-support/accountEmail.js';
+import { testMailbox } from './support/accountEmail.js';
 
 const password = 'Órbitas!47-Luas';
 const credentials = { name: 'Jogador Lunar', email: 'jogador@example.com', password, passwordConfirmation: password };

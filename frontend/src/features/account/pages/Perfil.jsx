@@ -10,11 +10,11 @@ import ProfilePhotoEditor from "../components/ProfilePhotoEditor";
 import ProfileBackground from "../../../components/ui/ProfileBackground";
 import ShareButton from "../../../components/ui/ShareButton";
 import Header from "../../../components/layout/Header";
-import { OwnTopFive } from "../../topFive/TopFive";
+import { OwnTopFive } from "../../topFive/pages/TopFive";
 import { useGames } from "../../games/hooks/useGames";
 import "../styles/profile.css";
 
-const InstallTutorial = lazy(() => import("../../pwa/InstallTutorial"));
+const InstallTutorial = lazy(() => import("../../pwa/components/InstallTutorial"));
 
 function ProfileConnections({ id }) {
   const query = useCommunityQuery(`/api/users/${id}`);

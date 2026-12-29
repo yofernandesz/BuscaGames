@@ -69,7 +69,7 @@ A interface usa **React** e **Vite**. A API em **Node.js** sincroniza o catálog
 BuscaGames/
 ├── frontend/                # Aplicação React; comandos npm executados nesta pasta
 │   ├── src/app/             # Composição, rotas e testes da aplicação
-│   ├── src/features/        # Jogos, conta/perfil, comunidade e administração
+│   ├── src/features/        # Jogos, conta, comunidade, Radar, Top 5, PWA e administração
 │   ├── src/components/      # Layout e interface compartilhados
 │   ├── src/hooks/           # Hooks usados por mais de uma área
 │   ├── src/lib/             # Cliente HTTP compartilhado e seus testes
@@ -79,15 +79,18 @@ BuscaGames/
 │   └── public/              # Marca e ícones públicos
 ├── backend/                 # API Node.js e SQLite; sem dependências externas
 │   ├── src/catalog/         # Catálogo, IGDB, sincronização, tradução e preços
-│   ├── src/community/       # Contas, OAuth, perfis, comentários e relações sociais
+│   ├── src/account/         # E-mail, OAuth, nomes, fundo do perfil e bloqueios
+│   ├── src/community/       # Sessões, comentários, notificações e relações sociais
+│   ├── src/radar/           # Minigame Radar Gamer
+│   ├── src/admin/           # Consultas e operações administrativas
 │   ├── src/server.js        # Entrada da API e dos workers
-│   ├── src/admin.js         # Consultas e operações administrativas
 │   ├── src/admin-access.js  # CLI de concessão/revogação de acesso
 │   └── test/               # Testes da API, segurança e persistência
+├── api/                     # Função da Vercel para prévias de compartilhamento
 ├── shared/                  # Regras usadas pelo frontend e pelo backend
 ├── tests/e2e/               # Scripts de verificação no navegador
 ├── evidencias/              # Capturas, auditorias, resultados e relatórios
-├── docs/                    # Guias das atividades Docker e Compose
+├── docs/                    # Guias, implantação e auditorias
 ├── .github/workflows/ci.yml # Lint, testes e validação HTTP em containers
 ├── Dockerfile               # Build e hospedagem do frontend
 ├── compose.yaml             # Aplicação, API e volume SQLite

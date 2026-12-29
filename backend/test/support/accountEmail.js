@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { accountEmailDelivery } from '../src/community/accountEmail.js';
+import { accountEmailDelivery } from '../../src/account/accountEmail.js';
 
 export function testMailbox(site = 'https://buscagames.example') {
   const messages = [];

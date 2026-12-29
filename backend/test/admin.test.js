@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
-import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 
 test('administration requires independent authorized login, rechecks roles and persists actions', async () => {
   const db = openCatalog(':memory:');

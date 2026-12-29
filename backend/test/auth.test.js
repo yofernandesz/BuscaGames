@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
 import { initializeCommunity } from '../src/community/community.js';
-import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 
 test('auth: favorites ownership, Google PKCE/state, replay, linking and callback recovery', async (t) => {
   const db = openCatalog(':memory:');

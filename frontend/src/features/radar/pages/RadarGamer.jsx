@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Header from '../../components/layout/Header';
-import ShareButton from '../../components/ui/ShareButton';
-import Skeleton from '../../components/ui/Skeleton';
-import { communityApi } from '../../lib/communityApi';
-import FavoriteButton from '../games/components/FavoriteButton';
-import GameImage from '../games/components/GameImage';
-import { useGames } from '../games/hooks/useGames';
-import GuessField from './GuessField';
-import './radar.css';
+import Header from '../../../components/layout/Header';
+import ShareButton from '../../../components/ui/ShareButton';
+import Skeleton from '../../../components/ui/Skeleton';
+import { communityApi } from '../../../lib/communityApi';
+import FavoriteButton from '../../games/components/FavoriteButton';
+import GameImage from '../../games/components/GameImage';
+import { useGames } from '../../games/hooks/useGames';
+import GuessField from '../components/GuessField';
+import '../styles/radar.css';
 
 const DIFFICULTIES = [
   ['facil', 'Fácil', 'Os jogos mais conhecidos do catálogo'],

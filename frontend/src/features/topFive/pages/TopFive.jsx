@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Skeleton from '../../components/ui/Skeleton';
-import { useCommunityQuery } from '../../hooks/useCommunityQuery';
-import { communityApi } from '../../lib/communityApi';
-import GameImage from '../games/components/GameImage';
-import StarRating from '../games/components/StarRating';
-import { useCatalog } from '../games/hooks/useCatalog';
-import { useGames } from '../games/hooks/useGames';
-import './topFive.css';
+import Skeleton from '../../../components/ui/Skeleton';
+import { useCommunityQuery } from '../../../hooks/useCommunityQuery';
+import { communityApi } from '../../../lib/communityApi';
+import GameImage from '../../games/components/GameImage';
+import StarRating from '../../games/components/StarRating';
+import { useCatalog } from '../../games/hooks/useCatalog';
+import { useGames } from '../../games/hooks/useGames';
+import '../styles/topFive.css';
 
 const endpoint = '/api/auth/top-5';
 const limit = 5;

@@ -1,17 +1,17 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
-import { auditedChange, initializeAdmin, adminSection } from '../admin.js';
+import { auditedChange, initializeAdmin, adminSection } from '../admin/admin.js';
 import { promisify } from 'node:util';
 import { isIP } from 'node:net';
-import { googleAuthHandler, googleConfigured } from './googleAuth.js';
+import { googleAuthHandler, googleConfigured } from '../account/googleAuth.js';
 import { normalizeEmail, validateAccount } from '../../../shared/accountPolicy.mjs';
 import { REPLY_MAX_LENGTH } from '../../../shared/commentPolicy.mjs';
 import { initializeSocial, handleSocial } from './social.js';
-import { initializeNicknames, changeNickname, nicknameAvailability } from './nicknames.js';
-import { validateAvatar, validateBackground } from './profileBackground.js';
+import { initializeNicknames, changeNickname, nicknameAvailability } from '../account/nicknames.js';
+import { validateAvatar, validateBackground } from '../account/profileBackground.js';
 import { initializeNotifications, handleNotifications } from './notifications.js';
-import { accountEmailDelivery, accountEmailRoutes, accountTransaction, handleAccountEmail, initializeAccountEmail, issueAccountEmailToken } from './accountEmail.js';
+import { accountEmailDelivery, accountEmailRoutes, accountTransaction, handleAccountEmail, initializeAccountEmail, issueAccountEmailToken } from '../account/accountEmail.js';
 import { initializeTopFive, needsTopFive, readTopFive, saveTopFive } from './topFive.js';
-import { banUser, initializeBans, insertUser, isBanned } from './bans.js';
+import { banUser, initializeBans, insertUser, isBanned } from '../account/bans.js';
 import { recommendations } from '../catalog/discovery.js';
 import { initializeRadar, radarHandler } from '../radar/radar.js';
 

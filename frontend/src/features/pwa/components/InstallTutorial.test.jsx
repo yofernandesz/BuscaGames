@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import InstallTutorial from './InstallTutorial';
-import { installationPlatform } from './installAvailability';
+import { installationPlatform } from '../hooks/installAvailability';
 
 test('distingue iPad em modo desktop, Android, Chrome/Edge e navegadores sem instalação nativa', () => {
   expect(installationPlatform({ platform: 'MacIntel', maxTouchPoints: 5, userAgent: 'Safari/600' })).toBe('ios');

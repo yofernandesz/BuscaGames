@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
-import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 
 test('Top 5: verified signup, atomic ordering, public projection and account isolation', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'bg-top-five-'));

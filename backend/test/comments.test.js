@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
-import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 import { initializeCommunity } from '../src/community/community.js';
 import { initializeNotifications } from '../src/community/notifications.js';
 

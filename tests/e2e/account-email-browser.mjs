@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { openCatalog } from '../../backend/src/catalog/catalog.js';
 import { createApp } from '../../backend/src/server.js';
-import { testMailbox } from '../../backend/test-support/accountEmail.js';
+import { testMailbox } from '../../backend/test/support/accountEmail.js';
 import { createServer } from '../../frontend/node_modules/vite/dist/node/index.js';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');

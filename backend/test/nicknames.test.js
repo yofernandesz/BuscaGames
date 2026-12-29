@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createApp } from '../src/server.js';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
-import { availableNickname, changeNickname, nicknameAvailability } from '../src/community/nicknames.js';
+import { availableNickname, changeNickname, nicknameAvailability } from '../src/account/nicknames.js';
 
 test('nickname API authenticates, ignores supplied roles and IDs, and publishes saved names', async () => {
   const db = openCatalog(':memory:');

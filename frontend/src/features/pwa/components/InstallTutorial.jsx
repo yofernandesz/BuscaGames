@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { installationPlatform, promptInstall, useInstallAvailability } from './installAvailability';
-import './install.css';
+import { installationPlatform, promptInstall, useInstallAvailability } from '../hooks/installAvailability';
+import '../styles/install.css';
 
 const icons = {
   share: 'M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2',

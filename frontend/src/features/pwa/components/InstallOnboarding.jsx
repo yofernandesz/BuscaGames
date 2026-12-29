@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { communityApi } from '../../lib/communityApi';
-import { isInstalled } from './installAvailability';
+import { communityApi } from '../../../lib/communityApi';
+import { isInstalled } from '../hooks/installAvailability';
 
 const loadTutorial = () => import('./InstallTutorial.jsx');
 const InstallTutorial = lazy(loadTutorial);

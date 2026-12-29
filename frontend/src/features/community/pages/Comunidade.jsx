@@ -13,7 +13,7 @@ import EmptyState from '../../../components/ui/EmptyState';
 import GameImage from '../../games/components/GameImage';
 import { communityApi } from '../../../lib/communityApi';
 import { useGames } from '../../games/hooks/useGames';
-import { TopFiveSection } from '../../topFive/TopFive';
+import { TopFiveSection } from '../../topFive/pages/TopFive';
 import '../styles/community.css';
 import '../../games/styles/library.css';
 

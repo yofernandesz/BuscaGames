@@ -1,4 +1,4 @@
-import { accountTransaction } from './accountEmail.js';
+import { accountTransaction } from '../account/accountEmail.js';
 
 export function initializeTopFive(db) {
   accountTransaction(db, () => db.exec(`

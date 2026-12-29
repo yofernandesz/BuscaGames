@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useId, useState } from 'react';
-import { installationPlatform, useInstallAvailability } from './installAvailability';
+import { installationPlatform, useInstallAvailability } from '../hooks/installAvailability';
 
 const InstallTutorial = lazy(() => import('./InstallTutorial.jsx'));
 const reminderKey = 'buscagames:pwa-install-reminder-until';

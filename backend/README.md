@@ -8,7 +8,14 @@ Node.js 24, `node:http`, `fetch` e `node:sqlite`, sem pacotes externos. A interf
 src/
   server.js                 # Entrada HTTP, workers e modo --sync
   admin-access.js           # CLI de concessão/revogação de acesso
-  admin.js                  # Consultas, métricas e auditoria administrativa
+  admin/
+    admin.js                # Consultas, métricas e auditoria administrativa
+  account/
+    accountEmail.js         # Verificação de e-mail e recuperação de senha
+    bans.js                 # Bloqueio e criação de usuários
+    googleAuth.js           # Login e vínculo com Google
+    nicknames.js            # Normalização e unicidade dos nomes
+    profileBackground.js    # Validação do avatar e do plano de fundo
   catalog/
     catalog.js              # SQLite, importação e consultas do catálogo
     igdb.js                 # Cliente IGDB/Twitch
@@ -18,11 +25,12 @@ src/
     prices.js               # Preços e fila de atualização
   community/
     community.js            # Contas, sessões, comentários e roteamento da comunidade
-    googleAuth.js           # Login e vínculo com Google
-    nicknames.js            # Normalização e unicidade dos nomes
-    profileBackground.js    # Validação do plano de fundo
+    notifications.js        # Notificações e envio por e-mail
     social.js               # Perfis públicos, seguidores e curtidas
+    topFive.js              # Top 5 de cada jogador
+  radar/                    # Minigame Radar Gamer: rodadas, sorteio e mosaico
 test/                       # Testes nativos do Node, sem serviços externos
+  support/                  # Utilitários usados pelos testes
 data/                       # SQLite local, ignorado pelo Git
 ```
 

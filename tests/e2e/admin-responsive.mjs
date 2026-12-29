@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { openCatalog } from '../../backend/src/catalog/catalog.js';
 import { createApp } from '../../backend/src/server.js';
-import { activateTestAccount, testMailbox } from '../../backend/test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from '../../backend/test/support/accountEmail.js';
 import { createServer } from '../../frontend/node_modules/vite/dist/node/index.js';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');

@@ -14,13 +14,13 @@ import ScrollToTop from "./ScrollToTop";
 import Notificacoes from '../features/community/pages/Notificacoes';
 import Header from "../components/layout/Header";
 import Skeleton from "../components/ui/Skeleton";
-import InstallOnboarding from "../features/pwa/InstallOnboarding";
-import PwaUpdate from "../features/pwa/PwaUpdate";
+import InstallOnboarding from "../features/pwa/components/InstallOnboarding";
+import PwaUpdate from "../features/pwa/components/PwaUpdate";
 
-import TopFivePage from "../features/topFive/TopFive";
+import TopFivePage from "../features/topFive/pages/TopFive";
 
 const Admin = lazy(() => import("../features/admin/pages/Admin"));
-const RadarGamer = lazy(() => import("../features/radar/RadarGamer"));
+const RadarGamer = lazy(() => import("../features/radar/pages/RadarGamer"));
 const AccountEmail = lazy(() => import("../features/account/pages/AccountEmail"));
 
 export default function App() {

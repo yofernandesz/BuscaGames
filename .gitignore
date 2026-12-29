@@ -21,6 +21,8 @@ backend/data/
 *.sqlite-wal
 
 dist-ssr/
+# Relatório gerado na raiz, com caminhos da máquina local
+/premium-audit.json
 coverage/
 *.local
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { communityApi } from '../../lib/communityApi';
+import { communityApi } from '../../../lib/communityApi';
 
 export default function GuessField({ busy, guessed, onGuess }) {
   const [text, setText] = useState('');

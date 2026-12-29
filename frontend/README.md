@@ -56,6 +56,9 @@ src/
       model/                 # Busca, normalização e conversão dos dados
       pages/                 # Catálogo, detalhes e biblioteca
       styles/                # Jogos, biblioteca e estilos compartilhados de comentários/conta
+    pwa/                     # Instalação e atualização do aplicativo
+    radar/                   # Minigame Radar Gamer
+    topFive/                 # Top 5 do jogador
   hooks/                     # useCommunityQuery, compartilhado entre perfil e comunidade
   lib/                       # communityApi e testes do transporte HTTP
   pages/                     # Privacidade: página institucional

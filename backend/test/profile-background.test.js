@@ -4,7 +4,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { openCatalog } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
-import { validateAvatar, validateBackground } from '../src/community/profileBackground.js';
+import { validateAvatar, validateBackground } from '../src/account/profileBackground.js';
 
 function chunk(type, data) {
   const result = Buffer.alloc(data.length + 12);

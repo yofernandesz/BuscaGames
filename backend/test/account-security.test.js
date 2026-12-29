@@ -4,7 +4,7 @@ import { createHash, scryptSync } from 'node:crypto';
 import { openCatalog } from '../src/catalog/catalog.js';
 import { createApp } from '../src/server.js';
 import { validateAccount, passwordRequirements } from '../../shared/accountPolicy.mjs';
-import { activateTestAccount, testMailbox } from '../test-support/accountEmail.js';
+import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 
 const password = 'café violeta lunar';
 const credentials = { name: 'Ana', email: 'ana@example.com', password, passwordConfirmation: password };

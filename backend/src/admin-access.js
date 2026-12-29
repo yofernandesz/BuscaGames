@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { auditedChange } from './admin.js';
+import { auditedChange } from './admin/admin.js';
 import { openCatalog } from './catalog/catalog.js';
 
 const [action, email] = process.argv.slice(2);
