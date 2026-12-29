@@ -33,7 +33,7 @@ export function TopFiveSection({ games, own = false }) {
       {own && games.length > 0 && <Link className="btn-ghost" to="/meu-top-5">Editar meu Top 5</Link>}
     </header>
     {games.length ? <ol className="top-five-showcase">
-      {games.map(game => <li key={game.id}>
+      {games.map(game => <li key={game.id} data-position={game.position}>
         <Link to={`/jogo/${game.id}`} className="top-five-game">
           <Cover game={game} />
           <span className="top-five-place">{game.position === 1 && <span aria-hidden="true">♛ </span>}<span aria-hidden="true">{game.position}</span><span className="sr-only">{game.position}º lugar</span></span>

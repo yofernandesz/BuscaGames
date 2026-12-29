@@ -736,6 +736,13 @@ A apresentação automática aguarda uma visita ao catálogo com sessão ativa,
 depois do Top 5, e é reservada uma vez por conta. A confirmação de fechamento
 aguarda a API, com opção de repetir a ação quando a rede falhar.
 
+### Molduras do Top 5
+
+No perfil, a moldura de cada jogo segue a posição escolhida pelo usuário: ouro,
+prata, bronze, roxo e ciano. Cantos ornamentados e brilho diminuem do 1º ao 5º.
+O número no topo da moldura e o texto para leitores de tela informam a posição,
+que nunca depende só da cor. As variáveis ficam em `topFive.css`, por `data-position`.
+
 ### Radar Gamer
 
 A tela do radar é o elemento marcante: a capa em mosaico é redesenhada por um
