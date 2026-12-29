@@ -18,6 +18,7 @@ import InstallOnboarding from "../features/pwa/components/InstallOnboarding";
 import PwaUpdate from "../features/pwa/components/PwaUpdate";
 
 import TopFivePage from "../features/topFive/pages/TopFive";
+import PlayingPage from "../features/playing/pages/Playing";
 
 const Admin = lazy(() => import("../features/admin/pages/Admin"));
 const RadarGamer = lazy(() => import("../features/radar/pages/RadarGamer"));
@@ -28,7 +29,7 @@ export default function App() {
 }
 
 const cookieChoiceKey = "buscagames:cookie-choice";
-const privateRoutes = /^\/(?:perfil\/?$|(?:admin|biblioteca|notificacoes|meu-top-5|confirmacao-pendente|verificar-email|recuperar-senha|redefinir-senha)(?:\/|$))/i;
+const privateRoutes = /^\/(?:perfil\/?$|(?:admin|biblioteca|notificacoes|meu-top-5|jogando-agora|confirmacao-pendente|verificar-email|recuperar-senha|redefinir-senha)(?:\/|$))/i;
 
 function MissingPage() {
   useEffect(() => { document.title = "Página não encontrada — BuscaGames"; }, []);
@@ -159,6 +160,7 @@ function AppContent() {
           <Route path="/redefinir-senha" element={<AccountEmail key="reset" mode="reset" />} />
           <Route path="/meu-top-5" element={<TopFivePage key={`edit:${user?.id}`} />} />
           <Route path="/meu-top-5/avaliar" element={<TopFivePage key={`rate:${user?.id}`} rating />} />
+          <Route path="/jogando-agora" element={<PlayingPage key={user?.id} />} />
           <Route path="/perfil/:id" element={<PerfilPublico />} />
           <Route path="/comunidade" element={<Comunidade />} />
           <Route path="/privacidade" element={<Privacidade onCookieSettings={reviewCookies} />} />

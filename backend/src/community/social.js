@@ -1,3 +1,4 @@
+import { readPlaying } from './playing.js';
 import { readTopFive } from './topFive.js';
 
 export function initializeSocial(db) {
@@ -39,7 +40,7 @@ export async function handleSocial(db, req, url, { userId, readBody, requireActi
   if (req.method === 'GET' && !like && route?.[2] !== 'follow') {
     if (route && !route[2]) {
       const profile = db.prepare(`${publicSelect} WHERE u.id=?`).get(userId || 0, target);
-      send(200, { profile: { ...profile, topFive: readTopFive(db, target) } });
+      send(200, { profile: { ...profile, topFive: readTopFive(db, target), playing: readPlaying(db, target) } });
       return true;
     }
     const page = Number(url.searchParams.get('page') || 1);

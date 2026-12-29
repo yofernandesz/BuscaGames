@@ -745,6 +745,16 @@ que nunca depende só da cor. As variáveis ficam em `topFive.css`, por `data-po
 As capas da vitrine usam `sizes` em `GameImage`: o navegador escolhe entre 264px e
 528px conforme a largura e a densidade da tela, com carregamento sob demanda.
 
+### Jogando agora
+
+Logo abaixo do Top 5, no perfil e no perfil público: até cinco jogos, com plataforma
+e horas. `Playing.jsx` reúne a vitrine e a edição em `/jogando-agora`; a busca usa
+`GamePicker.jsx`, compartilhado com o Top 5. As horas aparecem em um horímetro cujos
+dígitos giram uma única vez, quando a seção entra na tela. A barra segmentada compara
+cada jogo com o de mais horas da lista. A cor e o ícone vêm da família da plataforma
+(`platform.js`), sempre com o nome em texto. Com movimento reduzido, os valores aparecem
+prontos, sem equalizador, pulso ou reflexo.
+
 ### Radar Gamer
 
 A tela do radar é o elemento marcante: a capa em mosaico é redesenhada por um

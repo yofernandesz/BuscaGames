@@ -28,6 +28,7 @@ src/
     notifications.js        # Notificações e envio por e-mail
     social.js               # Perfis públicos, seguidores e curtidas
     topFive.js              # Top 5 de cada jogador
+    playing.js              # Jogando agora: jogos, plataforma e horas
   radar/                    # Minigame Radar Gamer: rodadas, sorteio e mosaico
 test/                       # Testes nativos do Node, sem serviços externos
   support/                  # Utilitários usados pelos testes
@@ -128,6 +129,7 @@ Falhas preservam o valor anterior da mesma edição com indicação de atualiza�
 - `GET /api/games/igdb-123`: detalhes completos, inclusive relações de DLC/expansões.
 - `GET /api/games/igdb-123/related`: até três títulos de gêneros em comum, distribuídos pelos gêneros e ordenados por volume de avaliações dentro de cada gênero. Retorna lista vazia quando faltam candidatos e 404 quando o jogo de referência está ausente.
 - `GET /api/radar`: rodada ativa do Radar Gamer e estatísticas da conta ou do visitante. Veja [Radar Gamer](#radar-gamer).
+- `GET|PUT /api/auth/playing`: lê ou substitui os até cinco jogos em andamento da conta (`{ games: [{ id, platform, hours }] }`). As horas são inteiras, de 0 a 99.999. A lista também aparece em `profile.playing` de `GET /api/users/:id`.
 - `GET /api/auth/recommendations`: até três sugestões privadas e indicador `hasInterests`. A seleção usa os gêneros do Top 5, de até 20 favoritos e de até 20 jogos avaliados com quatro ou cinco estrelas. Exclui jogos já avaliados, favoritados ou presentes no Top 5. Exige sessão ativa e responde com `Cache-Control: no-store`.
 
 Respostas do catálogo público têm ETag e revalidação HTTP a cada consulta, com cache interno de 60 segundos. O cache em memória tem teto de 200 respostas. Listagens omitem galerias e descrições longas. A interface faz debounce da busca, usa imagens lazy e atualiza listagens abertas a cada cinco minutos e detalhes a cada minuto. Uma falha externa preserva o catálogo salvo e exibe atualização pendente.

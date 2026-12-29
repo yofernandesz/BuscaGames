@@ -11,6 +11,7 @@ import ProfileBackground from "../../../components/ui/ProfileBackground";
 import ShareButton from "../../../components/ui/ShareButton";
 import Header from "../../../components/layout/Header";
 import { OwnTopFive } from "../../topFive/pages/TopFive";
+import { OwnPlaying } from "../../playing/pages/Playing";
 import { useGames } from "../../games/hooks/useGames";
 import "../styles/profile.css";
 
@@ -82,6 +83,7 @@ export default function Perfil({ onCookieSettings }) {
       </section>
 
       {user && <OwnTopFive key={user.id} />}
+      {user && <OwnPlaying key={`playing:${user.id}`} />}
 
       <section className="profile-collection" aria-labelledby="collection-title">
         <div className="profile-section-heading"><h2 id="collection-title">Sua marca no catálogo</h2><span>{user ? "Favoritos e avaliações da conta" : "Registros antigos deste navegador"}</span></div>

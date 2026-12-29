@@ -4,14 +4,13 @@ import Skeleton from '../../../components/ui/Skeleton';
 import { useCommunityQuery } from '../../../hooks/useCommunityQuery';
 import { communityApi } from '../../../lib/communityApi';
 import GameImage from '../../games/components/GameImage';
+import GamePicker from '../../games/components/GamePicker';
 import StarRating from '../../games/components/StarRating';
-import { useCatalog } from '../../games/hooks/useCatalog';
 import { useGames } from '../../games/hooks/useGames';
 import '../styles/topFive.css';
 
 const endpoint = '/api/auth/top-5';
 const limit = 5;
-const gamesPerPage = 12;
 
 // Largura da capa na vitrine; `auto` usa a medida real nos navegadores compatíveis.
 const showcaseSizes = 'auto, (max-width: 440px) 40vw, (max-width: 850px) 28vw, (min-width: 2400px) 340px, (min-width: 1800px) 264px, 210px';
@@ -70,20 +69,12 @@ export function OwnTopFive() {
 
 function Picker({ games, onboarding, onSave, onExit, onCancel }) {
   const [selected, setSelected] = useState(games);
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
-  const [attempt, setAttempt] = useState(0);
   const dragged = useRef(null);
   const searchInput = useRef(null);
   const rankingHeading = useRef(null);
-  const query = search.trim();
-  const params = new URLSearchParams({ q: query, limit: String(gamesPerPage), page: String(page), nameOnly: '1' });
-  if (attempt) params.set('retry', String(attempt));
-  const catalog = useCatalog(`/api/games?${params}`);
-  const pages = Math.ceil((catalog.data?.total ?? 0) / gamesPerPage);
 
   function move(id, target) {
     const index = selected.findIndex(game => game.id === id);
@@ -105,38 +96,9 @@ function Picker({ games, onboarding, onSave, onExit, onCancel }) {
   }
 
   return <div className="top-five-workspace">
-    <section className="top-five-panel" aria-labelledby="top-five-results">
-      <label htmlFor="top-five-search">Buscar jogos pelo nome</label>
-      <input ref={searchInput} id="top-five-search" type="search" value={search} maxLength={120}
-        placeholder="Ex. Hollow Knight" onChange={event => { setPage(1); setSearch(event.target.value); }} />
-      <button type="button" className="btn-ghost top-five-jump" onClick={() => rankingHeading.current.focus()}>
-        Ir ao ranking ({selected.length}/{limit})
-      </button>
-      <h2 id="top-five-results">{query ? 'Resultados da busca' : 'Jogos populares'}</h2>
-      {catalog.loading ? <Skeleton variant="library" count={4} label="Buscando jogos…" />
-        : catalog.error ? <div role="alert"><p>Não foi possível buscar jogos agora.</p>
-          <button className="btn-ghost" onClick={() => setAttempt(attempt + 1)}>Tentar novamente</button>
-        </div> : catalog.data.games.length === 0 ? <p role="status">Nenhum jogo encontrado. Tente outro nome.</p>
-        : <ul className="top-five-picks">
-          {catalog.data.games.map(game => {
-            const chosen = selected.some(item => item.id === game.id);
-            return <li key={game.id}>
-              <button type="button" aria-pressed={chosen} aria-label={`Selecionar ${game.title}`}
-                disabled={Boolean(busy) || (!chosen && selected.length >= limit)}
-                onClick={() => setSelected(current => chosen ? current.filter(item => item.id !== game.id) : [...current, game])}>
-                <Cover game={game} decorative />
-                <strong>{game.title}</strong>
-                <span className="top-five-pick-action" aria-hidden="true">{chosen ? 'Selecionado ✓' : 'Selecionar +'}</span>
-              </button>
-            </li>;
-          })}
-        </ul>}
-      {!catalog.error && pages > 1 && <nav className="top-five-actions" aria-label="Páginas de jogos">
-        <button className="btn-ghost" disabled={page <= 1} onClick={() => { setPage(page - 1); searchInput.current.focus(); }}>Anterior</button>
-        <span>Página {page} de {pages}</span>
-        <button className="btn-ghost" disabled={page >= pages} onClick={() => { setPage(page + 1); searchInput.current.focus(); }}>Próxima</button>
-      </nav>}
-    </section>
+    <GamePicker id="top-five" selected={selected} limit={limit} busy={busy} searchInput={searchInput}
+      jumpLabel="Ir ao ranking" onJump={() => rankingHeading.current.focus()}
+      onToggle={(game, chosen) => setSelected(current => chosen ? current.filter(item => item.id !== game.id) : [...current, game])} />
 
     <section className="top-five-panel top-five-ranking" aria-labelledby="top-five-ranking">
       <h2 id="top-five-ranking" tabIndex={-1} ref={rankingHeading}>Meu Top 5</h2>

@@ -14,6 +14,7 @@ import GameImage from '../../games/components/GameImage';
 import { communityApi } from '../../../lib/communityApi';
 import { useGames } from '../../games/hooks/useGames';
 import { TopFiveSection } from '../../topFive/pages/TopFive';
+import { PlayingSection } from '../../playing/pages/Playing';
 import '../styles/community.css';
 import '../../games/styles/library.css';
 
@@ -136,7 +137,7 @@ function PublicProfile({ id }) {
         <section className="community-profile" aria-labelledby="public-name">
           <span className="community-avatar"><Avatar src={profile.avatarUrl}><span aria-hidden="true">◇</span></Avatar></span>
           <div><p className="catalog-eyebrow">CARTÃO DE JOGADOR / #{profile.id}</p><h1 id="public-name" ref={heading} tabIndex={-1}>{profile.name}<ReviewBadge reviewed={profile.reviewed} /></h1><p>Os favoritos e as opiniões de quem joga.</p></div>
-          <FollowButton profile={profile} onChange={next => profileQuery.update(() => ({ profile: next }))} />
+          <FollowButton profile={profile} onChange={next => profileQuery.update(data => ({ profile: { ...data.profile, ...next } }))} />
           <ShareButton to={`/perfil/${encodeURIComponent(profile.id)}`} title={profile.name} label="Compartilhar perfil" />
           <dl className="community-stats">
             <div><dt>Favoritos</dt><dd><Link to="?filtro=favorites">{profile.favoriteCount}<span className="sr-only"> Ver favoritos</span><span aria-hidden="true"> ↗</span></Link></dd></div>
@@ -147,8 +148,9 @@ function PublicProfile({ id }) {
           <ProfileSocialStats profile={profile} />
           <ProfileBackground src={profile.backgroundUrl} />
         </section>
-        {user?.id === profile.id && <p className="community-note">Este é o seu perfil público. Nome, foto, plano de fundo, favoritos, notas e conexões podem ser vistos por outras pessoas. <Link to="/perfil">Editar meu perfil</Link> · <Link to="/biblioteca">Editar minha biblioteca</Link></p>}
+        {user?.id === profile.id && <p className="community-note">Este é o seu perfil público. Nome, foto, plano de fundo, favoritos, notas, jogos em andamento e conexões podem ser vistos por outras pessoas. <Link to="/perfil">Editar meu perfil</Link> · <Link to="/biblioteca">Editar minha biblioteca</Link></p>}
         {Array.isArray(profile.topFive) && <TopFiveSection games={profile.topFive} own={user?.id === profile.id} />}
+        {Array.isArray(profile.playing) && <PlayingSection games={profile.playing} own={user?.id === profile.id} />}
         <nav className="community-tabs" aria-label="Conteúdo do perfil">
           {[['library', 'Biblioteca'], ['followers', `Seguidores (${profile.followerCount})`], ['following', `Seguindo (${profile.followingCount})`], ['likes', 'Curtidas recebidas'], ['comments', 'Comentários']].map(([value, label]) => <Link key={value} aria-current={tab === value ? 'page' : undefined} to={value === 'library' ? '?' : `?aba=${value}`}>{label}</Link>)}
         </nav>

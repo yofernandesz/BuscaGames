@@ -1,0 +1,106 @@
+/* A cor vem da família da plataforma; o nome completo sempre acompanha em texto. */
+[data-family] { --signal: #b7a4ff; }
+[data-family="playstation"] { --signal: #6ea8ff; }
+[data-family="xbox"] { --signal: #7fe37a; }
+[data-family="nintendo"] { --signal: #ff7d8c; }
+[data-family="computer"] { --signal: var(--neon-cyan); }
+[data-family="mobile"] { --signal: #ffc46b; }
+
+.playing-signal {
+  display: inline-block; width: .55rem; height: .55rem; margin-left: .6rem; vertical-align: .15em;
+  border-radius: 50%; background: var(--neon-cyan); box-shadow: 0 0 12px var(--neon-cyan);
+}
+/* Seis colunas permitem linhas sempre completas, de um a cinco jogos. */
+.playing-deck { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.playing-deck li { grid-column: span 3; min-width: 0; }
+.playing-deck[data-count="1"] li { grid-column: 1 / -1; }
+.playing-deck:is([data-count="3"], [data-count="5"]) li { grid-column: span 2; }
+.playing-deck[data-count="5"] li:nth-child(-n + 2) { grid-column: span 3; }
+
+.playing-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: clamp(5rem, 32%, 7.5rem) minmax(0, 1fr); gap: 1rem; align-items: center;
+  height: 100%; padding: .8rem; color: var(--text-hi); text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--signal) 32%, transparent); border-radius: var(--radius); background: var(--bg-1);
+}
+.playing-card:hover { border-color: var(--signal); box-shadow: 0 0 26px color-mix(in srgb, var(--signal) 24%, transparent); }
+.playing-ambient { position: absolute; inset: -20%; z-index: -1; opacity: .34; filter: blur(26px) saturate(1.4); }
+.playing-ambient img { width: 100%; height: 100%; object-fit: cover; }
+.playing-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--bg-0) 86%, transparent) 48%);
+}
+/* Reflexo que atravessa o card ao receber foco ou hover. */
+.playing-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; translate: -110%;
+  background: linear-gradient(105deg, transparent 38%, #ffffff1f 50%, transparent 62%);
+}
+.playing-card .top-five-cover { box-shadow: 0 10px 26px #0009; }
+.playing-info { display: grid; justify-items: start; gap: .4rem; min-width: 0; padding-right: 1.2rem; }
+.playing-info strong { font: 700 1.05rem/1.2 var(--font-display); overflow-wrap: anywhere; }
+.playing-platform { display: inline-flex; align-items: center; gap: .35rem; color: var(--signal); font-size: .88rem; font-weight: 700; line-height: 1.2; }
+.playing-platform svg { flex: none; width: 1.1rem; }
+.playing-section .playing-hours { display: flex; align-items: baseline; gap: .4rem; color: var(--text-lo); font-size: .9rem; }
+.playing-digits { display: inline-flex; color: var(--text-hi); font: 700 clamp(1.7rem, 3.2vw, 2.3rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.playing-digit { height: 1.1em; overflow: hidden; }
+.playing-digit > span { display: block; translate: 0 calc(var(--digit) * -10%); }
+.playing-digit i { display: block; height: 1.1em; font-style: normal; text-align: center; }
+/* Comparação com o jogo de mais horas da lista. */
+.playing-gauge {
+  width: 100%; height: .5rem; overflow: hidden; background: #ffffff1c;
+  mask: repeating-linear-gradient(90deg, #000 0 .5rem, transparent .5rem .68rem);
+}
+.playing-gauge span { display: block; height: 100%; background: linear-gradient(90deg, var(--neon-purple), var(--signal)); transform: scaleX(var(--share)); transform-origin: left; }
+.playing-equalizer { position: absolute; top: .8rem; right: .8rem; display: flex; align-items: flex-end; gap: 2px; height: .9rem; }
+.playing-equalizer i { width: 3px; height: 100%; border-radius: 2px; background: var(--signal); transform: scaleY(.45); transform-origin: bottom; }
+.playing-equalizer i:nth-child(2) { transform: scaleY(.95); }
+.playing-equalizer i:nth-child(3) { transform: scaleY(.65); }
+
+.playing-editor > p { color: var(--text-lo); }
+.playing-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; margin-top: .6rem; }
+.playing-slots span { height: .4rem; border-radius: 99px; background: var(--bg-2); }
+.playing-slots [data-filled="true"] { background: var(--neon-cyan); box-shadow: 0 0 10px #34f0e066; }
+.playing-editor > .playing-empty { margin-top: .8rem; padding: 1.2rem; border: 1px dashed var(--line); border-radius: 10px; }
+.playing-editor li {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .6rem .75rem; align-items: center;
+  margin-bottom: .6rem; padding: .7rem; border: 1px solid var(--line); border-left: 3px solid var(--signal); border-radius: 10px; background: var(--bg-0);
+}
+.playing-editor li strong { overflow-wrap: anywhere; line-height: 1.25; }
+.playing-editor .playing-remove { width: 44px; min-height: 44px; padding: 0; }
+.playing-fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.playing-fields label { font-size: .88rem; }
+.playing-fields :is(input, select) {
+  width: 100%; min-width: 0; min-height: 44px; margin: .25rem 0 0; padding: .45rem .7rem; font: inherit;
+  color: var(--text-hi); background: var(--bg-1); border: 1px solid var(--text-lo); border-radius: 9px; color-scheme: dark;
+}
+.playing-fields [aria-invalid] { border-color: var(--neon-magenta); }
+.playing-fields select:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+.playing-hours-field { display: flex; align-items: end; gap: .35rem; }
+.playing-hours-field button { flex: none; padding-inline: .8rem; }
+
+@media (max-width: 1023px) {
+  .playing-deck[data-count] li { grid-column: span 3; }
+  .playing-deck:is([data-count="1"], [data-count="3"], [data-count="5"]) li:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .playing-deck[data-count] li:nth-child(n) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .playing-card { transition: border-color .18s, box-shadow .24s; }
+  .playing-card:is(:hover, :focus-visible)::after { translate: 110%; transition: translate .75s var(--motion-ease); }
+  .playing-digit > span { transition: translate 1.1s var(--motion-ease) calc(var(--order) * 90ms + var(--turn) * 70ms + 150ms); }
+  .playing-gauge span { transition: transform 1s var(--motion-ease) calc(var(--order) * 90ms + 250ms); }
+  .playing-section[data-live="false"] .playing-digit > span { translate: 0 0; }
+  .playing-section[data-live="false"] .playing-gauge span { transform: scaleX(0); }
+  .playing-section[data-live="true"] .playing-deck li { animation: playing-boot .55s var(--motion-ease) calc(var(--order) * 90ms) backwards; }
+  .playing-section[data-live="true"] .playing-equalizer i { animation: playing-beat 1.1s ease-in-out calc(var(--order) * -.23s) infinite alternate; }
+  .playing-section[data-live="true"] .playing-equalizer i:nth-child(2) { animation-duration: .8s; }
+  .playing-section[data-live="true"] .playing-equalizer i:nth-child(3) { animation-duration: 1.35s; }
+  .playing-section[data-live="true"] .playing-equalizer i:nth-child(4) { animation-duration: .95s; }
+  .playing-signal { animation: playing-pulse 1.8s ease-in-out infinite alternate; }
+  .playing-slots span { transition: background-color .25s, box-shadow .25s; }
+  .playing-editor li { animation: playing-boot .35s var(--motion-ease) backwards; }
+  @keyframes playing-boot { from { opacity: 0; translate: 0 16px; scale: .97; } }
+  @keyframes playing-beat { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @keyframes playing-pulse { from { opacity: .45; scale: .8; } }
+}

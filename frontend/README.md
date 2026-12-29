@@ -59,6 +59,7 @@ src/
     pwa/                     # Instalação e atualização do aplicativo
     radar/                   # Minigame Radar Gamer
     topFive/                 # Top 5 do jogador
+    playing/                 # Jogando agora: vitrine e edição
   hooks/                     # useCommunityQuery, compartilhado entre perfil e comunidade
   lib/                       # communityApi e testes do transporte HTTP
   pages/                     # Privacidade: página institucional

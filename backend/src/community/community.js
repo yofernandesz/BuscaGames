@@ -11,6 +11,7 @@ import { validateAvatar, validateBackground } from '../account/profileBackground
 import { initializeNotifications, handleNotifications } from './notifications.js';
 import { accountEmailDelivery, accountEmailRoutes, accountTransaction, handleAccountEmail, initializeAccountEmail, issueAccountEmailToken } from '../account/accountEmail.js';
 import { initializeTopFive, needsTopFive, readTopFive, saveTopFive } from './topFive.js';
+import { initializePlaying, readPlaying, savePlaying } from './playing.js';
 import { banUser, initializeBans, insertUser, isBanned } from '../account/bans.js';
 import { recommendations } from '../catalog/discovery.js';
 import { initializeRadar, radarHandler } from '../radar/radar.js';
@@ -108,6 +109,7 @@ export function initializeCommunity(db) {
   initializeAccountEmail(db);
   initializeBans(db);
   initializeTopFive(db);
+  initializePlaying(db);
   initializeRadar(db);
   if (!db.prepare('PRAGMA table_info(google_flows)').all().some(column => column.name === 'admin_login')) {
     db.exec('ALTER TABLE google_flows ADD COLUMN admin_login INTEGER NOT NULL DEFAULT 0');
@@ -168,6 +170,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
     const user = db.prepare('SELECT id, name, email, COALESCE(custom_url, google_url) AS avatarUrl, custom_url IS NOT NULL AS customPhoto FROM users LEFT JOIN profile_photos ON user_id=id WHERE id=?').get(id);
     return { ...user, backgroundUrl: db.prepare('SELECT url FROM profile_backgrounds WHERE user_id=?').get(id)?.url ?? null,
       topFivePending: needsTopFive(db, id),
+      playingEnabled: true,
       pwaInstallTutorialAvailable: !db.prepare('SELECT 1 FROM pwa_install_tutorial WHERE user_id=?').get(id),
       emailVerified: Boolean(db.prepare('SELECT verified_at FROM account_emails WHERE user_id=?').get(id)?.verified_at),
       ...nicknameAvailability(db, id),
@@ -370,6 +373,19 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
           requireActive(userId);
           limit(`top-five:${userId}`, 40, res);
           send(200, { games: saveTopFive(db, userId, gameIds, fail), onboardingPending: false });
+        } else fail(405, 'Método não permitido.');
+        return true;
+      }
+      if (url.pathname === '/api/auth/playing') {
+        if (!userId) fail(401, 'Entre na sua conta para continuar.');
+        requireActive(userId);
+        if (req.method === 'GET') {
+          send(200, { games: readPlaying(db, userId) });
+        } else if (req.method === 'PUT') {
+          const { games } = await readBody(req, 2048);
+          requireActive(userId);
+          limit(`playing:${userId}`, 40, res);
+          send(200, { games: savePlaying(db, userId, games, fail) });
         } else fail(405, 'Método não permitido.');
         return true;
       }

@@ -280,3 +280,10 @@ O push na `main` publica só o frontend. O minigame depende da API na EC2:
 A ordem é segura nos dois sentidos: enquanto a API é antiga, o link fica fora do
 menu e a página informa que o minigame está sendo preparado. A EC2 precisa
 acessar `images.igdb.com` para montar as capas.
+
+## Publicação do Jogando agora
+
+O push na `main` publica só o frontend. A seção depende da API na EC2: siga
+"Instalação atual na EC2", com backup do SQLite. A tabela `user_playing` é nova e
+não altera as demais. Enquanto a API é antiga, a seção fica oculta no perfil.
+Depois, confira que `GET /api/users/:id` traz `profile.playing`.
