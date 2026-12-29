@@ -15,6 +15,7 @@ import { communityApi } from '../../../lib/communityApi';
 import { useGames } from '../../games/hooks/useGames';
 import { TopFiveSection } from '../../topFive/pages/TopFive';
 import { PlayingSection } from '../../playing/pages/Playing';
+import '../../account/styles/profile.css';
 import '../styles/community.css';
 import '../../games/styles/library.css';
 

@@ -50,7 +50,7 @@ it("abre a prévia sem inventar uma sessão e oferece navegação e revisão de 
   fireEvent.click(within(screen.getByRole("main")).getByRole("button", { name: "Preferências de cookies" }));
   expect(screen.getByRole("region", { name: "Cookies e sua privacidade" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Privacidade e seus dados" }));
-  expect(screen.getByRole("heading", { level: 1, name: "Política de Privacidade" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 1, name: "Política de Privacidade" })).toBeInTheDocument();
 });
 
 it("conta jogos únicos e calcula a média apenas das notas positivas persistidas", async () => {

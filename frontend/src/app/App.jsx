@@ -1,25 +1,26 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
-import Privacidade from "../pages/Privacidade";
-import Perfil from "../features/account/pages/Perfil";
-import Comunidade, { PerfilPublico } from "../features/community/pages/Comunidade";
 import Footer from "../components/layout/Footer";
 import { GamesProvider } from "../features/games/context/GamesProvider";
 import { useGames } from "../features/games/hooks/useGames";
 import Catalogo from "../features/games/pages/Catalogo";
 import Detalhes from "../features/games/pages/Detalhes";
-import Biblioteca from "../features/games/pages/Biblioteca";
-import RoletaGamer from "../features/games/pages/RoletaGamer";
 import ScrollToTop from "./ScrollToTop";
-import Notificacoes from '../features/community/pages/Notificacoes';
 import Header from "../components/layout/Header";
 import Skeleton from "../components/ui/Skeleton";
 import InstallOnboarding from "../features/pwa/components/InstallOnboarding";
 import PwaUpdate from "../features/pwa/components/PwaUpdate";
 
-import TopFivePage from "../features/topFive/pages/TopFive";
-import PlayingPage from "../features/playing/pages/Playing";
-
+// O catálogo e a ficha são as entradas mais comuns e ficam no pacote inicial; as demais páginas carregam sob demanda.
+const Privacidade = lazy(() => import("../pages/Privacidade"));
+const Perfil = lazy(() => import("../features/account/pages/Perfil"));
+const Comunidade = lazy(() => import("../features/community/pages/Comunidade"));
+const PerfilPublico = lazy(() => import("../features/community/pages/Comunidade").then((page) => ({ default: page.PerfilPublico })));
+const Biblioteca = lazy(() => import("../features/games/pages/Biblioteca"));
+const RoletaGamer = lazy(() => import("../features/games/pages/RoletaGamer"));
+const Notificacoes = lazy(() => import("../features/community/pages/Notificacoes"));
+const TopFivePage = lazy(() => import("../features/topFive/pages/TopFive"));
+const PlayingPage = lazy(() => import("../features/playing/pages/Playing"));
 const Admin = lazy(() => import("../features/admin/pages/Admin"));
 const RadarGamer = lazy(() => import("../features/radar/pages/RadarGamer"));
 const AccountEmail = lazy(() => import("../features/account/pages/AccountEmail"));
@@ -108,7 +109,7 @@ function AppContent() {
     main.focus({ preventScroll: true });
     main.scrollIntoView({ block: "start", behavior: "instant" });
   }}>Pular para o conteúdo</a>;
-  if (user?.topFivePending) return <div className="app"><meta name="robots" content="noindex" />{skipLink}<TopFivePage key={user.id} onboarding /></div>;
+  if (user?.topFivePending) return <div className="app"><meta name="robots" content="noindex" />{skipLink}<Suspense fallback={<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant="form" label="Carregando página…" /></main>}><TopFivePage key={user.id} onboarding /></Suspense></div>;
   const routeLoading = /^\/admin(?:\/|$)/.test(pathname) ? (/^\/admin(?:\/dashboard)?\/?$/.test(pathname) ? "dashboard" : "table") : "form";
   return (
       <div className="app">
@@ -149,7 +150,7 @@ function AppContent() {
           </div>
         </section>}
         <RouteBoundary pathname={pathname}>
-        <Suspense fallback={<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant={routeLoading} label="Carregando página…" /></main>}>
+        <Suspense fallback={<>{!pathname.startsWith("/admin") && <Header />}<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant={routeLoading} label="Carregando página…" /></main></>}>
         <Routes>
           <Route path="/notificacoes" element={<Notificacoes />} />
           <Route path="/admin/:section?" element={<Admin />} />

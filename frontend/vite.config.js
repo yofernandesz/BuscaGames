@@ -55,5 +55,6 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",
+    alias: { "virtual:pwa-register": fileURLToPath(new URL("./src/test/pwaRegister.js", import.meta.url)) },
   },
 });

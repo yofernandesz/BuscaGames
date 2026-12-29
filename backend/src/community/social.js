@@ -63,13 +63,15 @@ export async function handleSocial(db, req, url, { userId, readBody, requireActi
     } else if (route?.[2] === 'library') {
       const filter = url.searchParams.get('filter') || 'all';
       if (!['all', 'favorites', 'rated'].includes(filter)) fail(400, 'Filtro inválido.');
-      const from = `FROM games g LEFT JOIN user_favorites f ON f.game_id=g.id AND f.user_id=?
-        LEFT JOIN user_ratings r ON r.game_id=g.id AND r.user_id=?
-        WHERE ${filter === 'favorites' ? 'f.game_id IS NOT NULL' : filter === 'rated' ? 'r.game_id IS NOT NULL' : '(f.game_id IS NOT NULL OR r.game_id IS NOT NULL)'}`;
-      const total = db.prepare(`SELECT COUNT(*) AS n ${from}`).get(target, target).n;
+      // Start from the player's own rows; the catalog is only read by primary key.
+      const owned = { favorites: 'SELECT game_id FROM user_favorites WHERE user_id=?1', rated: 'SELECT game_id FROM user_ratings WHERE user_id=?1' };
+      const from = `FROM (${owned[filter] || `${owned.favorites} UNION ${owned.rated}`}) o CROSS JOIN games g ON g.id=o.game_id
+        LEFT JOIN user_favorites f ON f.game_id=g.id AND f.user_id=?1
+        LEFT JOIN user_ratings r ON r.game_id=g.id AND r.user_id=?1`;
+      const total = db.prepare(`SELECT COUNT(*) AS n ${from}`).get(target).n;
       const current = Math.min(page, Math.max(1, Math.ceil(total / limit)));
-      const games = db.prepare(`SELECT g.data, r.rating, f.game_id IS NOT NULL AS favorite ${from} ORDER BY g.title COLLATE NOCASE, g.id LIMIT ? OFFSET ?`)
-        .all(target, target, limit, (current - 1) * limit).map(({ data, rating, favorite }) => {
+      const games = db.prepare(`SELECT g.data, r.rating, f.game_id IS NOT NULL AS favorite ${from} ORDER BY g.title COLLATE NOCASE, g.id LIMIT ?2 OFFSET ?3`)
+        .all(target, limit, (current - 1) * limit).map(({ data, rating, favorite }) => {
           const game = JSON.parse(data);
           return { id: game.id, title: game.title, cover: game.cover, platforms: game.platforms, rating: rating || 0, favorite: Boolean(favorite) };
         });

@@ -5,6 +5,7 @@ import { label, localizeGame } from './localization.js';
 import { enqueuePriceIds, needsPriceRefresh, steamRetryAt } from './prices.js';
 import { initializeCommunity } from '../community/community.js';
 import { selectAgeRating } from './age-rating.js';
+import { initializeSearchIndex, searchCandidates } from './search-index.js';
 
 export const DAY = 86400;
 export const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -43,7 +44,7 @@ export function openCatalog(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
   db.function('catalog_search', { deterministic: true }, normalize);
-  db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
+  db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA cache_size=-32000;
     CREATE TABLE IF NOT EXISTS games (
       id INTEGER PRIMARY KEY, title TEXT NOT NULL, search TEXT NOT NULL,
       released INTEGER, rating REAL, rating_count INTEGER NOT NULL, retro INTEGER NOT NULL,
@@ -92,6 +93,7 @@ export function openCatalog(path) {
       db.prepare("INSERT INTO state VALUES ('genreSearchBackfilled', 'true')").run();
     });
   }
+  initializeSearchIndex(db);
   initializeCommunity(db);
   return db;
 }
@@ -172,6 +174,13 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
     where = 'g.released > ? AND g.released <= ?'; params.push(now, now + 365 * DAY); order = 'g.released ASC, g.id';
   }
   if (query) {
+    // Selective searches read only the trigram matches; LIKE still decides the result.
+    const candidates = rankedSearch ? searchCandidates(db, normalize(query)) : null;
+    if (candidates) {
+      from = 'games g';
+      where += ' AND g.id IN (SELECT value FROM json_each(?))';
+      params.push(JSON.stringify(candidates));
+    }
     where += " AND g.search LIKE ? ESCAPE '\\'";
     params.push(`%${normalize(query).replace(/[\\%_]/g, '\\$&')}%`);
   }
@@ -180,9 +189,9 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
     params.push(normalize(query));
   }
   if (genre) {
-    where += ` AND instr(g.search, ?) > 0
-      AND EXISTS (SELECT 1 FROM json_each(json_extract(g.data, '$.genres')) AS genre WHERE genre.value = ?)`;
-    params.push(normalize(genre), genre);
+    // A quoted JSON string only matches a whole array element, without parsing each array.
+    where += " AND instr(json_extract(g.data, '$.genres'), ?) > 0";
+    params.push(JSON.stringify(genre));
   }
   const offset = (page - 1) * limit;
   let total, rows;

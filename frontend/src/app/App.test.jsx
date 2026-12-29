@@ -46,7 +46,7 @@ it("abre a Roleta Gamer pela navegação principal", async () => {
   render(<MemoryRouter initialEntries={["/privacidade"]}><App /></MemoryRouter>);
   fireEvent.click(screen.getByRole("link", { name: "Roleta Gamer" }));
   await waitFor(() => expect(screen.getByRole("button", { name: "Entrar" })).toBeEnabled());
-  expect(screen.getByRole("heading", { level: 1, name: "Roleta Gamer" })).toHaveFocus();
+  expect(await screen.findByRole("heading", { level: 1, name: "Roleta Gamer" })).toHaveFocus();
   expect(screen.getByRole("link", { name: "Roleta Gamer" })).toHaveAttribute("aria-current", "page");
   expect(document.title).toBe("Roleta Gamer — BuscaGames");
 });
@@ -56,7 +56,7 @@ it("abre a política pelo rodapé e permite revisar cookies", async () => {
   render(<MemoryRouter><App /></MemoryRouter>);
   fireEvent.click(await screen.findByRole("button", { name: "Recusar opcionais" }));
   fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("link", { name: "Política de Privacidade" }));
-  expect(screen.getByRole("heading", { level: 1, name: "Política de Privacidade" })).toHaveFocus();
+  expect(await screen.findByRole("heading", { level: 1, name: "Política de Privacidade" })).toHaveFocus();
   expect(document.title).toBe("Política de Privacidade — BuscaGames");
   expect(screen.getByRole("navigation", { name: "Nesta política" }).querySelectorAll("a")).toHaveLength(11);
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
@@ -70,7 +70,7 @@ it("abre a política pelo rodapé e permite revisar cookies", async () => {
 it("permite acesso direto à política e oferece seu link no aviso", async () => {
   vi.stubGlobal("scrollTo", vi.fn());
   render(<MemoryRouter initialEntries={["/privacidade"]}><App /></MemoryRouter>);
-  expect(screen.getByRole("heading", { level: 1, name: "Política de Privacidade" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 1, name: "Política de Privacidade" })).toBeInTheDocument();
   expect(await screen.findByText("Leia a Política de Privacidade completa.")).toHaveAttribute("href", "/privacidade");
   expect(fetch).not.toHaveBeenCalled();
 });
@@ -82,7 +82,7 @@ it("permite navegar e dispensar o aviso sem autorizar cookies opcionais", async 
   expect(notice).not.toHaveAttribute("aria-modal");
   expect(notice).not.toHaveFocus();
   fireEvent.click(screen.getByRole("link", { name: "Minha biblioteca" }));
-  expect(screen.getByRole("heading", { name: "Minha biblioteca" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Minha biblioteca" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Fechar aviso e continuar sem cookies opcionais" }));
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Catálogo" }));

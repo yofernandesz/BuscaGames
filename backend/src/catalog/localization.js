@@ -143,19 +143,27 @@ export async function enrichGame(db, game, fetcher = fetch) {
 }
 
 export async function processLocalization(db, fetcher = fetch) {
-  // Rank IDs using the covering index; read the large JSON only for the selected game.
-  const next = db.prepare(`SELECT data FROM games WHERE id=(SELECT g.id FROM games g INDEXED BY games_rating_count LEFT JOIN localization_queue q ON q.game_id=g.id
-    LEFT JOIN game_localization l ON l.game_id=g.id
-    LEFT JOIN localization_attempts a ON a.game_id=g.id
-    LEFT JOIN steam_popularity s ON s.game_id=g.id
-    WHERE (a.retry_at IS NULL OR julianday(a.retry_at) <= julianday('now'))
-      AND (q.requested IS NOT NULL OR l.game_id IS NULL OR julianday(l.checked_at) < julianday('now', '-30 days')
-        OR (l.summary IS NULL AND julianday(l.checked_at) < julianday('now', '-1 day')))
-    ORDER BY COALESCE(q.priority, 0) DESC, (q.game_id IS NOT NULL) DESC, q.requested ASC,
-      (g.id=52189) DESC, (s.game_id IS NOT NULL) DESC, s.value DESC, g.rating_count DESC, g.id ASC LIMIT 1)`);
+  // Queued work comes first: rank the small tables alone and read a single catalog row.
+  // LIMIT -1 keeps the ranking in its own step, so SQLite does not look up every queued game.
+  const ready = "(a.retry_at IS NULL OR julianday(a.retry_at) <= julianday('now'))";
+  const queued = db.prepare(`SELECT g.data FROM (SELECT q.game_id FROM localization_queue q
+      LEFT JOIN localization_attempts a ON a.game_id=q.game_id WHERE ${ready}
+      ORDER BY q.priority DESC, q.requested, (q.game_id=52189) DESC,
+        (SELECT value FROM steam_popularity WHERE game_id=q.game_id) DESC, q.game_id LIMIT -1) next
+    CROSS JOIN games g ON g.id=next.game_id LIMIT 1`);
+  // Then the featured game, the Steam ranking and the catalog. Each step runs only if the previous one is
+  // empty, and the covering index stops at the first pending game; the large JSON is read once.
+  const pending = `LEFT JOIN game_localization l ON l.game_id=g.id LEFT JOIN localization_attempts a ON a.game_id=g.id
+    WHERE ${ready} AND (l.game_id IS NULL OR julianday(l.checked_at) < julianday('now', '-30 days')
+      OR (l.summary IS NULL AND julianday(l.checked_at) < julianday('now', '-1 day')))`;
+  const background = db.prepare(`SELECT data FROM games WHERE id=COALESCE(
+    (SELECT g.id FROM games g ${pending} AND g.id=52189),
+    (SELECT g.id FROM steam_popularity s CROSS JOIN games g ON g.id=s.game_id ${pending}
+      ORDER BY s.value DESC, g.rating_count DESC, g.id LIMIT 1),
+    (SELECT g.id FROM games g INDEXED BY games_rating_count ${pending} ORDER BY g.rating_count DESC, g.id LIMIT 1))`);
   for (let count = 0; count < 10; count++) {
     // Recheck between jobs so a visit can take precedence over the remaining background work.
-    const row = next.get();
+    const row = queued.get() || background.get();
     if (!row) break;
     const game = JSON.parse(row.data);
     try {

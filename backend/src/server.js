@@ -2,6 +2,8 @@ import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { promisify } from 'node:util';
+import { brotliCompress, constants, gzip } from 'node:zlib';
 import { openCatalog, getState, listGames, SECTIONS } from './catalog/catalog.js';
 import { IgdbClient } from './catalog/igdb.js';
 import { startScheduler, synchronize } from './catalog/sync.js';
@@ -11,6 +13,24 @@ import { communityHandler } from './community/community.js';
 import { startNotificationEmails } from './community/notifications.js';
 import { similarGames } from './catalog/discovery.js';
 import { loadPool } from './radar/pool.js';
+import { startSearchIndex } from './catalog/search-index.js';
+
+const encoders = {
+  br: (body) => promisify(brotliCompress)(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }),
+  gzip: (body) => promisify(gzip)(body),
+};
+
+function preferredEncoding(header = '') {
+  const accepted = new Map(header.toLowerCase().split(',').map((item) => {
+    const [name, ...params] = item.trim().split(/\s*;\s*/);
+    return [name, Number(params.find((param) => param.startsWith('q='))?.slice(2) ?? 1)];
+  }));
+  return Object.keys(encoders).find((name) => accepted.get(name) > 0) || null;
+}
+
+// Proxies may turn a strong ETag into a weak one; the comparison for GET ignores the difference.
+const matchesEtag = (header, etag) => Boolean(header) && header.split(',')
+  .some((value) => ['*', etag].includes(value.trim().replace(/^W\//, '')));
 
 function catalogOptions(params) {
   const page = Number(params.get('page') || 1);
@@ -83,13 +103,22 @@ export function createApp(db, configured = false, accountEmail) {
         }
         if (!data) { res.writeHead(404); return res.end('Não encontrado'); }
         const body = JSON.stringify(data);
-        entry = { body, etag: `"${createHash('sha256').update(body).digest('hex')}"`, expires: Date.now() + 60000 };
+        entry = { body, etag: `"${createHash('sha256').update(body).digest('hex')}"`, encoded: {}, expires: Date.now() + 60000 };
         if (cache.size >= 200) cache.delete(cache.keys().next().value);
         cache.set(key, entry);
       }
-      const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate', ETag: entry.etag, 'X-Content-Type-Options': 'nosniff' };
-      if (req.headers['if-none-match'] === entry.etag) { res.writeHead(304, headers); return res.end(); }
-      res.writeHead(200, headers); res.end(req.method === 'HEAD' ? undefined : entry.body);
+      const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate',
+        ETag: `W/${entry.etag}`, Vary: 'Accept-Encoding', 'X-Content-Type-Options': 'nosniff' };
+      // Shelves, searches and related games are the same for everyone, so the CDN may answer them.
+      // Details stay out: each visit must reach the API to prioritize its translation and price.
+      if (!detailGame) headers['CDN-Cache-Control'] = 'public, s-maxage=30, stale-while-revalidate=300';
+      if (matchesEtag(req.headers['if-none-match'], entry.etag)) { res.writeHead(304, headers); return res.end(); }
+      const encoding = entry.body.length > 1024 ? preferredEncoding(req.headers['accept-encoding']) : null;
+      // Compress each cached body once per encoding, off the main thread.
+      const body = encoding ? await (entry.encoded[encoding] ??= encoders[encoding](entry.body)) : Buffer.from(entry.body);
+      if (encoding) headers['Content-Encoding'] = encoding;
+      headers['Content-Length'] = body.length;
+      res.writeHead(200, headers); res.end(req.method === 'HEAD' ? undefined : body);
     } catch (error) {
       console.error('Falha ao consultar catálogo:', error.message);
       res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -124,11 +153,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const stopLocalization = startLocalization(db);
     const stopPrices = startPrices(db);
     const stopNotificationEmails = startNotificationEmails(db);
+    const stopSearchIndex = startSearchIndex(db);
     loadPool(db).catch(() => {}); // Radar Gamer retries on demand.
     if (!configured) console.warn('IGDB não configurada. Catálogo persistido continua disponível.');
     app.listen(Number(process.env.PORT || 3001), '0.0.0.0', () => console.info('API BuscaGames pronta'));
     for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => {
-      stop(); stopLocalization(); stopPrices(); stopNotificationEmails(); app.close(() => process.exit(0));
+      stop(); stopLocalization(); stopPrices(); stopSearchIndex(); stopNotificationEmails(); app.close(() => process.exit(0));
       setTimeout(() => process.exit(0), 5000).unref();
     });
   }

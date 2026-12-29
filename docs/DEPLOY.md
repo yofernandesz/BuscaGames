@@ -281,6 +281,21 @@ A ordem é segura nos dois sentidos: enquanto a API é antiga, o link fica fora 
 menu e a página informa que o minigame está sendo preparado. A EC2 precisa
 acessar `images.igdb.com` para montar as capas.
 
+## Publicação das melhorias de desempenho
+
+O push na `main` publica só o frontend e o `vercel.json`. A API precisa ser
+atualizada na EC2 como em "Instalação atual na EC2", com backup do SQLite e
+espaço livre para o índice de busca (cerca de 65 MB para 187 mil jogos).
+
+A montagem do índice começa sozinha após o reinício e segue em segundo plano.
+Reiniciar no meio é seguro: ela continua de onde parou. Está pronta quando
+`SELECT value FROM state WHERE key='searchIndexReady'` retorna `true`.
+A versão anterior da API continua funcionando com o banco atualizado.
+
+Depois, confira em `https://busca-games.vercel.app/api/home` se
+`X-Vercel-Cache` passa a `HIT` na segunda consulta. Se continuar `MISS`,
+ative o cache de rewrites externos nas configurações do projeto na Vercel.
+
 ## Publicação do Jogando agora
 
 O push na `main` publica só o frontend. A seção depende da API na EC2: siga
