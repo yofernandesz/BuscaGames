@@ -16,3 +16,13 @@ it("melhora URLs salvas, recupera falhas e reinicia ao trocar a imagem", () => {
   view.rerender(<GameImage src="/capa-local.png" alt="Local" />);
   expect(screen.getByRole("img")).toHaveAttribute("src", "/capa-local.png");
 });
+
+it("oferece capas por densidade e volta à original quando a melhorada falha", () => {
+  const base = "https://images.igdb.com/igdb/image/upload";
+  render(<GameImage src={`${base}/t_thumb/abc.jpg`} sizes="210px" alt="Vitrine" />);
+  const image = screen.getByAltText("Vitrine");
+  expect(image).toHaveAttribute("srcset", `${base}/t_cover_big/abc.jpg 264w, ${base}/t_cover_big_2x/abc.jpg 528w`);
+  fireEvent.error(image);
+  expect(image).toHaveAttribute("src", `${base}/t_thumb/abc.jpg`);
+  expect(image).not.toHaveAttribute("srcset");
+});

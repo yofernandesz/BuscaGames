@@ -742,6 +742,8 @@ No perfil, a moldura de cada jogo segue a posição escolhida pelo usuário: our
 prata, bronze, roxo e ciano. Cantos ornamentados e brilho diminuem do 1º ao 5º.
 O número no topo da moldura e o texto para leitores de tela informam a posição,
 que nunca depende só da cor. As variáveis ficam em `topFive.css`, por `data-position`.
+As capas da vitrine usam `sizes` em `GameImage`: o navegador escolhe entre 264px e
+528px conforme a largura e a densidade da tela, com carregamento sob demanda.
 
 ### Radar Gamer
 

@@ -13,9 +13,12 @@ const endpoint = '/api/auth/top-5';
 const limit = 5;
 const gamesPerPage = 12;
 
-function Cover({ game, decorative = false }) {
+// Largura da capa na vitrine; `auto` usa a medida real nos navegadores compatíveis.
+const showcaseSizes = 'auto, (max-width: 440px) 40vw, (max-width: 850px) 28vw, (min-width: 2400px) 340px, (min-width: 1800px) 264px, 210px';
+
+function Cover({ game, decorative = false, sizes }) {
   return <span className="top-five-cover">
-    <GameImage src={game.cover} alt={decorative ? '' : `Capa de ${game.title}`} size="cover_small_2x" loading="lazy" />
+    <GameImage src={game.cover} alt={decorative ? '' : `Capa de ${game.title}`} size={sizes ? 'cover_big_2x' : 'cover_small_2x'} sizes={sizes} loading="lazy" />
   </span>;
 }
 
@@ -35,7 +38,7 @@ export function TopFiveSection({ games, own = false }) {
     {games.length ? <ol className="top-five-showcase">
       {games.map(game => <li key={game.id} data-position={game.position}>
         <Link to={`/jogo/${game.id}`} className="top-five-game">
-          <Cover game={game} />
+          <Cover game={game} sizes={showcaseSizes} />
           <span className="top-five-place">{game.position === 1 && <span aria-hidden="true">♛ </span>}<span aria-hidden="true">{game.position}</span><span className="sr-only">{game.position}º lugar</span></span>
           <div>
             <strong>{game.title}</strong>
