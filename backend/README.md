@@ -126,7 +126,7 @@ Falhas preservam o valor anterior da mesma edição com indicação de atualiza�
 - `GET /api/home`: seis seções, primeira página do catálogo e estado de sincronização.
 - `GET /api/games?page=1&limit=12&q=termo&section=retro`: busca e paginação; `section` é opcional (`weekly`, `trending`, `retro`, `classics`, `new`, `upcoming`). Limite máximo: 48 itens; busca: 120 caracteres.
 - A mesma lista aceita `genre=Adventure` para filtrar pelo nome original e exato de um gênero IGDB (até 120 caracteres). O filtro usa o gênero registrado, independentemente de título, texto ou tema.
-- `GET /api/games/igdb-123`: detalhes completos, inclusive relações de DLC/expansões.
+- `GET /api/games/igdb-123`: detalhes completos. `related` traz id, nome, capa, tipo e ano das DLCs e expansões presentes no catálogo (expansões primeiro, depois as mais avaliadas) e `parent`, os mesmos dados do jogo base ou `null`. `relatedIds` e `parentId` continuam com os IDs originais da fonte.
 - `GET /api/games/igdb-123/related`: até três títulos de gêneros em comum, distribuídos pelos gêneros e ordenados por volume de avaliações dentro de cada gênero. Retorna lista vazia quando faltam candidatos e 404 quando o jogo de referência está ausente.
 - `GET /api/radar`: rodada ativa do Radar Gamer e estatísticas da conta ou do visitante. Veja [Radar Gamer](#radar-gamer).
 - `GET|PUT /api/auth/playing`: lê ou substitui os até cinco jogos em andamento da conta (`{ games: [{ id, platform, hours }] }`). As horas são inteiras, de 0 a 99.999. A lista também aparece em `profile.playing` de `GET /api/users/:id`.

@@ -326,6 +326,22 @@ aparecem antes da galeria, que usa setas, miniaturas e contagem quando há
 mais de uma imagem. A troca de imagem mantém a área reservada e o foco
 no controle usado. As transições respeitam a preferência por movimento reduzido.
 
+### Informações da IGDB
+
+`GameFacts.jsx` e `game-facts.css` são donos do painel da fonte na ficha: nota,
+tipo, lançamento, empresas, jogo base, DLCs e expansões. A nota aparece em texto
+(até uma casa decimal) ao lado de uma barra de 20 células, decorativa para leitores
+de tela; o gradiente roxo → ciano fica preso à escala de 0 a 100, não ao preenchimento.
+Sem nota, só o texto informa a ausência.
+
+DLCs e expansões mostram capa, nome, tipo e ano, com as expansões primeiro. O nome do
+jogo base é omitido quando inicia o título. Quatro itens ficam visíveis; os demais, em
+um disclosure nativo, exceto quando sobraria só um. IDs fora do catálogo não aparecem.
+Se a API ainda não enviar os nomes, os links numerados continuam funcionando.
+
+A barra carrega uma única vez, em 1,1 s, quando entra na tela. Os itens recolhidos entram
+em sequência (320ms + 45ms por item) ao abrir. Movimento reduzido mostra tudo pronto.
+
 ### Biblioteca pessoal
 
 `/biblioteca` reúne a união dos favoritos, jogos comentados e jogos com nota maior que zero,

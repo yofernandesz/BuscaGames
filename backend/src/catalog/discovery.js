@@ -48,3 +48,20 @@ export function recommendations(db, userId) {
   `).all(userId, userId, userId);
   return { games: picks(db, signals.map(({ name }) => name), { userId }), hasInterests: signals.length > 0 };
 }
+
+// Names behind the IDs of a game's base title and add-ons. IDs missing from the catalog are left out:
+// their pages would not open. Expansions come first, then the most reviewed content.
+export function linkedGames(db, game) {
+  const rows = db.prepare(`
+    SELECT g.id, g.title, g.released, json_extract(g.data, '$.cover') AS cover, json_extract(g.data, '$.type') AS type
+    FROM games g WHERE g.id IN (SELECT value FROM json_each(?)) ORDER BY g.rating_count DESC, g.id
+  `);
+  const read = (ids) => rows.all(JSON.stringify(ids.map((id) => Number(id.slice(5))))).map(({ id, title, released, cover, type }) => ({
+    id: `igdb-${id}`, title, cover, type: label(type), year: released ? new Date(released * 1000).getUTCFullYear() : null,
+    expansion: /expansion/i.test(type),
+  })).sort((a, b) => b.expansion - a.expansion).map(({ expansion: _expansion, ...item }) => item);
+  return {
+    parent: game.parentId ? read([game.parentId])[0] ?? null : null,
+    related: game.relatedIds?.length ? read(game.relatedIds) : [],
+  };
+}

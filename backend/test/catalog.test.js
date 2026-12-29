@@ -152,6 +152,32 @@ test('age ratings reach lists and details and are backfilled for unchanged games
   } finally { if (app.listening) await new Promise((resolve) => app.close(resolve)); db.close(); }
 });
 
+test('details name the base game and its add-ons, expansions first, without unknown IDs', async () => {
+  const db = openCatalog(':memory:');
+  const app = createApp(db);
+  try {
+    upsertGames(db, [
+      game(1, { dlcs: [2, 3, 99], expansions: [4], game_type: { type: 'Main Game' } }),
+      game(2, { parent_game: 1, total_rating_count: 5, game_type: { type: 'DLC' } }),
+      game(3, { parent_game: 1, total_rating_count: 90, game_type: { type: 'DLC' } }),
+      game(4, { parent_game: 1, game_type: { type: 'Expansion' }, first_release_date: 1464566400, cover: { image_id: 'co4' } }),
+      game(5, { parent_game: 98 }),
+    ]);
+    await new Promise((resolve) => app.listen(0, '127.0.0.1', resolve));
+    const read = (id) => fetch(`http://127.0.0.1:${app.address().port}/api/games/igdb-${id}`).then((response) => response.json());
+    const base = await read(1);
+    assert.deepEqual(base.related.map(({ id }) => id), ['igdb-4', 'igdb-3', 'igdb-2']);
+    assert.deepEqual(base.related[0], { id: 'igdb-4', title: 'Jogo 4', type: 'Expansão', year: 2016,
+      cover: 'https://images.igdb.com/igdb/image/upload/t_cover_big/co4.jpg' });
+    assert.deepEqual(base.relatedIds, ['igdb-2', 'igdb-3', 'igdb-99', 'igdb-4']);
+    assert.equal(base.parent, null);
+    const addon = await read(4);
+    assert.equal(addon.parent.title, 'Jogo 1'); assert.equal(addon.parent.type, 'Jogo base');
+    assert.deepEqual(addon.related, []);
+    assert.equal((await read(5)).parent, null);
+  } finally { if (app.listening) await new Promise((resolve) => app.close(resolve)); db.close(); }
+});
+
 test('persistent upsert, optional data, accent search, literal wildcards and atomic rollback', () => {
   const dir = mkdtempSync(join(tmpdir(), 'buscagames-'));
   let db = openCatalog(join(dir, 'catalog.sqlite'));

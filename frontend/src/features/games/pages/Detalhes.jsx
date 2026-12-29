@@ -12,9 +12,9 @@ import { useCatalog } from "../hooks/useCatalog";
 import GameImage from "../components/GameImage";
 import GenreTags from "../components/GenreTags";
 import GameDiscovery from "../components/GameDiscovery";
+import GameFacts from "../components/GameFacts";
 import ShareButton from "../../../components/ui/ShareButton";
 import { isAdultGame } from "../../../../../shared/adultGames.mjs";
-import { releaseLabel } from "../model/gameModel";
 import "../styles/age-confirmation.css";
 
 export default function Detalhes() {
@@ -209,16 +209,7 @@ function GameDetails({ game, rateGame }) {
               ))}
             </div>
             <Price game={game} />
-            {game.source && <section className="details-facts" aria-labelledby="details-facts-title">
-              <h2 id="details-facts-title">Informações da IGDB</h2>
-              <p>{game.type} · {releaseLabel(game.releaseDate) || "Data de lançamento não informada"}</p>
-              <p>{game.sourceRating == null ? "IGDB: sem nota" : `IGDB: ${game.sourceRating.toFixed(1)}/100 (${game.sourceRatingCount} avaliações)`}</p>
-              <p>Empresas: {game.companies?.join(", ") || "Não informadas"}</p>
-              <a href={game.sourceUrl} target="_blank" rel="noreferrer">Ver fonte na IGDB</a>
-              {game.parentId && <p><Link to={`/jogo/${game.parentId}`}>Ver jogo base</Link></p>}
-              {game.relatedIds?.length > 0 && <p>DLCs e expansões: {game.relatedIds.map((related, index) =>
-                <Link className="related-game" key={related} to={`/jogo/${related}`}>Conteúdo {index + 1}</Link>)}</p>}
-            </section>}
+            {game.source && <GameFacts game={game} />}
             <StarRating
               disabled={accountLoading}
               label="Sua avaliação"

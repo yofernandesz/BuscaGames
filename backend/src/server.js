@@ -11,7 +11,7 @@ import { enqueueLocalization, localizeGame, localizationHash, startLocalization 
 import { enqueuePrice, startPrices } from './catalog/prices.js';
 import { communityHandler } from './community/community.js';
 import { startNotificationEmails } from './community/notifications.js';
-import { similarGames } from './catalog/discovery.js';
+import { linkedGames, similarGames } from './catalog/discovery.js';
 import { loadPool } from './radar/pool.js';
 import { startSearchIndex } from './catalog/search-index.js';
 
@@ -99,7 +99,7 @@ export function createApp(db, configured = false, accountEmail) {
         } else if (relatedId && Number.isSafeInteger(Number(relatedId))) {
           data = similarGames(db, Number(relatedId));
         } else if (detailGame) {
-          data = localizeGame(db, detailGame);
+          data = { ...localizeGame(db, detailGame), ...linkedGames(db, detailGame) };
         }
         if (!data) { res.writeHead(404); return res.end('Não encontrado'); }
         const body = JSON.stringify(data);
