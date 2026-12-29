@@ -12,6 +12,6 @@ failures=$((failures + 1))
 printf '%s\n' "$failures" > "$state"
 if [ "$failures" -ge 3 ]; then
   logger -t buscagames-watchdog 'API failed three local health checks; restarting PM2 process'
-  pm2 restart buscagames-api
+  pm2 restart "${BUSCAGAMES_PM2_PROCESS:-buscagames-api-release}"
   printf '0\n' > "$state"
 fi

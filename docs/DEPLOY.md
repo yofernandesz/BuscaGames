@@ -138,9 +138,31 @@ Planeje a reversão antes de aceitar novos cadastros. Uma versão anterior
 da API ignora o estado pendente dessas contas.
 [Configuração da autenticação por e-mail](../backend/README.md#confirmação-de-e-mail-e-recuperação-de-senha).
 
+### Instalação atual na EC2 (27/12/2026)
+
+A API em produção é o processo PM2 `buscagames-api-release`, em
+`/home/ubuntu/BuscaGames-release`, com banco e `.env` em `backend/`. A pasta
+`/home/ubuntu/BuscaGames` é a instalação anterior, fora do PM2: não a inicie,
+pois usa a mesma porta e um banco antigo. As menções a `buscagames-api` e
+`/home/ubuntu/BuscaGames` em registros anteriores se referem a ela.
+
+Para atualizar, faça e valide o backup do SQLite e execute:
+
+```sh
+cd /home/ubuntu/BuscaGames-release
+git fetch origin main
+git checkout --detach origin/main
+pm2 restart buscagames-api-release
+curl --fail http://127.0.0.1:3001/api/health
+```
+
+O serviço `pm2-ubuntu` inicia a API no boot. O ajuste em
+`/etc/systemd/system/pm2-ubuntu.service.d/override.conf` corrige o `PM2_HOME`
+para `/home/ubuntu/.pm2`. Após mudar os processos do PM2, execute `pm2 save`.
+
 ### Ativação do Brevo em 16/11/2026
 
-A instalação atual executa a API pelo PM2, processo `buscagames-api`, em
+Naquela data, a instalação executava a API pelo PM2, processo `buscagames-api`, em
 `/home/ubuntu/BuscaGames`. As variáveis privadas ficam em `backend/.env`.
 O provedor de autenticação foi configurado como Brevo, a API foi reiniciada
 e o estado do PM2 foi salvo. O envio transacional retornou 201 e o responsável
@@ -154,12 +176,18 @@ por um usuário real ainda precisam ser verificadas.
 
 ### Saúde da API na EC2
 
-Na instalação PM2, configure o watchdog após publicar `backend/health-watchdog.sh`:
+O watchdog está ativo no cron do usuário `ubuntu`, a partir de uma cópia de
+`backend/health-watchdog.sh`. Para instalar ou atualizar a cópia:
 
 ```sh
-chmod +x /home/ubuntu/BuscaGames/backend/health-watchdog.sh
-(crontab -l 2>/dev/null; echo '* * * * * /home/ubuntu/BuscaGames/backend/health-watchdog.sh') | crontab -
+cd /home/ubuntu/BuscaGames-release
+install -D -m 700 backend/health-watchdog.sh /home/ubuntu/bin/buscagames-watchdog.sh
+crontab -l 2>/dev/null | grep -q buscagames-watchdog || (crontab -l 2>/dev/null | grep -v 'BuscaGames/backend/health-watchdog.sh'; echo 'PATH=/usr/local/bin:/usr/bin:/bin'; echo '* * * * * /home/ubuntu/bin/buscagames-watchdog.sh >/dev/null 2>&1') | crontab -
 ```
+
+Na primeira instalação, o comando também retira do cron a entrada da instalação
+anterior, evitando dois watchdogs. O processo reiniciado é
+`buscagames-api-release`; defina `BUSCAGAMES_PM2_PROCESS` se o nome mudar.
 
 Execute como o mesmo usuário que possui o processo PM2. O script consulta a API
 local a cada minuto e reinicia o processo após três falhas seguidas. Confira
@@ -242,8 +270,8 @@ valide um backup antes de iniciar qualquer imagem nova:
 
 O push na `main` publica só o frontend. O minigame depende da API na EC2:
 
-1. Faça o backup do SQLite, atualize o código e reinicie `buscagames-api`,
-   como em "Atualizações de código e notificações". A tabela `radar_rounds` é
+1. Faça o backup do SQLite, atualize o código e reinicie a API,
+   como em "Instalação atual na EC2". A tabela `radar_rounds` é
    nova e não altera as demais. Nenhuma variável de ambiente é necessária.
 2. Confirme que `GET /api/radar` responde 200 com `{"round":null,"stats":null}`
    e que `GET /api/auth/me` traz `"radarEnabled":true`.
