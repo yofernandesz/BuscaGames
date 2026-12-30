@@ -10,6 +10,7 @@ src/
   admin-access.js           # CLI de concessão/revogação de acesso
   admin/
     admin.js                # Consultas, métricas e auditoria administrativa
+    report.js               # Histórico, jogos em destaque e uso dos recursos nos relatórios
   account/
     accountEmail.js         # Verificação de e-mail e recuperação de senha
     bans.js                 # Bloqueio e criação de usuários

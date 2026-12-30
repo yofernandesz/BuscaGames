@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openCatalog, upsertGames } from '../src/catalog/catalog.js';
+import { adminSection } from '../src/admin/admin.js';
+import { REPORT_DAYS } from '../src/admin/report.js';
 import { createApp } from '../src/server.js';
 import { activateTestAccount, testMailbox } from './support/accountEmail.js';
 
@@ -128,3 +130,58 @@ test('administration requires independent authorized login, rechecks roles and p
   } finally { await new Promise(resolve => server.close(resolve)); db.close(); }
 });
 
+test('reports group activity by São Paulo day and rank games, genres, platforms and adoption', () => {
+  const db = openCatalog(':memory:');
+  try {
+    const empty = adminSection(db, 'relatorios', 1).report;
+    assert.equal(empty.history.length, REPORT_DAYS);
+    assert.deepEqual([empty.games, empty.genres, empty.platforms], [[], [], []]);
+    assert.ok(empty.adoption.every(({ value }) => value === 0));
+    assert.equal(adminSection(db, 'rotina', 1).lastSync, null);
+
+    const insert = db.prepare("INSERT INTO users(id,name,email,password_hash,salt) VALUES (?,?,?,'x','x')");
+    for (const id of [1, 2, 3]) insert.run(id, 'Conta ' + id, `conta${id}@example.org`);
+    upsertGames(db, [
+      { id: 1, name: 'Aventura', genres: [{ name: 'Adventure' }] },
+      { id: 2, name: 'Corrida', genres: [{ name: 'Racing' }, { name: 'Adventure' }] },
+    ]);
+    const today = db.prepare("SELECT date('now','-3 hours') AS day").get().day;
+    const yesterday = db.prepare("SELECT date('now','-3 hours','-1 day') AS day").get().day;
+    db.exec('DELETE FROM account_events');
+    const event = db.prepare('INSERT INTO account_events(user_id,event,created) VALUES (?,?,?)');
+    // 02:59 UTC still belongs to the previous day in São Paulo; 03:00 starts the new one.
+    event.run(1, 'Cadastro criado', today + ' 02:59:59');
+    event.run(2, 'Cadastro criado', today + ' 03:00:00');
+    event.run(1, 'Cadastro revisado', today + ' 03:00:00');
+    event.run(3, 'Cadastro criado', '2001-01-01 12:00:00');
+    db.prepare('INSERT INTO comments(user_id,game_id,body,created_at) VALUES (1,2,?,?)').run('Muito bom', yesterday + 'T18:00:00.000Z');
+    db.prepare('INSERT INTO comment_replies(comment_id,user_id,body,created_at) VALUES (1,2,?,?)').run('Concordo', yesterday + 'T18:30:00.000Z');
+    const round = db.prepare('INSERT INTO radar_rounds(user_id,visitor,game_id,difficulty,started_at) VALUES (?,?,1,?,?)');
+    round.run(1, null, 'normal', Date.parse(yesterday + 'T18:00:00Z'));
+    round.run(null, 'visitante', 'normal', Date.parse(yesterday + 'T18:00:00Z'));
+    db.exec(`
+      INSERT INTO user_favorites VALUES (1,2),(2,2),(1,1);
+      INSERT INTO user_ratings VALUES (1,2,5),(2,2,4);
+      INSERT INTO user_playing VALUES (1,2,1,'PC',10),(1,1,2,'PC',3),(2,2,1,'Switch',1);
+    `);
+
+    const { report, charts } = adminSection(db, 'relatorios', 1);
+    assert.equal(charts.history.length, 30);
+    const [before, current] = report.history.slice(-2);
+    assert.equal(current.day, today);
+    assert.deepEqual([before.registrations, before.comments, before.rounds, before.reviews], [1, 2, 1, 0]);
+    assert.deepEqual([current.registrations, current.comments, current.rounds, current.reviews], [1, 0, 0, 1]);
+    assert.deepEqual(before.blocks, [0, 0, 0, 0, 0, 3, 0, 1]);
+    assert.deepEqual(current.blocks, [1, 0, 0, 0, 0, 0, 0, 0]);
+    assert.equal(report.history.reduce((sum, row) => sum + row.registrations, 0), 2);
+    assert.deepEqual({ ...report.games[0] }, { id: 'igdb-2', title: 'Corrida', cover: '', total: 7,
+      favorites: 2, ratings: 2, average: 4.5, comments: 1, playing: 2 });
+    assert.deepEqual(report.genres.map(({ label, value }) => [label, value]), [['Adventure', 3], ['Racing', 2]]);
+    assert.deepEqual(report.platforms.map(({ label, value }) => [label, value]), [['PC', 1], ['Switch', 1]]);
+    const adoption = Object.fromEntries(report.adoption.map(({ label, value }) => [label, value]));
+    assert.equal(adoption['Comentar ou responder'], 2);
+    assert.equal(adoption['Favoritar jogos'], 2);
+    assert.equal(adoption['Jogar o Radar Gamer'], 1);
+    assert.equal(adoption['Entrar com Google'], 0);
+  } finally { db.close(); }
+});

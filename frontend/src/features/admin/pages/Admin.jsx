@@ -2,6 +2,8 @@ import Skeleton from "../../../components/ui/Skeleton";
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import DashboardCharts from '../components/DashboardCharts';
+import Reports from '../components/Reports';
+import { format } from '../lib/chartMath';
 import Avatar from '../../../components/ui/Avatar';
 import ReviewBadge from '../../../components/ui/ReviewBadge';
 import { useGames } from '../../games/hooks/useGames';
@@ -117,12 +119,46 @@ function AccessManager({ section, request, busy, selection, setSelection }) {
     </dialog></>;
 }
 
+const eventTones = {
+  'Acesso administrativo concedido': 'good', 'Cadastro criado': 'good', 'Conta desbloqueada': 'good', 'Cadastro revisado': 'good',
+  'Acesso administrativo revogado': 'alert', 'Conta bloqueada': 'alert', 'Banimento aplicado': 'alert',
+};
+const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => [...part][0]).join('').toUpperCase();
+const localTime = value => new Date(value.replace(' ', 'T') + 'Z').toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+function Person({ row, field }) {
+  return <span className="admin-person"><Avatar key={row.avatarUrl} src={row.avatarUrl}><span className="admin-initials" aria-hidden="true">{initials(row[field])}</span></Avatar>
+    <span>{row[field]}<ReviewBadge reviewed={row.reviewed} /></span></span>;
+}
+
 function RecordValue({ field, row }) {
-  if (['Nome', 'Autor', 'Conta'].includes(field)) {
-    return <span className="admin-person"><Avatar src={row.avatarUrl} /><span>{row[field]}<ReviewBadge reviewed={row.reviewed} /></span></span>;
-  }
-  if (field === 'Data') return new Date(row.Data.replace(' ', 'T') + 'Z').toLocaleString('pt-BR');
+  if (['Nome', 'Autor', 'Conta'].includes(field)) return <Person row={row} field={field} />;
+  if (field === 'Data') return <time dateTime={row.Data.replace(' ', 'T') + 'Z'}>{localTime(row.Data)}</time>;
+  if (field === 'Status') return <span className={'admin-pill ' + (row.Status === 'Ativo' ? 'is-good' : 'is-alert')}>{row.Status}</span>;
+  if (field === 'Ação') return <span className={'admin-event is-' + (eventTones[row.Ação] ?? 'neutral')}>{row.Ação}</span>;
   return row[field];
+}
+
+function Queues({ rows, lastSync }) {
+  return <><dl className="admin-queues">{rows.map(({ Rotina, Pendentes }) => <div key={Rotina}><dt>{Rotina}</dt><dd><b>{format(Pendentes)}</b>{Pendentes === 1 ? 'jogo na fila' : 'jogos na fila'}</dd>
+    <dd><span className={'admin-pill ' + (Pendentes ? '' : 'is-good')}>{Pendentes ? 'Aguardando processamento' : 'Fila em dia'}</span></dd></div>)}</dl>
+    {lastSync && <p className="admin-sync">Última sincronização concluída com a IGDB em <time dateTime={lastSync}>{new Date(lastSync).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' })}</time>.</p>}</>;
+}
+
+function Messages({ rows }) {
+  return <ul className="admin-messages">{rows.map(row => <li key={row.id}>
+    <Avatar key={row.avatarUrl} src={row.avatarUrl}><span className="admin-initials" aria-hidden="true">{initials(row.Autor)}</span></Avatar>
+    <div><p><strong>{row.Autor}<ReviewBadge reviewed={row.reviewed} /></strong><time dateTime={row.Data.replace(' ', 'T') + 'Z'}>{localTime(row.Data)}</time></p><p>{row.Mensagem}</p></div>
+  </li>)}</ul>;
+}
+
+// Explicit roles keep the table announced as one when narrow screens show rows as cards.
+function RecordTable({ section, rows, renderAction }) {
+  const columns = Object.keys(rows[0]).filter(key => !['id', 'reviewed', 'avatarUrl'].includes(key));
+  return <div className="admin-table-wrap" tabIndex={0} role="region" aria-label={sections[section][1]}><table role="table">
+    <thead role="rowgroup"><tr role="row">{columns.map(key => <th role="columnheader" scope="col" key={key}>{key}</th>)}{renderAction && <th role="columnheader" scope="col">Ação</th>}</tr></thead>
+    <tbody role="rowgroup">{rows.map((row, index) => <tr role="row" key={row.id ?? index}>{columns.map(key => <td role="cell" data-label={key} key={key}><RecordValue row={row} field={key} /></td>)}
+      {renderAction && <td role="cell" className="admin-row-action">{renderAction(row)}</td>}</tr>)}</tbody></table></div>;
 }
 
 function UserActions({ row, admin, canBanUsers, busy, select }) {
@@ -138,12 +174,14 @@ function UserActions({ row, admin, canBanUsers, busy, select }) {
 function Panel({ section, data, page, onPage, request, busy }) {
   const [message, setMessage] = useState('');
   const [selection, setSelection] = useState(null);
-  if (data.metrics) return <><dl className="admin-metrics">{data.metrics.map(({ label, value }) =>
-    <div key={label}><dt>{label}</dt><dd>{value.toLocaleString('pt-BR')}</dd></div>)}</dl>
-    {data.charts && <DashboardCharts charts={data.charts} />}
-    {section === 'relatorios' ? <a className="btn-ghost" download="buscagames-relatorio.csv" href={'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFFIndicador;Total\r\n' + data.metrics.map(m => m.label + ';' + m.value).join('\r\n'))}>Baixar relatório CSV ↓</a>
-    : <Link className="btn-ghost" to="/admin/verificacoes">Revisar cadastros →</Link>}</>;
-  const columns = Object.keys(data.rows[0] || {}).filter(key => !['id', 'reviewed', 'avatarUrl'].includes(key));
+  if (section === 'relatorios') return <Reports data={data} />;
+  if (data.metrics) return <DashboardCharts metrics={data.metrics} charts={data.charts} />;
+  if (section === 'rotina') return <Queues rows={data.rows} lastSync={data.lastSync} />;
+  const actions = {
+    usuarios: row => <UserActions row={row} admin={data.admin} canBanUsers={data.canBanUsers} busy={busy} select={setSelection} />,
+    verificacoes: row => <button className="btn-ghost" disabled={busy} onClick={() => request({ id: row.id })}>Marcar como revisado</button>,
+    administradores: row => row.id === data.admin.id ? 'Sua conta' : <button className="btn-ghost" disabled={busy} onClick={() => setSelection({ email: row['E-mail'], action: 'revoke' })}>Revogar acesso</button>,
+  };
   return <>
     {['usuarios','administradores'].includes(section) && <AccessManager section={section} request={request} busy={busy} selection={selection} setSelection={setSelection} />}
     {section === 'usuarios' && !data.canBanUsers && <p className="auth-status" role="status">Banimento indisponível. Atualize a API do BuscaGames para habilitar essa ação.</p>}
@@ -151,11 +189,20 @@ function Panel({ section, data, page, onPage, request, busy }) {
       e.preventDefault();
       if (await request({ message })) setMessage('');
     }}><label htmlFor="admin-message">Mensagem para a equipe</label><input id="admin-message" value={message} maxLength={500} onChange={e => setMessage(e.target.value)} disabled={busy} /><button className="btn-ghost" disabled={busy || !message.trim()}>Enviar mensagem</button></form>}
-    {data.rows.length ? <div className="admin-table-wrap" tabIndex={0} role="region" aria-label={sections[section][1]}><table><thead><tr>{columns.map(key => <th key={key}>{key}</th>)}{['usuarios','administradores','verificacoes'].includes(section) && <th>Ação</th>}</tr></thead><tbody>
-      {data.rows.map((row, i) => <tr key={row.id ?? i}>{columns.map(key => <td key={key}><RecordValue row={row} field={key} /></td>)}{section === 'verificacoes' && <td><button className="btn-ghost" disabled={busy} onClick={() => request({ id: row.id })}>Marcar como revisado</button></td>}{section === 'usuarios' && <td><UserActions row={row} admin={data.admin} canBanUsers={data.canBanUsers} busy={busy} select={setSelection} /></td>}{section === 'administradores' && <td>{row.id === data.admin.id ? 'Sua conta' : <button className="btn-ghost" disabled={busy} onClick={() => setSelection({ email: row['E-mail'], action: 'revoke' })}>Revogar acesso</button>}</td>}</tr>)}
-    </tbody></table></div> : <p className="admin-empty">{section === 'verificacoes' ? 'Todos os cadastros foram revisados.' : section === 'chat' ? 'Envie a primeira mensagem para a equipe.' : 'Nenhum registro nesta seção.'}</p>}
-    {data.pages > 1 && <div className="admin-pagination"><button className="btn-ghost" disabled={page === 1} onClick={() => onPage(page - 1)}>Anterior</button><span>{page} de {data.pages}</span><button className="btn-ghost" disabled={page >= data.pages} onClick={() => onPage(page + 1)}>Próxima</button></div>}
+    {data.rows.length ? section === 'chat' ? <Messages rows={data.rows} /> : <RecordTable section={section} rows={data.rows} renderAction={actions[section]} /> : <p className="admin-empty">{section === 'verificacoes' ? 'Todos os cadastros foram revisados.' : section === 'chat' ? 'Envie a primeira mensagem para a equipe.' : 'Nenhum registro nesta seção.'}</p>}
+    {data.pages > 1 && <div className="admin-pagination"><button className="btn-ghost" disabled={page === 1} onClick={() => onPage(page - 1)}>Anterior</button><span>Página {page} de {data.pages}</span><button className="btn-ghost" disabled={page >= data.pages} onClick={() => onPage(page + 1)}>Próxima</button></div>}
   </>;
+}
+
+// An API without detailed reports still sends the daily history to the dashboard.
+async function loadSection(section, url, signal) {
+  const data = await communityApi(url, { signal });
+  if (section !== 'relatorios' || data.charts) return data;
+  return { ...await communityApi('/api/admin/dashboard', { signal }), ...data };
+}
+
+function RefreshIcon({ turns }) {
+  return <svg key={turns} className={turns ? 'is-turning' : undefined} aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3 M20 5v6h-6" /></svg>;
 }
 
 export default function Admin() {
@@ -164,10 +211,12 @@ export default function Admin() {
   const page = Math.max(1, Number(params.get('page')) || 1);
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState(null);
+  const [admin, setAdmin] = useState(null);
   const [collapsed, setCollapsed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
   const [actionError, setActionError] = useState('');
+  const navigation = useRef(null);
   const url = '/api/admin/' + section + '?page=' + page;
   const valid = Object.hasOwn(sections, section);
   const adminTitle = result?.url === url && result.error?.status === 401 ? 'Acesso administrativo' : sections[section]?.[0];
@@ -177,11 +226,18 @@ export default function Admin() {
   useEffect(() => {
     if (!valid) return;
     const controller = new AbortController();
-    communityApi(url, { signal: controller.signal }).then(data => {
-      if (!controller.signal.aborted) setResult({ url, data });
-    }).catch(error => { if (!controller.signal.aborted) setResult({ url, error }); });
+    loadSection(section, url, controller.signal).then(data => {
+      if (controller.signal.aborted) return;
+      setResult({ url, section, data, at: new Date() });
+      setAdmin(data.admin);
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      // A failed refresh keeps the numbers on screen and says how old they are.
+      setResult(previous => previous?.url === url && previous.data && error.status !== 401 ? { ...previous, stale: true } : { url, section, error });
+      if (error.status === 401) setAdmin(null);
+    });
     return () => controller.abort();
-  }, [url, revision, valid]);
+  }, [section, url, revision, valid]);
   const dashboardOpen = section === 'dashboard' && Boolean(result?.data) && result.url === url;
   useEffect(() => {
     if (!dashboardOpen) return;
@@ -192,18 +248,38 @@ export default function Admin() {
     document.addEventListener('visibilitychange', update);
     return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', update); };
   }, [dashboardOpen]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 7000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+  const signedIn = Boolean(admin);
+  useEffect(() => {
+    // On narrow screens the menu is a horizontal strip: bring the open section into view.
+    const strip = navigation.current;
+    const current = strip?.querySelector('[aria-current]');
+    if (current && strip.scrollWidth > strip.clientWidth) {
+      const offset = current.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollLeft += offset - (strip.clientWidth - current.offsetWidth) / 2;
+    }
+  }, [section, signedIn]);
   if (!valid) return <Navigate replace to="/admin" />;
   const refresh = () => setRevision(r => r + 1);
-  const data = result?.url === url && result.data;
+  // While another page of the same section loads, the current rows stay in place.
+  const data = result?.section === section && result.data;
+  const waiting = data && result.url !== url;
   const error = result?.url === url && result.error;
-  if (error?.status === 401) return <Login onLogin={() => { setResult(null); setActionError(''); refresh(); }} />;
-  if (!data) return <main id="conteudo" tabIndex={-1} className="admin-loading">{error ? <p role="alert">{error.message}</p> : <Skeleton variant={["dashboard", "relatorios"].includes(section) ? "dashboard" : "table"} count={6} label="Carregando painel…" />}{error && <button className="btn-ghost" onClick={refresh}>Tentar novamente</button>}</main>;
+  if (error?.status === 401) return <Login onLogin={() => { window.scrollTo({ top: 0, behavior: 'instant' }); setResult(null); setActionError(''); refresh(); }} />;
+  const placeholder = error
+    ? <div className="admin-empty"><p role="alert">{error.message}</p><button className="btn-ghost" onClick={refresh}>Tentar novamente</button></div>
+    : <Skeleton variant={['dashboard', 'relatorios'].includes(section) ? 'dashboard' : 'table'} count={6} label="Carregando painel…" />;
+  if (!admin) return <main id="conteudo" tabIndex={-1} className="admin-loading">{placeholder}</main>;
   async function request(body, logout = false, onError = setActionError) {
     if (busy) return false;
     setBusy(true); setActionError(''); setNotice(null);
     try {
       await communityApi('/api/admin/' + (logout ? 'logout' : section), { method: 'POST', body });
-      if (logout) setResult(null);
+      if (logout) { setResult(null); setAdmin(null); }
       else {
         const userMessages = { ban: 'Usuário banido e removido da comunidade.', block: 'Usuário bloqueado.', unblock: 'Usuário desbloqueado.' };
         const messages = { usuarios: userMessages[body.action], chat: 'Mensagem enviada.', verificacoes: 'Cadastro marcado como revisado.', administradores: body.action === 'grant' ? 'Acesso concedido.' : 'Acesso revogado.' };
@@ -211,20 +287,27 @@ export default function Admin() {
       }
       refresh(); return true;
     } catch (e) {
-      if (e.status === 401) { setResult(null); refresh(); }
+      if (e.status === 401) { setResult(null); setAdmin(null); refresh(); }
       else onError(e.message);
       return false;
     } finally { setBusy(false); }
   }
+  const updated = data && result.at.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   return <main id="conteudo" tabIndex={-1} className={'admin-shell' + (collapsed ? ' is-compact' : '')}>
-    <aside className="admin-rail"><div className="admin-identity"><span className="admin-shield"><Avatar src={data.admin.avatarUrl}><Icon name="administradores" /></Avatar></span><div><strong>{data.admin.name}<ReviewBadge reviewed={data.admin.reviewed} /></strong><small>Administrador</small></div></div>
-      <button className="admin-toggle" type="button" aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? '›' : '‹'}</button>
-      {[Object.keys(sections).slice(0, 4), Object.keys(sections).slice(4)].map((group, index) => <nav key={index} aria-label={index ? 'Registros' : 'Administração'}>{index === 1 && <h2>Registros</h2>}
-        {group.map(key => <Link to={'/admin/' + key} key={key} aria-label={sections[key][0]} title={sections[key][1]} aria-current={section === key ? 'page' : undefined}><Icon name={key} /><span>{sections[key][0]}</span></Link>)}</nav>)}
+    <aside className="admin-rail"><div className="admin-identity"><span className="admin-shield"><Avatar key={admin.avatarUrl} src={admin.avatarUrl}><Icon name="administradores" /></Avatar></span><div><strong>{admin.name}<ReviewBadge reviewed={admin.reviewed} /></strong><small>Administrador</small></div></div>
+      <button className="admin-toggle" type="button" aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div className="admin-nav" ref={navigation}>{[Object.keys(sections).slice(0, 4), Object.keys(sections).slice(4)].map((group, index) => <nav key={index} aria-label={index ? 'Registros' : 'Administração'}>{index === 1 && <h2>Registros</h2>}
+        {group.map(key => <Link to={'/admin/' + key} key={key} aria-label={sections[key][0]} title={sections[key][1]} aria-current={section === key ? 'page' : undefined}><Icon name={key} /><span>{sections[key][0]}</span></Link>)}</nav>)}</div>
     </aside>
     <section className="admin-work"><div className="admin-top"><Logo /><button className="btn-ghost" disabled={busy} onClick={() => request({}, true)}>Sair do painel</button></div>
-      <header className="page-masthead"><p className="auth-eyebrow">{Object.keys(sections).indexOf(section) > 3 ? 'REGISTROS' : 'ADMINISTRAÇÃO'}</p><h1 id="admin-section-title" tabIndex={-1}>{sections[section][0]}</h1><p>{sections[section][1]}</p></header>
-      <Panel key={section} section={section} data={data} page={data.page || page} onPage={p => setParams({ page: String(p) })} busy={busy} request={request} />
-      <p role="status" className="auth-status">{notice?.section === section && notice.text}</p><p role="alert" className="auth-error">{actionError}</p><button className="admin-refresh" onClick={refresh}>Atualizar dados ↻</button>
-    </section></main>;
+      <header className="admin-heading"><div><h1 id="admin-section-title" tabIndex={-1}>{sections[section][0]}</h1><p>{sections[section][1]}</p></div>
+        {data && <div className="admin-freshness"><span className={result.stale ? 'is-stale' : undefined}>{result.stale ? `Falha ao atualizar. Dados das ${updated}` : `Dados das ${updated}`}</span>
+          <button type="button" className="btn-ghost" onClick={refresh}><RefreshIcon turns={revision} />Atualizar dados</button></div>}</header>
+      <p role="alert" className="auth-error">{actionError}</p>
+      <div className="admin-panel" key={section} aria-busy={Boolean(waiting)}>{data
+        ? <Panel section={section} data={data} page={waiting ? page : data.page || page} onPage={p => setParams({ page: String(p) })} busy={busy || Boolean(waiting)} request={request} />
+        : placeholder}</div>
+    </section>
+    <div className="admin-toast" role="status">{notice?.section === section && <p>{notice.text}</p>}</div>
+  </main>;
 }

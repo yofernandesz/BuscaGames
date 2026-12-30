@@ -1,3 +1,5 @@
+import { adminReport, lastCatalogSync } from './report.js';
+
 export function initializeAdmin(db) {
   db.exec(`
     CREATE VIEW IF NOT EXISTS admin_user_profiles AS
@@ -96,7 +98,6 @@ export function adminSection(db, section, page) {
   if (section === 'dashboard' || section === 'relatorios') {
     const metrics = { 'Usuários': 'users', 'Jogos no catálogo': 'games', 'Comentários': 'comments', 'Avaliações': 'user_ratings', 'Favoritos': 'user_favorites', 'Administradores': 'administrators' };
     const totals = Object.entries(metrics).map(([label, table]) => ({ label, value: count(db, table) }));
-    if (section === 'relatorios') return { metrics: totals };
     // Event timestamps are stored in UTC. Group by the São Paulo calendar day.
     const history = db.prepare(`WITH RECURSIVE days(day) AS (
       SELECT date('now','-3 hours','-29 days')
@@ -108,14 +109,15 @@ export function adminSection(db, section, page) {
       AND created < datetime(day,'+1 day','+3 hours')
     GROUP BY day ORDER BY day`).all();
     const ratings = db.prepare('SELECT rating,COUNT(*) AS votes FROM user_ratings GROUP BY rating').all();
-    return { metrics: totals, charts: { history, ratings, users: totals.find(item => item.label === 'Usuários').value,
-      reviewed: count(db, 'admin_reviews'), blocked: count(db, 'blocked_users') } };
+    const charts = { history, ratings, users: totals.find(item => item.label === 'Usuários').value,
+      reviewed: count(db, 'admin_reviews'), blocked: count(db, 'blocked_users') };
+    return { metrics: totals, charts, ...(section === 'relatorios' && { report: adminReport(db) }) };
   }
   if (section === 'rotina') {
     return { rows: [
       { Rotina: 'Atualização de preços', Pendentes: count(db, 'price_queue') },
       { Rotina: 'Tradução e requisitos', Pendentes: count(db, 'localization_queue') },
-    ], pages: 1 };
+    ], pages: 1, lastSync: lastCatalogSync(db) };
   }
   if (!Object.hasOwn(queries, section)) return null;
   const sql = queries[section];

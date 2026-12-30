@@ -1,53 +1,66 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { averageRating, comparePeriod, describeChange, format, percent, plural } from '../lib/chartMath';
+import { BarList, CountUp, DailyTable, Gauge, Switch, TimeChart } from './Charts';
 
-const format = value => value.toLocaleString('pt-BR');
-const shortDate = day => day.slice(8) + '/' + day.slice(5, 7);
+const activity = [{ key: 'registrations', label: 'Cadastros' }, { key: 'reviews', label: 'Revisões' }];
 
 function ActivityChart({ history }) {
   const [days, setDays] = useState(7);
   const rows = history.slice(-days);
-  const peak = Math.max(1, ...rows.flatMap(row => [row.registrations, row.reviews]));
-  const x = index => 8 + index * 584 / (rows.length - 1);
-  const y = count => 106 - count / peak * 94;
-  return <section className="dash-chart dash-history">
+  return <section className="dash-chart dash-wide">
     <div className="dash-chart-head"><h2>Cadastros e revisões</h2>
-      <div className="dash-switch" role="group" aria-label="Período do histórico">{[7, 30].map(n =>
-        <button type="button" key={n} aria-pressed={days === n} onClick={() => setDays(n)}>{n} dias</button>)}</div>
+      <Switch label="Período do histórico" value={days} onChange={setDays} options={[7, 30].map(value => ({ value, label: value + ' dias' }))} />
     </div>
-    <div className="dash-legend"><span>Cadastros</span><span>Revisões</span></div>
-    <div className="dash-plot"><div aria-hidden="true" className="dash-axis"><span>{format(peak)}</span><span>0</span></div>
-      <svg viewBox="0 0 600 118" preserveAspectRatio="none" role="img" aria-label={'Cadastros e revisões por dia nos últimos ' + days + ' dias. Valores na tabela abaixo.'}>
-        {[12, 59, 106].map(n => <line key={n} x1="0" x2="600" y1={n} y2={n} stroke="var(--line)" />)}
-        {['registrations', 'reviews'].map((key, i) =>
-          <polyline key={key} points={rows.map((row, index) => x(index) + ',' + y(row[key])).join(' ')} fill="none" stroke={i ? 'var(--neon-purple)' : 'var(--neon-cyan)'} strokeWidth={i ? 2 : 3} strokeDasharray={i ? '5 4' : undefined} vectorEffect="non-scaling-stroke" />)}
-      </svg></div>
-    <div className="dash-dates"><span>{shortDate(rows[0].day)}</span><span>{shortDate(rows.at(-1).day)}</span></div>
-    <details><summary>Ver valores por dia</summary><div className="dash-daily"><table><thead><tr><th>Data</th><th>Cadastros</th><th>Revisões</th></tr></thead><tbody>{rows.map(row =>
-      <tr key={row.day}><th scope="row">{shortDate(row.day)}</th><td>{format(row.registrations)}</td><td>{format(row.reviews)}</td></tr>)}</tbody></table></div></details>
+    <ul className="dash-legend">{activity.map(({ key, label }) => <li key={key}>{label} <b>{format(comparePeriod(history, days, key).total)}</b></li>)}</ul>
+    <TimeChart key={days} rows={rows} series={activity} height={250} label={`Cadastros e revisões por dia nos últimos ${days} dias. Valores na tabela abaixo.`} />
+    <DailyTable rows={rows} series={activity} />
   </section>;
 }
 
-function AccountChart({ users, reviewed, blocked }) {
-  const [status, setStatus] = useState(false);
-  const first = status ? users - blocked : reviewed;
-  const fraction = users ? first / users : 0;
-  const segments = status ? ['Ativos', 'Bloqueados'] : ['Revisados', 'Pendentes'];
+export function AccountChart({ users, reviewed, blocked }) {
+  const [view, setView] = useState('review');
+  const access = view === 'access';
+  const value = access ? users - blocked : reviewed;
+  const parts = access ? ['Ativos', 'Bloqueados'] : ['Revisados', 'Pendentes'];
   return <section className="dash-chart"><div className="dash-chart-head"><h2>Perfis de usuários</h2>
-    <div className="dash-switch" role="group" aria-label="Distribuição dos perfis">{['Revisão','Acesso'].map((label,i) =>
-      <button key={label} type="button" aria-pressed={status === Boolean(i)} onClick={() => setStatus(Boolean(i))}>{label}</button>)}</div></div>
-    <div className="dash-accounts"><div className="dash-ring" aria-hidden="true" style={{ background: users ? 'conic-gradient(var(--neon-cyan) ' + fraction * 100 + '%, var(--neon-purple) 0)' : 'var(--line)' }}><b>{format(users)}<small>usuários</small></b></div>
-      <dl className="dash-breakdown">{segments.map((label,i) => <div key={label}><dt>{label}</dt><dd>{format(i ? users - first : first)}</dd></div>)}</dl></div>
+    <Switch label="Distribuição dos perfis" value={view} onChange={setView} options={[{ value: 'review', label: 'Revisão' }, { value: 'access', label: 'Acesso' }]} /></div>
+    <div className="dash-accounts"><Gauge value={value} total={users} label={parts[0].toLowerCase()} />
+      <dl className="dash-breakdown">{parts.map((label, index) => <div key={label}><dt>{label}</dt><dd>{format(index ? users - value : value)}</dd></div>)}</dl></div>
   </section>;
 }
 
-export default function DashboardCharts({ charts }) {
-  const { history, ratings, users, reviewed, blocked } = charts;
+export function RatingsChart({ ratings }) {
   const votes = new Map(ratings.map(row => [row.rating, row.votes]));
-  const max = Math.max(1, ...votes.values());
-  return <div className="dash-charts"><ActivityChart history={history} /><AccountChart users={users} reviewed={reviewed} blocked={blocked} />
-    <section className="dash-chart"><h2>Notas da comunidade</h2>
-      <dl className="dash-bars">{[5,4,3,2,1].map(rating => <div key={rating}><dt aria-label={rating + ' estrelas'}>{rating} ★</dt>
-        <dd><span aria-hidden="true"><i style={{ width: ((votes.get(rating) || 0) / max * 100) + '%' }} /></span><b>{format(votes.get(rating) || 0)}</b></dd></div>)}</dl>
-      {!ratings.length && <p>Nenhuma avaliação registrada.</p>}
-    </section></div>;
+  const { votes: total, average } = averageRating(ratings);
+  const peak = Math.max(1, ...votes.values());
+  return <section className="dash-chart"><div className="dash-chart-head"><h2>Notas da comunidade</h2></div>
+    {total ? <div className="dash-ratings"><p className="dash-average"><b>{format(average, 1)}</b><span className="dash-stars" aria-hidden="true" style={{ '--fill': average / 5 * 100 + '%' }}>★★★★★</span><small>média de {plural(total, 'avaliação', 'avaliações')}</small></p>
+      <BarList items={[5, 4, 3, 2, 1].map(rating => { const value = votes.get(rating) || 0; return {
+        label: rating + ' ★', name: rating === 1 ? '1 estrela' : rating + ' estrelas', value: format(value), share: value / peak }; })} /></div>
+      : <p className="dash-empty">As notas aparecem aqui quando alguém avaliar um jogo.</p>}
+  </section>;
+}
+
+export function Metrics({ metrics, charts }) {
+  const [users, ...others] = metrics;
+  const week = charts && comparePeriod(charts.history, 7, 'registrations');
+  return <dl className={'admin-metrics' + (charts ? ' has-lead' : '')}>
+    <div className={charts && 'admin-metric-lead'}><dt>{users.label}</dt><dd><CountUp value={users.value} /></dd>
+      {charts && <dd className="admin-metric-note"><b>{week.total ? plural(week.total, 'conta nova', 'contas novas') : 'Nenhuma conta nova'} em 7 dias</b><span>{describeChange(week)}</span>
+        <TimeChart columns rows={charts.history} series={activity.slice(0, 1)} height={96} label="Novas contas por dia nos últimos 30 dias." /></dd>}</div>
+    {others.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd><CountUp value={value} /></dd></div>)}
+  </dl>;
+}
+
+export default function DashboardCharts({ metrics, charts }) {
+  const pending = charts.users - charts.reviewed;
+  return <>
+    <div className={'admin-attention' + (pending ? ' is-pending' : '')}><p>{pending
+      ? <><strong>{plural(pending, 'cadastro aguarda', 'cadastros aguardam')} revisão.</strong> {percent(charts.reviewed, charts.users)}% das contas já foram revisadas.</>
+      : <strong>Todos os cadastros foram revisados.</strong>}</p>
+      {pending > 0 && <Link className="btn-details" to="/admin/verificacoes">Revisar cadastros</Link>}</div>
+    <Metrics metrics={metrics} charts={charts} />
+    <div className="dash-charts"><ActivityChart history={charts.history} /><AccountChart {...charts} /><RatingsChart ratings={charts.ratings} /></div>
+  </>;
 }

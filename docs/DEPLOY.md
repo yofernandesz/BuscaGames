@@ -296,6 +296,14 @@ Depois, confira em `https://busca-games.vercel.app/api/home` se
 `X-Vercel-Cache` passa a `HIT` na segunda consulta. Se continuar `MISS`,
 ative o cache de rewrites externos nas configurações do projeto na Vercel.
 
+## Publicação dos relatórios administrativos
+
+O push na `main` publica só o frontend. Os relatórios detalhados dependem da API na
+EC2: siga "Instalação atual na EC2". Não há tabela nem variável nova. Enquanto a API é
+antiga, Relatórios mostra cadastros, revisões, perfis, notas e totais, com um aviso.
+Depois, em `/admin/relatorios`, confira se o período de 90 dias e “Jogos com mais
+participação” aparecem.
+
 ## Publicação do Jogando agora
 
 O push na `main` publica só o frontend. A seção depende da API na EC2: siga

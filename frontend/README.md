@@ -43,7 +43,8 @@ src/
       pages/                 # Perfil e seus testes
       styles/                # Autenticação e perfil
     admin/                   # Painel administrativo
-      components/            # Gráficos do dashboard
+      components/            # Gráficos, dashboard e relatórios
+      lib/                   # Escalas, períodos, resumo e CSV dos relatórios
       pages/                 # Página Admin
       styles/                # Estilos administrativos
     community/               # Diretório de jogadores e perfis públicos

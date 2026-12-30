@@ -92,8 +92,10 @@ try {
     for(const route of routes){
       await page.goto(vite.resolvedUrls.local[0]+'admin/'+route); await page.locator('.admin-work h1').waitFor();
       await inspect(`long-${route}-${width}`,true);
-      await page.getByRole('button',{name:'Recolher menu'}).click();
-      await inspect(`compact-${route}-${width}`);
+      if(width>760) {
+        await page.getByRole('button',{name:'Recolher menu'}).click();
+        await inspect(`compact-${route}-${width}`);
+      }
     }
   }
   await page.setViewportSize({width:568,height:320});

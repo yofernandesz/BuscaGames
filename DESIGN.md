@@ -540,9 +540,15 @@ envio configurado; a interface não afirma que o endereço foi verificado.
 
 ## Administração
 
-A área administrativa reutiliza Logo, os campos de autenticação, os botões e os tokens do catálogo. A navegação lateral agrupa administração e registros, mostra a identidade da sessão e destaca a seção atual em ciano. No celular, o menu recolhível fica acima dos dados. Tabelas paginadas têm rolagem horizontal local.
+A área administrativa reutiliza Logo, os campos de autenticação, os botões e os tokens do catálogo. A navegação lateral agrupa administração e registros, acompanha a rolagem, mostra a identidade da sessão e destaca a seção atual em ciano. Até 760px ela vira uma faixa horizontal fixa no topo, que rola até a seção aberta, e cada registro das tabelas paginadas vira um cartão. Ao trocar de seção, menu e título permanecem; ao trocar de página, as linhas atuais ficam visíveis até a chegada das novas. Uma falha de atualização mantém os dados e informa o horário deles.
 Em Usuários, Bloquear é reversível; Banir remove a conta e suas contribuições da comunidade. O diálogo administrativo identifica a conta, explica a remoção definitiva, começa em Cancelar e mantém erros junto à ação. A conclusão atualiza a lista e move o foco ao título da seção.
-No dashboard administrativo, a linha contínua ciano e a linha tracejada roxa distinguem cadastros e revisões. A tabela expansível oferece os valores diários. Rosquinha e barras mostram a distribuição atual dos perfis e das notas.
+No dashboard administrativo, a linha contínua ciano e a linha tracejada roxa distinguem cadastros e revisões. A tabela expansível oferece os valores diários. Medidor circular e barras mostram a distribuição atual dos perfis e das notas.
+
+`Charts.jsx` é o dono dos gráficos, em SVG e HTML, sem dependências. `--chart-1` (`#1fb5a8`) é o ciano escurecido para que as séries tenham o mesmo peso visual e continuem distintas para pessoas daltônicas; `--chart-2` é `--neon-purple`. Gráficos por dia mostram os valores ao passar o ponteiro, tocar ou usar as setas do teclado, e sempre têm a tabela equivalente. O eixo usa só números inteiros e a curva nunca ultrapassa os valores reais.
+
+Em Relatórios, o período escolhido vale para o resumo em texto, os gráficos por dia, o mapa de horários, o CSV e a impressão. “Totais até hoje” não depende do período. A comparação com o período anterior só aparece quando a API envia dias suficientes. A impressão usa fundo claro e apenas o conteúdo do relatório.
+
+Os dados se desenham uma única vez, na entrada da tela: linhas da esquerda para a direita, colunas e barras a partir da base, medidor e totais a partir de zero. Atualizações automáticas movem somente o que mudou. Com movimento reduzido, tudo aparece pronto.
 
 ### Comunidade e perfis públicos
 

@@ -47,6 +47,18 @@ try {
   await page.getByRole('button', { name: '7 dias' }).click();
   await page.getByRole('button', { name: 'Revisão', exact: true }).click();
   await page.screenshot({ path: join(captures, 'admin-desktop.png') });
+  const chart = page.getByRole('img', { name: /Cadastros e revisões por dia nos últimos 7 dias/ });
+  await chart.focus();
+  await page.keyboard.press('End');
+  await page.locator('.chart-tip').getByText('Cadastros').waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: 'Relatórios', exact: true }).click();
+  await page.getByText(/contas? novas? nos últimos 30 dias/).waitFor();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Baixar relatório CSV' }).click()]);
+  assert.match(download.suggestedFilename(), /^buscagames-relatorio-30-dias-\d{4}-\d{2}-\d{2}\.csv$/);
+  await page.getByRole('button', { name: '90 dias' }).click();
+  await page.getByRole('heading', { name: 'Movimento em 90 dias' }).waitFor();
+  await page.screenshot({ path: join(captures, 'admin-relatorios.png'), fullPage: true });
   const player = await page.request.post(target + '/api/auth/register', {
     headers: { 'X-BuscaGames-Request': '1' },
     data: { name: 'Jogador Beta', email: 'beta@example.org', password, passwordConfirmation: password },
@@ -122,9 +134,12 @@ try {
   await page.getByRole('link', { name: 'Chat', exact: true }).click();
   await page.getByLabel('Mensagem para a equipe').fill('Revisão concluída.');
   await page.getByRole('button', { name: 'Enviar mensagem' }).click();
-  await page.getByRole('cell', { name: 'Revisão concluída.' }).waitFor();
+  await page.locator('.admin-messages').getByText('Revisão concluída.').waitFor();
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.getByRole('button', { name: 'Recolher menu' }).click();
+  assert.ok(await page.getByRole('link', { name: 'Chat', exact: true }).evaluate(link => {
+    const { left, right } = link.getBoundingClientRect();
+    return left >= 0 && right <= window.innerWidth;
+  }));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await page.screenshot({ path: join(captures, 'admin-mobile.png') });
   await page.getByRole('button', { name: 'Sair do painel' }).click();
