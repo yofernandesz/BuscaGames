@@ -1,6 +1,3 @@
-/* Charts use a darker cyan than controls: both series keep the same visual weight and stay
-   distinct for colorblind readers. Validated against --bg-1. */
-.admin-shell {--chart-1:#1fb5a8;--chart-2:var(--neon-purple)}
 .admin-shell,.admin-login,.admin-loading {width:min(var(--page-max),100%); margin:auto; padding:clamp(1rem,3vw,2.5rem) var(--space); min-height:65vh}
 .admin-shell {display:grid;grid-template-columns:15rem minmax(0,1fr);align-items:start;gap:clamp(1.4rem,3.4vw,3.2rem)}
 .admin-rail,.admin-login-card,.admin-table-wrap,.admin-empty,.admin-queues>div {background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius)}

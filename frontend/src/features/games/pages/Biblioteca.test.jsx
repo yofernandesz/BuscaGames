@@ -7,6 +7,7 @@ import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import App from "../../../app/App";
 
 beforeEach(() => {
+  Element.prototype.scrollIntoView = vi.fn();
   localStorage.clear();
   account = null;
   communityApi.mockImplementation(async (path, options = {}) => {
@@ -89,23 +90,31 @@ it("combina gráficos e filtros, restaura a URL e recalcula as notas", async () 
   expect(screen.getAllByRole("article")).toHaveLength(3);
   fireEvent.click(screen.getByRole("button", { name: "Visualizar estatísticas" }));
   expect(metric("Média das suas notas")).toHaveTextContent("3,5 / 5");
-  expect(screen.getByRole("group", { name: "Gráfico de rosquinha: Suas notas" })).toBeInTheDocument();
-  expect(screen.getByRole("group", { name: "Gráfico de pizza: Gêneros" })).toBeInTheDocument();
-  fireEvent.click(within(screen.getByRole("group", { name: "Formato de Gêneros" })).getByRole("button", { name: "Rosquinha" }));
-  expect(screen.getByRole("group", { name: "Gráfico de rosquinha: Gêneros" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Gêneros: RPG, 2 jogos" })).toBeInTheDocument();
-  fireEvent.keyDown(screen.getByRole("button", { name: "Filtrar Gêneros: RPG: 2 jogos (50%)" }), { key: "Enter" });
+  expect(screen.getByText("Ação e RPG dividem a liderança, com 2 jogos cada.")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Suas notas: 1 estrela, 0 jogos" })).toBeDisabled();
+  const rpg = screen.getByRole("button", { name: "Gêneros: RPG, 2 jogos, 67%" });
+  fireEvent.click(rpg);
+  expect(rpg).toHaveAttribute("aria-pressed", "true");
   expect(screen.getAllByRole("article")).toHaveLength(2);
+  expect(metric("Jogos na seleção")).toHaveTextContent("2 de 3");
+  // Each chart ignores its own filter: the other genre stays one click away.
+  expect(screen.getByRole("button", { name: "Gêneros: Ação, 2 jogos, 67%" })).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(screen.getByRole("button", { name: "Lançamentos: Anos 2020, 2 jogos" }));
+  expect(screen.getByLabelText("Ano de lançamento")).toHaveValue("2020s");
+  fireEvent.click(screen.getByRole("button", { name: "Ir para os 2 jogos" }));
+  expect(screen.getByRole("group", { name: "Jogos da seleção" })).toHaveFocus();
+  fireEvent.click(screen.getByRole("button", { name: "Remover filtro Lançamento: Anos 2020" }));
+  expect(screen.getByLabelText("Ano de lançamento")).toHaveValue("");
   fireEvent.change(screen.getByLabelText("Ano de lançamento"), { target: { value: "2020" } });
   fireEvent.click(screen.getByRole("button", { name: "Ocultar estatísticas" }));
   expect(screen.getAllByRole("article")).toHaveLength(3);
   expect(screen.getByRole("button", { name: "Visualizar estatísticas" })).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(screen.getByRole("button", { name: "Visualizar estatísticas" }));
   expect(screen.getAllByRole("article")).toHaveLength(2);
-  fireEvent.click(screen.getByRole("button", { name: "Suas notas: 0, 1 jogo" }));
+  fireEvent.click(screen.getByRole("button", { name: "Suas notas: Sem nota, 1 jogo" }));
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(metric("Média das suas notas")).toHaveTextContent("—");
-  fireEvent.click(screen.getByRole("button", { name: "Suas notas: 0, 1 jogo" }));
+  fireEvent.click(screen.getByRole("button", { name: "Suas notas: Sem nota, 1 jogo" }));
   fireEvent.click(screen.getByRole("button", { name: "Favoritos avaliados 1" }));
   expect(screen.getAllByRole("article")).toHaveLength(1);
   fireEvent.click(screen.getByRole("radio", { name: "4 estrelas" }));

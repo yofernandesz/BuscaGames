@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { comparePeriod, describeChange, format, percent, periodSeries, plural, reportCsv, summarize, weeklyRhythm } from '../lib/chartMath';
-import { BarList, CountUp, DailyTable, Heatmap, PrintOnly, Switch, TimeChart } from './Charts';
+import CountUp from '../../../components/ui/CountUp';
+import { BarList, DailyTable, Heatmap, PrintOnly, Switch, TimeChart } from './Charts';
 import { AccountChart, Metrics, RatingsChart } from './DashboardCharts';
 
 function PeriodCard({ label, history, days, series }) {

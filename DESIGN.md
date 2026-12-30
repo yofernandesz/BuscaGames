@@ -380,26 +380,35 @@ Os filtros de gênero, plataforma, ano e nota ficam dentro do painel e só afeta
 a seleção enquanto ele está aberto; seus valores são preservados ao recolher.
 Busca, coleção, ordenação e os cards permanecem na apresentação da biblioteca.
 
-LibraryInsights.jsx apresenta gráficos circulares interativos de notas, gêneros e plataformas,
-com os tokens e fontes da biblioteca. Legendas são botões com contagem textual,
-aria-pressed e teclado nativo; listas longas têm rolagem própria. Filtros combinados
-por coleção (incluindo favoritos avaliados), busca, gênero, plataforma, ano de
-lançamento e nota ficam na URL. Selects mantêm o popup nativo do sistema.
-Resumo, gráficos e cards usam a mesma seleção; clicar novamente numa fatia ou legenda
-remove seu filtro. As opções dos selects vêm da coleção inteira, permitindo
-sair de seleções vazias. A média exclui notas zero; categorias múltiplas contam
-o jogo uma vez por categoria; metadados ausentes são “Não informado”. Não se
-infere data de avaliação a partir da data de lançamento. Alterações pessoais
-atualizam imediatamente a seleção. Biblioteca.test.jsx verifica esses contratos.
+`LibraryInsights.jsx` abre com um resumo escrito e as capas mais bem avaliadas da
+seleção, seguido de quatro números e quatro gráficos. Os cálculos ficam em
+`model/libraryInsights.js`.
 
-Os gráficos agora usam SVG circular, com alternância independente entre rosquinha
-(padrão para notas e plataformas) e pizza (padrão para gêneros). Fatias e legendas
-aplicam os mesmos filtros; Enter/Espaço também acionam fatias. Legendas mostram
-contagem e percentual sobre ocorrências, inclusive em categorias múltiplas.
-O círculo vazio e a categoria única têm representação explícita. A paleta reutiliza
-ciano, roxo e magenta e acrescenta os tokens locais --chart-gold (#f0d28a),
---chart-blue (#a6c3ff) e --chart-coral (#ffac87), já presentes no catálogo.
+| Pergunta | Forma |
+| --- | --- |
+| Como eu avalio? | Prateleira: cada capa é um jogo e todas as linhas usam a mesma escala. Com muitos jogos as capas viram fatias; acima de 40 numa linha, uma barra simples |
+| De que época são? | Colunas por década; décadas vazias permanecem no eixo |
+| O que mais aparece? | Barras ordenadas de gêneros e plataformas, com quantidade e percentual dos jogos |
 
+Rosquinhas e pizzas foram retiradas: as cores se repetiam entre categorias e o
+percentual era sobre ocorrências, não sobre jogos. Agora 53% em um gênero significa
+53% dos jogos; a soma pode passar de 100%, pois um jogo tem vários gêneros.
+Cor indica só o gráfico (`--chart-1` ciano, `--chart-2` roxo, em `base.css` e também
+usadas no painel administrativo); nunca é o único meio de identificar um valor.
+
+Cada linha ou coluna é um botão nativo com aria-pressed e nome com a contagem.
+Clicar filtra; clicar de novo remove. Cada gráfico ignora o próprio filtro, para
+que as outras opções continuem visíveis e a troca exija um clique; resumo, números
+e cards usam a seleção completa. Filtros ativos aparecem como botões removíveis,
+com atalho para os jogos. Filtros combinados ficam na URL; `ano` aceita um ano
+(`2017`) ou uma década (`2010s`). As opções dos selects vêm da coleção inteira.
+
+A média exclui notas zero; metadados ausentes são “Não informado” e fecham as
+listas. A comparação com a IGDB exige ao menos três jogos com as duas notas.
+Não se infere data de avaliação nem plataforma jogada. Listas mostram seis itens,
+com “Ver todos”. Há uma única animação de entrada; ao filtrar, só as marcas se
+movem, e tudo é estático com `prefers-reduced-motion`. `Biblioteca.test.jsx` e
+`libraryInsights.test.js` verificam esses contratos.
 
 ### Interesse da semana
 

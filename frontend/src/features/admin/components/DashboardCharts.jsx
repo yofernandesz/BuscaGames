@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { averageRating, comparePeriod, describeChange, format, percent, plural } from '../lib/chartMath';
-import { BarList, CountUp, DailyTable, Gauge, Switch, TimeChart } from './Charts';
+import CountUp from '../../../components/ui/CountUp';
+import { BarList, DailyTable, Gauge, Switch, TimeChart } from './Charts';
 
 const activity = [{ key: 'registrations', label: 'Cadastros' }, { key: 'reviews', label: 'Revisões' }];
 

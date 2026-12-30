@@ -38,6 +38,9 @@ p {
   --neon-purple: #9b5cff;
   --neon-cyan: #34f0e0;
   --neon-magenta: #ff4dc4;
+  /* Chart marks: darker cyan so both series weigh the same and stay distinct for colorblind readers. */
+  --chart-1: #1fb5a8;
+  --chart-2: #9b5cff;
   --price-free: #34f0e0;
   --radius: 14px;
   --motion-ease: cubic-bezier(.22, 1, .36, 1);

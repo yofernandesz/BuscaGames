@@ -11,6 +11,7 @@ import LibraryInsights from "../components/LibraryInsights";
 import { useGames } from "../hooks/useGames";
 import { readCatalog } from "../hooks/useCatalog";
 import { libraryValues, normalize } from "../model/gameModel";
+import { countDecades, isDecade, matchesFacet, valueLabel } from "../model/libraryInsights";
 import "../styles/library.css";
 
 export default function Biblioteca() {
@@ -20,6 +21,7 @@ export default function Biblioteca() {
   const [retry, setRetry] = useState(0);
   const [showInsights, setShowInsights] = useState(false);
   const input = useRef(null);
+  const results = useRef(null);
   const rated = Object.keys(ratings).filter((id) => ratings[id] > 0);
   const idsKey = JSON.stringify([...new Set([...favorites, ...rated, ...(user?.commentGameIds || [])])]);
   const ids = JSON.parse(idsKey);
@@ -66,11 +68,11 @@ export default function Biblioteca() {
   const unavailable = entries.filter(({ game }) => !game).length;
   const facets = [["genero", "Gênero"], ["plataforma", "Plataforma"], ["ano", "Ano de lançamento"]];
   const options = (field) => [...new Set([...entries.flatMap(({ game }) => libraryValues(game, field)), ...(filters[field] ? [filters[field]] : [])])].sort((a, b) => field === "ano" ? b.localeCompare(a, "pt-BR") : a.localeCompare(b, "pt-BR"));
-  const visible = entries.filter(({ id, game, rating }) =>
+  const decades = countDecades(entries).map(({ value }) => value).filter(isDecade).reverse();
+  const collection = entries.filter(({ id, game, rating }) =>
     (!["favoritos", "ambos"].includes(filter) || favorites.includes(id)) && (!["avaliados", "ambos"].includes(filter) || rating > 0) &&
-    (!showInsights || filters.nota === "" || rating === Number(filters.nota)) &&
-    (!showInsights || facets.every(([field]) => !filters[field] || libraryValues(game, field).includes(filters[field]))) &&
-    (!query.trim() || normalize(game?.title || String(id)).includes(normalize(query.trim()))))
+    (!query.trim() || normalize(game?.title || String(id)).includes(normalize(query.trim()))));
+  const visible = collection.filter((entry) => !showInsights || Object.entries(filters).every(([field, value]) => matchesFacet(entry, field, value)))
     .sort((a, b) => (sort === "nota" ? b.rating - a.rating : 0) || (a.game?.title || String(a.id)).localeCompare(b.game?.title || String(b.id), "pt-BR"));
 
   return <>
@@ -107,15 +109,18 @@ export default function Biblioteca() {
         <div id="library-statistics" hidden={!showInsights}>
           {showInsights && ids.length > 0 && <>
             <div className="library-controls library-facets">
-              {facets.map(([field, label]) => <label className="library-sort" key={field}>{label}<select value={filters[field]} onChange={(event) => update(field, event.target.value)}><option value="">Todos</option>{options(field).map((value) => <option key={value} value={value}>{value}</option>)}</select></label>)}
+              {facets.map(([field, label]) => <label className="library-sort" key={field}>{label}<select value={filters[field]} onChange={(event) => update(field, event.target.value)}><option value="">Todos</option>
+                {field === "ano" && <optgroup label="Por década">{(isDecade(filters.ano) && !decades.includes(filters.ano) ? [filters.ano, ...decades] : decades).map((value) => <option key={value} value={value}>{valueLabel("ano", value)}</option>)}</optgroup>}
+                {field === "ano" ? <optgroup label="Por ano">{options(field).filter((value) => !isDecade(value)).map((value) => <option key={value} value={value}>{value}</option>)}</optgroup> : options(field).map((value) => <option key={value} value={value}>{value}</option>)}</select></label>)}
               <label className="library-sort">Minha nota<select value={filters.nota} onChange={(event) => update("nota", event.target.value)}><option value="">Todas</option><option value="0">Sem avaliação</option>{[1, 2, 3, 4, 5].map((value) => <option key={value} value={value}>{value} {value === 1 ? "estrela" : "estrelas"}</option>)}</select></label>
             </div>
-            <LibraryInsights entries={visible} favorites={favorites} filters={filters} onFilter={update} loading={loading} />
+            <LibraryInsights entries={visible} collection={collection} favorites={favorites} filters={filters} onFilter={update} loading={loading}
+              onShowGames={() => { results.current?.scrollIntoView({ block: "start" }); results.current?.focus({ preventScroll: true }); }} />
           </>}
         </div>
         {loading ? <Skeleton variant="library" count={Math.min(ids.length || 4, 6)} label="Carregando biblioteca…" /> : !ids.length ? <EmptyState glyph="♡" title="Sua biblioteca começa com um jogo." hint="No catálogo, toque no coração para guardar um favorito ou nas estrelas para dar sua nota." action={<Link className="btn-details" to="/">Encontrar meu próximo jogo</Link>} /> :
           !visible.length ? <EmptyState glyph="⌕" title="Nenhum jogo nesta seleção." hint="Experimente outro nome ou veja todos os seus jogos." action={<button className="btn-ghost" onClick={() => setParams({})}>Limpar filtros</button>} /> :
-            <div className="library-grid" aria-busy={loading}>
+            <div className="library-grid" aria-busy={loading} ref={results} tabIndex={-1} role="group" aria-label="Jogos da seleção">
               {visible.map(({ id, game, rating }) => <article className="library-card" key={id}>
                 <Link className="library-cover" to={`/jogo/${id}`} aria-label={`Abrir ficha de ${game?.title || `Jogo ${id}`}`}>
                   {game?.cover ? <GameImage src={game.cover} alt={`Capa de ${game.title}`} loading="lazy" /> : <span>{loading ? "Carregando capa…" : "Sem capa"}</span>}
