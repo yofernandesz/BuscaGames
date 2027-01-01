@@ -43,6 +43,7 @@ const features = {
 };
 
 export function adminReport(db) {
+  // CROSS JOIN keeps the actions first: otherwise SQLite reads the whole catalog and stalls the API.
   const games = db.prepare(`WITH actions(game_id, favorite, rating, comment, playing) AS (
       SELECT game_id, 1, NULL, 0, 0 FROM user_favorites
       UNION ALL SELECT game_id, 0, rating, 0, 0 FROM user_ratings
@@ -52,7 +53,7 @@ export function adminReport(db) {
     SELECT 'igdb-' || g.id AS id, g.title, json_extract(g.data,'$.cover') AS cover, COUNT(*) AS total,
       SUM(favorite) AS favorites, COUNT(actions.rating) AS ratings, AVG(actions.rating) AS average,
       SUM(comment) AS comments, SUM(playing) AS playing
-    FROM actions JOIN games g ON g.id=actions.game_id
+    FROM actions CROSS JOIN games g ON g.id=actions.game_id
     GROUP BY g.id ORDER BY total DESC, favorites DESC, g.title LIMIT ${TOP_GAMES}`).all();
   const genres = db.prepare(`SELECT genre.value AS label, COUNT(*) AS value
     FROM user_favorites f JOIN games g ON g.id=f.game_id, json_each(g.data,'$.genres') genre

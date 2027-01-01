@@ -185,3 +185,18 @@ test('reports group activity by São Paulo day and rank games, genres, platforms
     assert.equal(adoption['Entrar com Google'], 0);
   } finally { db.close(); }
 });
+
+test('no admin section reads the whole catalog table', () => {
+  const db = openCatalog(':memory:');
+  try {
+    const plans = [];
+    const spy = { prepare(sql) {
+      plans.push(...db.prepare('EXPLAIN QUERY PLAN ' + sql).all().map(({ detail }) => detail));
+      return db.prepare(sql);
+    } };
+    for (const section of ['relatorios', 'atividades', 'usuarios', 'registros', 'rotina']) adminSection(spy, section, 1);
+    assert.ok(plans.some(detail => detail.startsWith('SEARCH g ')));
+    // Counting through a covering index is fine; reading every game row stalls the API on a slow disk.
+    assert.deepEqual(plans.filter(detail => /^SCAN (g|games)\b(?!.*COVERING INDEX)/.test(detail)), []);
+  } finally { db.close(); }
+});
