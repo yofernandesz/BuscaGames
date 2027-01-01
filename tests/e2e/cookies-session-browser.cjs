@@ -41,7 +41,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       await page.reload();
       await page.waitForFunction(() => !document.querySelector('.header-login'));
       assert.equal(await notice.count(), 0);
-      await page.getByRole('button', { name: /Ouvir a música/ }).click();
+      await page.getByRole('button', { name: /Assistir ao trailer/ }).click();
       assert.equal(await page.locator('iframe').count(), 0);
       await page.getByRole('button', { name: 'Preferências de cookies', exact: true }).click();
       await notice.waitFor();

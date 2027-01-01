@@ -41,7 +41,7 @@ export default function Privacidade({ onCookieSettings }) {
         <ul>
           <li>O catálogo não exige conta. Novos favoritos, notas e comentários exigem login e ficam na conta. Registros antigos de visitante continuam disponíveis neste navegador.</li>
           <li>Perfis, bibliotecas de favoritos e avaliações, seguidores e pessoas seguidas são públicos. O e-mail e os dados de acesso não aparecem no perfil público.</li>
-          <li>O catálogo funciona ao recusar cookies opcionais. O player do YouTube depende de permissão e da ação de ouvir.</li>
+          <li>O catálogo funciona ao recusar cookies opcionais. O player do YouTube depende de permissão e da ação de assistir.</li>
           <li>Fontes e imagens externas podem receber dados técnicos mesmo sem ativar o player.</li>
           <li>Dúvidas e solicitações: <a href="mailto:thur2402@outlook.com">thur2402@outlook.com</a>.</li>
         </ul>

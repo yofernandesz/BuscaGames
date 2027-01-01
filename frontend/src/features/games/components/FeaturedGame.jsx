@@ -1,76 +1,80 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCatalog } from "../hooks/useCatalog";
+import { RELEASES, countdown, daysUntil } from "../model/newYear";
+import Fireworks from "./Fireworks";
 import GameImage from "./GameImage";
+import "../styles/new-year.css";
 
-const TRACKS = [
-  { title: "Flower In A Hurricane", artist: "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard", videoId: "5dPwBWvmcbQ" },
-  { title: "Love Is a Long Road", artist: "Tom Petty", videoId: "QdBZY2fkU-0", trailer: "Trailer 1" },
-  { title: "Hot Together", artist: "The Pointer Sisters", videoId: "VQRLujxTm3c", trailer: "Trailer 2" },
-];
+const coverUrl = (cover) => `https://images.igdb.com/igdb/image/upload/t_cover_big/${cover}.jpg`;
+const formatDate = (date, month) => new Date(date).toLocaleDateString("pt-BR", { day: "numeric", month, timeZone: "UTC" });
 
 export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings }) {
-  const { data } = useCatalog("/api/games/igdb-52189?preview=1");
-  const game = data?.id === "igdb-52189" ? data : null;
-  const [trackIndex, setTrackIndex] = useState(0);
-  const [musicOpen, setMusicOpen] = useState(false);
-  const track = TRACKS[trackIndex];
-  const videoTitle = track.trailer ? `GTA VI — ${track.trailer}` : track.title;
-  const videoUrl = `https://www.youtube.com/watch?v=${track.videoId}`;
-  const cover = game?.cover || "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg";
-  return <section className="gta-spotlight" aria-label="Destaque da vez: Grand Theft Auto VI">
-    <div className="gta-copy">
-      <p className="gta-location">DESTAQUE EDITORIAL</p>
-      <h2 className="gta-game-title">Grand Theft Auto <span>VI</span></h2>
-      <p className="gta-location">LEONIDA · VICE CITY</p>
-      <p className="gta-tagline">Um golpe que dá errado. Uma conspiração em Leonida.</p>
-      <dl className="gta-facts">
-        <div>
-          <dt>Jason &amp; Lucia</dt>
-          <dd>Depois de um golpe fracassado, Jason Duval e Lucia Caminos precisam confiar um no outro para sobreviver.</dd>
-        </div>
-        <div>
-          <dt>Além de Vice City</dt>
-          <dd>Leonida vai das ilhas de Leonida Keys aos pântanos de Grassrivers e às trilhas do Monte Kalaga.</dd>
-        </div>
-        <div>
-          <dt>Plataformas anunciadas</dt>
-          <dd>PlayStation 5 e Xbox Series X|S.</dd>
-        </div>
-      </dl>
-      <div className="discovery-actions">
-        {game ? <Link className="btn-details gta-button" to="/jogo/igdb-52189">Explorar GTA VI ↗</Link>
-          : <a className="btn-details gta-button" href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Explorar GTA VI ↗</a>}
-        <a className="btn-ghost gta-button" href="#shelf-all">Continuar explorando ↓</a>
-      </div>
-    </div>
-    <div className="gta-media">
-      <GameImage className="gta-poster" src={cover} size="1080p" alt="Capa de Grand Theft Auto VI" loading="lazy" />
-      <div className="gta-music">
-        <h3 className="gta-eyebrow"><label htmlFor="gta-music-track">A trilha do destaque</label></h3>
-        <select id="gta-music-track" className="gta-track-select" value={trackIndex} onChange={(event) => {
-          setTrackIndex(Number(event.target.value));
-          setMusicOpen(false);
-        }}>
-          {TRACKS.map(({ title, trailer, videoId }, index) => (
-            <option key={videoId} value={index}>{title}{trailer && ` · ${trailer}`}</option>
-          ))}
-        </select>
-        <p>{track.artist}{track.trailer && ` · Faixa do ${track.trailer.toLowerCase()} oficial`}</p>
-        <button className="btn-ghost gta-button" type="button" aria-expanded={musicOpen} aria-controls="gta-music-player" onClick={() => setMusicOpen((open) => !open)}>
-          {musicOpen ? "Fechar player" : track.trailer ? `Ouvir no ${track.trailer.toLowerCase()}` : "♫ Ouvir a música"}
+  const [selectedId, setSelectedId] = useState(() => (RELEASES.find(({ date }) => daysUntil(date) >= 0) || RELEASES[0]).id);
+  const [trailerOpen, setTrailerOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [salvo, setSalvo] = useState(0);
+  const { data } = useCatalog(`/api/games/${selectedId}?preview=1`);
+  const releases = RELEASES.map((release) => release.id === data?.id ? { ...release, date: data.releaseDate || release.date } : release);
+  const game = releases.find(({ id }) => id === selectedId);
+  const videoUrl = `https://www.youtube.com/watch?v=${game.trailer}`;
+
+  return <section className="ny-spotlight" aria-label="Destaque da vez: lançamentos de 2027" data-paused={paused || undefined}>
+    <Fireworks paused={paused} salvo={salvo} />
+    <div className="ny-head">
+      <p className="ny-kicker">Destaque editorial</p>
+      <h2 className="ny-title">Feliz <span className="ny-year">2027</span></h2>
+      <p className="ny-lead">O ano já começa com seis grandes lançamentos. Escolha um e veja quanto falta.</p>
+      <div className="ny-sky-actions">
+        <button type="button" className="btn-details ny-button ny-launch" onClick={() => { setPaused(false); setSalvo((count) => count + 1); }}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 3v5m0 8v5M3 12h5m8 0h5M5.6 5.6l3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6" /></svg>
+          Soltar fogos
         </button>
-        <div id="gta-music-player">
-          {musicOpen && !cookiesAccepted && <div className="music-consent">
-            <p>Para carregar o player, aceite os cookies opcionais. Você também pode assistir diretamente no YouTube.</p>
-            {onCookieSettings && <button type="button" className="btn-ghost gta-button" onClick={onCookieSettings}>Rever escolha de cookies</button>}
-            <a href={videoUrl} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
-          </div>}
-          {musicOpen && cookiesAccepted && <><iframe title={`${videoTitle} — YouTube`} src={`https://www.youtube-nocookie.com/embed/${track.videoId}?autoplay=1&playsinline=1`}
-            height="220" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-            <p>Se o vídeo não iniciar, pressione play. <a href={videoUrl} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a></p></>}
-        </div>
+        <button type="button" className="btn-ghost ny-button" onClick={() => setPaused((current) => !current)}>{paused ? "Retomar efeitos" : "Pausar efeitos"}</button>
       </div>
     </div>
+
+    <div className="ny-stage">
+      <GameImage key={game.id} className="ny-poster" src={coverUrl(game.cover)} size="720p" alt={`Capa de ${game.title}`} loading="lazy" />
+      <div className="ny-info">
+        <div aria-live="polite">
+          <p className="ny-countdown">{countdown(game.date)}</p>
+          <h3>{game.title}</h3>
+        </div>
+        <p className="ny-pitch">{game.pitch}</p>
+        <dl className="ny-facts">
+          <div><dt>Lançamento</dt><dd><time dateTime={game.date}>{formatDate(game.date, "long")}</time></dd></div>
+          <div><dt>Estúdio</dt><dd>{game.studio}</dd></div>
+          <div><dt>Onde jogar</dt><dd>{game.platforms}</dd></div>
+        </dl>
+        <div className="ny-actions">
+          <button type="button" className="btn-details ny-button ny-call" aria-expanded={trailerOpen} aria-controls="ny-trailer" onClick={() => setTrailerOpen((open) => !open)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={trailerOpen ? "M6 6h12v12H6z" : "M7 4v16l13-8z"} /></svg>
+            {trailerOpen ? "Fechar trailer" : "Assistir ao trailer"}
+          </button>
+          <Link className="btn-ghost ny-button" to={`/jogo/${game.id}`}>Ver ficha do jogo</Link>
+        </div>
+      </div>
+      <div id="ny-trailer" className="ny-trailer">
+        {trailerOpen && !cookiesAccepted && <div className="music-consent">
+          <p>Para carregar o player, aceite os cookies opcionais. Você também pode assistir diretamente no YouTube.</p>
+          {onCookieSettings && <button type="button" className="btn-ghost ny-button" onClick={onCookieSettings}>Rever escolha de cookies</button>}
+          <a href={videoUrl} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
+        </div>}
+        {trailerOpen && cookiesAccepted && <><iframe title={`Trailer de ${game.title} — YouTube`} src={`https://www.youtube-nocookie.com/embed/${game.trailer}?autoplay=1&playsinline=1`}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          <p>Se o vídeo não iniciar, pressione play. <a href={videoUrl} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a></p></>}
+      </div>
+    </div>
+
+    <ol className="ny-releases" aria-label="Lançamentos de 2027 em ordem de data">
+      {releases.map((release) => <li key={release.id}>
+        <button type="button" aria-pressed={release.id === selectedId} onClick={() => { setSelectedId(release.id); setTrailerOpen(false); }}>
+          <GameImage src={coverUrl(release.cover)} size="cover_big" alt="" loading="lazy" />
+          <time dateTime={release.date}>{formatDate(release.date, "short")}</time>
+          <span>{release.title}</span>
+        </button>
+      </li>)}
+    </ol>
   </section>;
 }

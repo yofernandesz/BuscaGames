@@ -86,8 +86,8 @@ it("permite navegar e dispensar o aviso sem autorizar cookies opcionais", async 
   fireEvent.click(screen.getByRole("button", { name: "Fechar aviso e continuar sem cookies opcionais" }));
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Catálogo" }));
-  fireEvent.click(screen.getByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Preferências de cookies" }));
   fireEvent.keyDown(screen.getByRole("region", { name: "Cookies e sua privacidade" }), { key: "Escape" });
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
@@ -96,28 +96,28 @@ it("permite navegar e dispensar o aviso sem autorizar cookies opcionais", async 
 it("preserva a aceitação ao reabrir, respeita recusa e permite revisar a escolha", async () => {
   const { unmount } = render(<MemoryRouter><App /></MemoryRouter>);
   expect(await screen.findByRole("region", { name: "Cookies e sua privacidade" })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Recusar opcionais" }));
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Preferências de cookies" }));
   fireEvent.click(screen.getByRole("button", { name: "Aceitar cookies" }));
-  expect(screen.getByTitle("Flower In A Hurricane — YouTube")).toBeInTheDocument();
+  expect(screen.getByTitle(/^Trailer de .+ — YouTube$/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Preferências de cookies" }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Aceitar cookies" }));
   unmount();
   render(<MemoryRouter initialEntries={["/biblioteca"]}><App /></MemoryRouter>);
   await waitFor(() => expect(communityApi).toHaveBeenCalledTimes(2));
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Catálogo" }));
-  fireEvent.click(screen.getByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.getByTitle("Flower In A Hurricane — YouTube")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.getByTitle(/^Trailer de .+ — YouTube$/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Preferências de cookies" }));
   fireEvent.click(screen.getByRole("button", { name: "Recusar opcionais" }));
   expect(localStorage.getItem("buscagames:cookie-choice")).toBe("rejected");
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
 });
 
@@ -125,11 +125,11 @@ it("interrompe o player quando outra aba revoga a permissão", async () => {
   const key = "buscagames:cookie-choice";
   localStorage.setItem(key, "accepted");
   render(<MemoryRouter><App /></MemoryRouter>);
-  fireEvent.click(await screen.findByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.getByTitle("Flower In A Hurricane — YouTube")).toBeInTheDocument();
+  fireEvent.click(await screen.findByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.getByTitle(/^Trailer de .+ — YouTube$/)).toBeInTheDocument();
   localStorage.setItem(key, "rejected");
   fireEvent(window, new StorageEvent("storage", { key, storageArea: localStorage }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
 });
 
 it("aguarda a sessão e não exibe aviso automático nem autoriza opcionais para usuário conectado", async () => {
@@ -139,13 +139,13 @@ it("aguarda a sessão e não exibe aviso automático nem autoriza opcionais para
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
   await act(async () => resolveSession({ user: { id: 1, name: "Jogador", favorites: [], ratings: {} } }));
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
   expect(localStorage.getItem("buscagames:cookie-choice")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Preferências de cookies" }));
   expect(screen.getByRole("region", { name: "Cookies e sua privacidade" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Aceitar cookies" }));
-  expect(screen.getByTitle("Flower In A Hurricane — YouTube")).toBeInTheDocument();
+  expect(screen.getByTitle(/^Trailer de .+ — YouTube$/)).toBeInTheDocument();
 });
 
 it("preserva a recusa após reabrir sem carregar o player", async () => {
@@ -154,8 +154,8 @@ it("preserva a recusa após reabrir sem carregar o player", async () => {
   unmount();
   await act(async () => { render(<MemoryRouter><App /></MemoryRouter>); });
   expect(screen.queryByRole("region", { name: "Cookies e sua privacidade" })).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /Ouvir a música/ }));
-  expect(screen.queryByTitle("Flower In A Hurricane — YouTube")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Assistir ao trailer/ }));
+  expect(screen.queryByTitle(/^Trailer de .+ — YouTube$/)).not.toBeInTheDocument();
 });
 
 it("permite escolher com armazenamento bloqueado e falha ao consultar a sessão", async () => {

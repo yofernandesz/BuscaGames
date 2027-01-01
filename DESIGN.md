@@ -134,9 +134,19 @@ leque do hero, abertura de filtros, avisos e disclosures, e revelação na rolag
 direto. Só opacity, translate, rotate e scale. Tudo depende de
 `prefers-reduced-motion: no-preference`. Reações de favorito e nota seguem em `games.css`.
 
+### Destaque editorial: Ano Novo 2027
+
+`FeaturedGame.jsx` apresenta seis lançamentos de `model/newYear.js` em ordem de data e abre
+no próximo a sair. A contagem usa dias do calendário local; a data do catálogo prevalece
+no jogo selecionado. `Fireworks.jsx` desenha os fogos em canvas, sem dependência, e só roda
+com a seção visível. “Soltar fogos” dispara uma salva e “Pausar efeitos” interrompe canvas e
+animações CSS. Botões dourados têm brilho e halo em laço de 3,4 s, exceção restrita a esta
+edição. Movimento reduzido oculta o céu e seus controles. Os tokens `--ny-*` e as regras
+ficam em `new-year.css`. Ao trocar de edição, substitua os dados, o CSS e os fogos.
+
 ### Ação primária
 
-`.btn-details` usa `--action-primary` (ciano) em todas as telas; o destaque de GTA VI e
+`.btn-details` usa `--action-primary` (ciano) em todas as telas; o destaque editorial e
 a Roleta mantêm suas exceções. Títulos que recebem foco por script não exibem contorno;
 controles sempre exibem.
 
@@ -236,7 +246,7 @@ rolagem interna e respeito às áreas seguras. ResizeObserver atualiza espaço
 no fim da página e scroll-padding para manter controles alcançáveis ao rolar.
 A navegação interna preserva a escolha. “Preferências de cookies” reabre o aviso
 com foco e suspende o player. `FeaturedGame.jsx` só monta o iframe do YouTube
-após aceitação e ação de ouvir. Favoritos e notas continuam seguindo o
+após aceitação e ação de assistir ao trailer. Favoritos e notas continuam seguindo o
 armazenamento funcional documentado no README. A escolha persiste até ser alterada
 ou removida no navegador; não há carregamento automático do player. O aviso reutiliza tokens e botões globais,
 quebra linhas em telas estreitas e não captura o teclado. O card pode ser
@@ -285,7 +295,7 @@ Esses movimentos só são habilitados em `prefers-reduced-motion: no-preference`
 O catálogo abre com um convite à descoberta e atalhos para as categorias e
 a Roleta Gamer. Até três capas da seleção atual levam às respectivas fichas;
 o espaço também funciona como composição visual quando o catálogo está
-indisponível. As categorias vêm antes do destaque editorial de GTA VI e
+indisponível. As categorias vêm antes do destaque editorial e
 usam duas colunas em telas estreitas, com ícone, título e contagem.
 A busca tem um cabeçalho compacto e mantém os estados de carregamento existentes.
 
@@ -294,8 +304,7 @@ e “Jogos semelhantes” na ficha. Cada link reúne capa, nome e gênero. A
 grade passa de três colunas para uma conforme a largura útil. Erros oferecem
 nova tentativa e o vazio pessoal sugere favoritos, notas altas ou Top 5.
 O componente usa o carregamento de linhas do `Skeleton.jsx` e as cores
-de `base.css`. O título do destaque editorial identifica o jogo e a trilha
-mantém a autorização do player.
+de `base.css`. O destaque editorial mantém a autorização do player.
 
 Rotas explícitas de erro identificam o destino e
 retêm um caminho de volta ao catálogo. Fichas e estados de erro têm transição

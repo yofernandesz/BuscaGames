@@ -25,7 +25,7 @@
      Movement only: whoever stops halfway still reads the text at full contrast.
      Browsers without view timelines show the content at once. */
   @supports (animation-timeline: view()) {
-    .shelf-navigation, .gta-spotlight, .game-discovery-list, .library-card, .catalog-section:not(.discovery-shelf) .card {
+    .shelf-navigation, .ny-spotlight, .game-discovery-list, .library-card, .catalog-section:not(.discovery-shelf) .card {
       animation: scroll-reveal linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry min(100%, 14rem);

@@ -1,0 +1,115 @@
+/* New Year 2027 edition of the editorial highlight. */
+.ny-spotlight {
+  --ny-night: #0c0906;
+  --ny-gold: #f2c14e;
+  --ny-gold-light: #fff0b8;
+  --ny-bronze: #9a6b24;
+  --ny-text: #ecdfc4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  padding: clamp(20px, 4vw, 48px);
+  margin-bottom: 28px;
+  border: 1px solid var(--ny-bronze);
+  border-radius: 24px;
+  color: var(--ny-text);
+  background:
+    radial-gradient(ellipse 80% 24rem at 50% 24rem, #b9781f4d, transparent),
+    linear-gradient(#0a0712, var(--ny-night) 26rem);
+}
+.ny-sky { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: 44rem; pointer-events: none; mask-image: linear-gradient(#000 40%, #0005 52%, transparent); }
+
+.ny-head { display: grid; justify-items: center; text-align: center; }
+.ny-kicker { color: var(--ny-gold); font-weight: 600; }
+.ny-title { display: grid; font: 600 clamp(1.5rem, 3.4vw, 2.4rem)/1 var(--font-display); color: var(--ny-gold-light); margin-top: 14px; }
+.ny-year {
+  font-weight: 700;
+  font-size: clamp(6.2rem, 24vw, 15rem);
+  line-height: .92;
+  letter-spacing: -.03em;
+  color: var(--ny-gold);
+  background: linear-gradient(100deg, #b87a1e, var(--ny-gold) 22%, var(--ny-gold-light) 38%, #fff 44%, var(--ny-gold) 56%, #c98a26 78%, #b87a1e) 0 0 / 220% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ny-lead { max-width: 34rem; text-wrap: balance; margin-top: 10px; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 0 12px var(--ny-night); }
+.ny-sky-actions, .ny-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+.ny-sky-actions { justify-content: center; }
+
+.ny-spotlight .ny-button { min-height: 48px; padding-inline: 20px; gap: 9px; font-size: 1rem; border-color: var(--ny-bronze); }
+.ny-button svg { width: 1.2em; height: 1.2em; flex: none; }
+.ny-spotlight .ny-button.btn-details {
+  position: relative;
+  color: #1a1002;
+  background: linear-gradient(105deg, transparent 42%, #ffffffd9 50%, transparent 58%) 130% 0 / 300% 100% no-repeat, linear-gradient(180deg, var(--ny-gold-light), var(--ny-gold) 55%, #dc9a2c);
+  box-shadow: 0 6px 24px #f2c14e4d;
+}
+.ny-spotlight .ny-button.btn-details:is(:hover, :focus-visible) { box-shadow: 0 8px 34px #f2c14e99; }
+.ny-spotlight .ny-button.btn-ghost { color: var(--ny-gold-light); background: #171008d9; text-decoration: none; }
+.ny-spotlight .ny-button.btn-ghost:is(:hover, :focus-visible, :active) { color: #fff; background: #33230c; border-color: var(--ny-gold); }
+.ny-spotlight :is(a, button):focus-visible { outline: 2px solid var(--ny-gold-light); outline-offset: 4px; }
+/* Halo that leaves the button: says "press me" without moving the label. */
+.ny-button.btn-details::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--ny-gold); border-radius: inherit; opacity: 0; pointer-events: none; }
+
+.ny-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 44px);
+  padding: clamp(16px, 2.6vw, 32px);
+  border: 1px solid var(--ny-bronze);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #241806f2, #0f0b06f2 60%);
+}
+.ny-poster { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: #090909; box-shadow: 0 0 0 1px var(--ny-gold), 0 20px 50px -12px #000, 0 0 60px #f2c14e33; }
+.ny-countdown { font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--font-display); color: var(--ny-gold); }
+.ny-info h3 { margin: 6px 0 10px; font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.15 var(--font-display); color: #fff; }
+.ny-pitch { max-width: 36rem; font-size: 1.15rem; line-height: 1.45; }
+.ny-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 18px 0 0; }
+.ny-facts dt { color: var(--ny-gold); font-size: .85rem; }
+.ny-facts dd { margin: 0; color: #fff; font-weight: 600; }
+.ny-trailer { grid-column: 1 / -1; }
+.ny-trailer:empty { display: none; }
+.ny-trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; margin-bottom: 8px; }
+.ny-trailer a { color: var(--ny-gold-light); }
+
+.ny-releases { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ny-releases button { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 8px 8px 12px; border: 1px solid transparent; border-radius: 14px; background: none; color: var(--ny-text); font: inherit; line-height: 1.2; text-align: left; cursor: pointer; }
+.ny-releases img, .ny-releases .game-image-empty { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 9px; margin-bottom: 8px; }
+.ny-releases time { color: var(--ny-gold); font: 700 1.05rem/1.2 var(--font-display); }
+.ny-releases span { font-weight: 600; }
+.ny-releases button:hover { background: #2a1c08; }
+.ny-releases button[aria-pressed="true"] { border-color: var(--ny-gold); background: #33230c; color: #fff; }
+
+@media (max-width: 900px) {
+  .ny-releases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 620px) {
+  .ny-sky { height: 23rem; }
+  .ny-stage { grid-template-columns: minmax(0, 1fr); }
+  .ny-poster { width: min(100%, 13rem); margin-inline: auto; }
+  .ny-actions > *, .ny-sky-actions > * { flex: 1 1 auto; justify-content: center; }
+  .ny-releases button { padding: 6px 6px 10px; font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-sky, .ny-sky-actions { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-year { animation: ny-shine 7s ease-in-out infinite alternate; }
+  .ny-poster { animation: ny-reveal .55s var(--motion-ease); }
+  .ny-button.btn-details { animation: ny-sheen 3.4s ease-in-out infinite; }
+  .ny-button.btn-details::before { animation: ny-halo 3.4s ease-out infinite; }
+  .ny-launch svg { animation: ny-spark 3.4s var(--motion-ease) infinite; }
+  .ny-call, .ny-call::before { animation-delay: 1.2s; }
+  .ny-releases img { transition: translate .3s var(--motion-ease); }
+  .ny-releases button:is(:hover, :focus-visible, [aria-pressed="true"]) img { translate: 0 -5px; }
+  .ny-spotlight[data-paused] *, .ny-spotlight[data-paused] *::before { animation-play-state: paused !important; }
+  @keyframes ny-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @keyframes ny-reveal { from { opacity: 0; scale: .94; rotate: -2deg; } }
+  @keyframes ny-sheen { 0%, 25% { background-position: 130% 0, 0 0; } 60%, 100% { background-position: -30% 0, 0 0; } }
+  @keyframes ny-halo { 0%, 30% { opacity: 0; scale: 1; } 38% { opacity: .9; } 75%, 100% { opacity: 0; scale: 1.14 1.5; } }
+  @keyframes ny-spark { 0%, 30% { rotate: 0deg; scale: 1; } 50% { rotate: 90deg; scale: 1.35; } 80%, 100% { rotate: 180deg; scale: 1; } }
+}
