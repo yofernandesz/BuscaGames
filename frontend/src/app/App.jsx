@@ -102,19 +102,11 @@ function AppContent() {
     setReviewingCookies(true);
     requestAnimationFrame(() => cookieBanner.current?.focus());
   }
-  const skipLink = <a className="skip-link" href="#conteudo" onClick={(event) => {
-    const main = document.getElementById("conteudo");
-    if (!main) return;
-    event.preventDefault();
-    main.focus({ preventScroll: true });
-    main.scrollIntoView({ block: "start", behavior: "instant" });
-  }}>Pular para o conteúdo</a>;
-  if (user?.topFivePending) return <div className="app"><meta name="robots" content="noindex" />{skipLink}<Suspense fallback={<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant="form" label="Carregando página…" /></main>}><TopFivePage key={user.id} onboarding /></Suspense></div>;
+  if (user?.topFivePending) return <div className="app"><meta name="robots" content="noindex" /><Suspense fallback={<main id="conteudo" tabIndex={-1} className="route-state"><Skeleton variant="form" label="Carregando página…" /></main>}><TopFivePage key={user.id} onboarding /></Suspense></div>;
   const routeLoading = /^\/admin(?:\/|$)/.test(pathname) ? (/^\/admin(?:\/dashboard)?\/?$/.test(pathname) ? "dashboard" : "table") : "form";
   return (
       <div className="app">
         {privateRoutes.test(pathname) && <meta name="robots" content="noindex" />}
-        {skipLink}
         <ScrollToTop />
         {showCookieNotice && <section className="cookie-notice" aria-labelledby="cookie-title" tabIndex={-1} ref={cookieBanner} onKeyDown={(event) => {
           if (event.key === "Escape") { event.stopPropagation(); chooseCookies("rejected"); }

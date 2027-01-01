@@ -136,7 +136,7 @@
   @page {margin:12mm}
   :root:has(.admin-report) {--bg-0:#fff;--bg-1:#fff;--bg-2:#eceaf4;--line:#c9c5da;--text-hi:#16132b;--text-lo:#4d4868;--surface-raised:none;color-scheme:light}
   :root:has(.admin-report) .admin-shell {--chart-1:#0b8378;--chart-2:#6a35c9;display:block;padding:0}
-  :root:has(.admin-report) :is(.admin-rail,.admin-top,.admin-freshness,.report-toolbar,.report-legacy,.dash-switch,.dash-details,.admin-toast,.skip-link,footer) {display:none}
+  :root:has(.admin-report) :is(.admin-rail,.admin-top,.admin-freshness,.report-toolbar,.report-legacy,.dash-switch,.dash-details,.admin-toast,footer) {display:none}
   :root:has(.admin-report) :is(body,.app)::before {display:none}
   .admin-report * {print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
   .admin-report :is(.dash-chart,.report-summary,.admin-metrics) {break-inside:avoid}

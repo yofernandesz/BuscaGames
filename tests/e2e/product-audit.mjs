@@ -139,10 +139,6 @@ async function workflows() {
   await context.route('https://**/*', route => route.abort());
   const page = await context.newPage();
   await page.goto(current.url);
-  await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').innerText(), 'Pular para o conteúdo');
-  await page.keyboard.press('Enter');
-  assert.equal(await page.locator(':focus').evaluate(element => element.tagName), 'MAIN');
   await context.addCookies([{ name: 'bg_session', value: token, url: current.url }]);
   await page.goto(current.url);
   const recommendation = page.getByRole('region', { name: 'Para você' });

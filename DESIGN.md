@@ -297,8 +297,7 @@ O componente usa o carregamento de linhas do `Skeleton.jsx` e as cores
 de `base.css`. O título do destaque editorial identifica o jogo e a trilha
 mantém a autorização do player.
 
-O atalho “Pular para o conteúdo” aparece no foco de teclado e direciona
-ao marco principal da rota. Rotas explícitas de erro identificam o destino e
+Rotas explícitas de erro identificam o destino e
 retêm um caminho de volta ao catálogo. Fichas e estados de erro têm transição
 curta de opacidade quando o movimento reduzido está desativado.
 
