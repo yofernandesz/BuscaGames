@@ -49,7 +49,7 @@ function CategoryLink({ section }) {
   );
 }
 
-function Shelf({ title, description, initial, section = "", query = "" }) {
+function Shelf({ title, initial, section = "", query = "" }) {
   const { games, rememberGames } = useGames();
   const [extra, setExtra] = useState([]);
   const [page, setPage] = useState(1);
@@ -110,7 +110,6 @@ function Shelf({ title, description, initial, section = "", query = "" }) {
       <div className="shelf-heading"><h2 className="page-title">{title}</h2>
         <span className="shelf-count">{initial.total.toLocaleString("pt-BR")} títulos</span></div>
       {SHELF_INTROS[section] && <p className="shelf-intro">{initial.notice || SHELF_INTROS[section]}</p>}
-      {description && <details className="shelf-criteria"><summary>Como esta seleção é feita</summary><p>{description}</p></details>}
       <div className={section && displayed.length ? "shelf-navigation" : undefined}>
       {section && displayed.length > 0 && <button type="button" className="shelf-arrow" aria-label={`Jogos anteriores em ${title}`} aria-controls={`games-${section}`} aria-disabled={edges.start} tabIndex={edges.start ? -1 : undefined} onClick={() => scrollShelf(-1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg>
@@ -281,23 +280,10 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings, sh
         {!searching && user && <GameDiscovery key={user.id} />}
         {!searching && <FeaturedGame cookiesAccepted={cookiesAccepted} onCookieSettings={onCookieSettings} />}
         {!searching && <ExclusiveGames />}
-        {data && <details className="catalog-sync"><summary>
-          <span className="sync-indicator" aria-hidden="true" />
-          {data.status.lastSuccess ? `Catálogo atualizado · ${new Date(data.status.lastSuccess).toLocaleDateString("pt-BR")}` : "Preparando seu catálogo"}
-          {(data.status.stale || data.status.degraded) && data.status.lastSuccess && " · Atualização pendente"}
-        </summary><p className="catalog-note" role="status">
-          {data.status.lastSuccess ? `Atualizado em ${new Date(data.status.lastSuccess).toLocaleString("pt-BR")}.` : "Aguardando a primeira sincronização."}
-          {!data.status.configured && " A integração com a IGDB ainda precisa ser configurada no servidor."}
-          {(data.status.stale || data.status.degraded) && data.status.lastSuccess && " Exibindo os últimos dados salvos; atualização pendente."}
-          {data.status.syncing && " Sincronização em andamento."}
-          {!data.status.importComplete && data.status.configured && " O catálogo está sendo ampliado gradualmente."}
-          {data.status.pendingUpdates && " Há atualizações adicionais aguardando processamento."}
-        </p></details>}
-
         {loading && !searching && <Skeleton variant="cards" count={4} label="Carregando jogos…" />}
         {searching ? <SearchResults key={`${query.trim()}-${section}`} query={query.trim()} section={section} sectionTitle={sectionTitle} /> : data && <>
           {data.sections.map((section) => <Shelf key={`${section.id}-${data.status.lastSuccess}`} title={section.title}
-            description={section.description} initial={section} section={section.id} />)}
+            initial={section} section={section.id} />)}
           <Shelf key={`all-${data.status.lastSuccess}`} title="Todos os jogos, DLCs e expansões" initial={data.catalog} />
         </>}
       </main>

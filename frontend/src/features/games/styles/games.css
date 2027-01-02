@@ -245,9 +245,6 @@
   .catalog-hero { padding: 16px; }
   .catalog-hero-actions a { flex: 1 1 100%; }
 }
-.catalog-sync { font-size: .82rem; color: var(--text-lo); margin: 10px 0 24px; }
-.catalog-sync summary, .shelf-criteria summary { cursor: pointer; }
-.sync-indicator { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--text-lo); margin: 0 8px; }
 .catalog-section { margin: clamp(44px, 5vw, 72px) 0; scroll-margin-top: 110px; }
 .shelf-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .shelf-heading .page-title { margin-bottom: 0; color: var(--text-hi); font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.2; text-transform: none; letter-spacing: -.02em; }
@@ -286,8 +283,6 @@
 .catalog-section:not(.discovery-shelf) .shelf-heading { margin-bottom: 20px; }
 .shelf-count { color: var(--text-lo); font-size: .85rem; white-space: nowrap; }
 .shelf-intro { color: var(--text-lo); margin: 10px 0; font-size: .9rem; }
-.shelf-criteria { color: var(--text-lo); font-size: .82rem; margin: 10px 0 20px; }
-.shelf-criteria p { max-width: 85ch; line-height: 1.6; margin-top: 10px; }
 .shelf-empty { padding: 26px; margin-top: 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--text-lo); background: #ffffff02; }
 .catalog-section.discovery-shelf .games-grid { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 27vw, 300px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--neon-purple) var(--bg-1); padding: 8px 2px 20px; }
 .discovery-shelf .card { scroll-snap-align: start; min-width: 0; }
