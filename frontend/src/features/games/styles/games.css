@@ -1107,7 +1107,8 @@ button.offer-source[aria-disabled="true"] { color: var(--text-lo); cursor: defau
 .later-button:disabled:not([aria-busy="true"]) { opacity: .5; }
 .later-button[aria-busy="true"] { cursor: progress; }
 .later-button:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
-.later-visual { position: relative; display: grid; place-items: center; width: 24px; height: 24px; pointer-events: none; }
+/* The emoji is wider than this box; place-content keeps the overflow even on both sides. */
+.later-visual { position: relative; display: grid; place-content: center; place-items: center; width: 24px; height: 24px; pointer-events: none; }
 /* Windows draws this emoji very dark. */
 .later-emoji { font-size: 22px; line-height: 1; filter: brightness(1.7); }
 .later-button[aria-pressed="false"] .later-emoji { filter: grayscale(1) brightness(1.9); }
