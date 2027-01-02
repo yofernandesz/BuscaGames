@@ -54,6 +54,24 @@ test('catalog ordering uses indexes without temporary sorting and keeps tie orde
   } finally { db.close(); }
 });
 
+test('short searches never read the alphabetical index, which is scattered on disk', () => {
+  const db = openCatalog(':memory:');
+  try {
+    upsertGames(db, [{ id: 1, name: 'Mario', total_rating_count: 1 }, { id: 2, name: 'Metroid', total_rating_count: 9 }, { id: 3, name: 'Zelda' }]);
+    const plans = [];
+    const traced = { prepare(sql) {
+      const statement = db.prepare(sql);
+      if (!sql.includes('g.search LIKE')) return statement;
+      const plan = (...params) => plans.push(...db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...params).map((row) => row.detail));
+      return { get: (...params) => { plan(...params); return statement.get(...params); }, all: (...params) => { plan(...params); return statement.all(...params); } };
+    } };
+    const { games, total } = listGames(traced, { query: 'm' });
+    assert.deepEqual([total, games.map((game) => game.id)], [2, ['igdb-2', 'igdb-1']]);
+    assert.ok(plans.length);
+    assert.ok(plans.every((detail) => /games_search_rank\b/.test(detail)), plans.join('\n'));
+  } finally { db.close(); }
+});
+
 test('Steam coalesces concurrent requests, separates languages and releases failed requests', async () => {
   const db = openCatalog(':memory:');
   try {

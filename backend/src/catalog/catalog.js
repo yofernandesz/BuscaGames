@@ -197,6 +197,7 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
   let total, rows;
   // One- and two-letter searches often match most of the catalog. A plain
   // count and an early LIMIT avoid numbering hundreds of thousands of rows.
+  // Both stay on games_search_rank: games_search took 24 s on the production disk.
   const shortSearch = !section && !genre && !nameOnly && query && query.length <= 2;
   if (rankedSearch && !shortSearch) {
     // Count and collect only this page's IDs in one pass over the index.
@@ -208,8 +209,7 @@ export function listGames(db, { section = '', query = '', genre = '', nameOnly =
     rows = db.prepare(`SELECT g.data FROM games g WHERE g.id IN (SELECT value FROM json_each(?))
       ORDER BY ${order}`).all(matches.ids);
   } else {
-    const countFrom = shortSearch ? 'games g INDEXED BY games_search' : from;
-    total = db.prepare(`SELECT COUNT(*) AS count FROM ${countFrom}${where === '1=1' ? '' : ' WHERE ' + where}`).get(...params).count;
+    total = db.prepare(`SELECT COUNT(*) AS count FROM ${from}${where === '1=1' ? '' : ' WHERE ' + where}`).get(...params).count;
     rows = offset >= total ? [] : db.prepare(`SELECT g.data${extra} FROM ${from} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)
       .all(...params, Math.min(limit, total - offset), offset);
   }

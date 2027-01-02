@@ -111,7 +111,8 @@ export function createApp(db, configured = false, accountEmail) {
         ETag: `W/${entry.etag}`, Vary: 'Accept-Encoding', 'X-Content-Type-Options': 'nosniff' };
       // Shelves, searches and related games are the same for everyone, so the CDN may answer them.
       // Details stay out: each visit must reach the API to prioritize its translation and price.
-      if (!detailGame) headers['CDN-Cache-Control'] = 'public, s-maxage=30, stale-while-revalidate=300';
+      // Searches are the slowest queries: a repeated one is answered from the CDN for an hour while it refreshes.
+      if (!detailGame) headers['CDN-Cache-Control'] = `public, s-maxage=30, stale-while-revalidate=${options?.query ? 3600 : 300}`;
       if (matchesEtag(req.headers['if-none-match'], entry.etag)) { res.writeHead(304, headers); return res.end(); }
       const encoding = entry.body.length > 1024 ? preferredEncoding(req.headers['accept-encoding']) : null;
       // Compress each cached body once per encoding, off the main thread.

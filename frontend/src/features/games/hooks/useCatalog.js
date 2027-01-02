@@ -44,7 +44,8 @@ export function useCatalog(path) {
       }
     });
     const query = new URL(path, window.location.origin).searchParams.get("q");
-    const timeout = setTimeout(refresh, query?.trim() ? 150 : 0);
+    // The API answers one search at a time, so wait for a pause in typing instead of queueing every letter.
+    const timeout = setTimeout(refresh, query?.trim() ? 300 : 0);
     return () => { controller.abort(); clearTimeout(timeout); clearTimeout(nextRefresh); };
   }, [path, rememberGames, attempt]);
   return result.path === path ? { ...result, loading: false, retry } : { data: null, error: "", loading: true, retry };

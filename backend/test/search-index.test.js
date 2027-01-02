@@ -59,7 +59,8 @@ test('public catalog responses are compressed, revalidate weak ETags and keep vi
     const plain = await request('/api/games');
     assert.equal(plain.headers['content-encoding'], undefined);
     assert.equal(plain.headers.vary, 'Accept-Encoding');
-    assert.match(plain.headers['cdn-cache-control'], /s-maxage=30/);
+    assert.match(plain.headers['cdn-cache-control'], /s-maxage=30, stale-while-revalidate=300$/);
+    assert.match((await request('/api/games?q=game')).headers['cdn-cache-control'], /s-maxage=30, stale-while-revalidate=3600$/);
     for (const [accept, encoding, decode] of [['gzip, br', 'br', brotliDecompressSync], ['gzip', 'gzip', gunzipSync], ['br;q=0, gzip', 'gzip', gunzipSync]]) {
       const packed = await request('/api/games', { 'Accept-Encoding': accept });
       assert.equal(packed.headers['content-encoding'], encoding);
