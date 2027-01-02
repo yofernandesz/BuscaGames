@@ -4,6 +4,7 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { GamesProvider } from '../../games/context/GamesProvider';
 import { useGames } from '../../games/hooks/useGames';
 import FavoriteButton from '../../games/components/FavoriteButton';
+import PlayLaterButton from '../../games/components/PlayLaterButton';
 import StarRating from '../../games/components/StarRating';
 import Comments from '../../games/components/Comments';
 
@@ -21,7 +22,7 @@ beforeEach(() => {
     } else if (path === '/api/auth/google/start') return reply({ error: 'Não foi possível conectar ao Google.' }, 503);
     else if (options.method === 'PUT') {
       if (failWrite) return reply({ error: 'Não foi possível salvar.' }, failWrite);
-      user = path.endsWith('favorite') ? { ...user, favorites: body.favorite ? ['igdb-1'] : [] } : { ...user, ratings: { 'igdb-1': body.rating } };
+      user = path.endsWith('play-later') ? { ...user, playLater: body.playLater ? ['igdb-1'] : [] } : path.endsWith('favorite') ? { ...user, favorites: body.favorite ? ['igdb-1'] : [] } : { ...user, ratings: { 'igdb-1': body.rating } };
     }
     return reply(path.endsWith('comments') ? { comments: [], own: null, nextCursor: null } : { user });
   }));
@@ -85,6 +86,34 @@ it('anima após confirmar o favorito, preserva o estado na falha e permite repet
   fireEvent.click(button);
   await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
   expect(button.querySelector('.is-bursting')).toBeInTheDocument();
+});
+
+const renderLater = () => render(<MemoryRouter><GamesProvider><PlayLaterButton game={{ id: 'igdb-1', title: 'Aventura' }} /></GamesProvider></MemoryRouter>);
+
+it('guarda e remove um jogo de Jogar mais tarde, animando só ao guardar', async () => {
+  user = { id: 1, name: 'Ana', favorites: [], ratings: {}, playLater: [] };
+  renderLater();
+  const button = screen.getByRole('button', { name: 'Adicionar Aventura a Jogar mais tarde' });
+  expect(button).toHaveTextContent('🎮');
+  await waitFor(() => expect(button).toBeEnabled());
+  failWrite = 503;
+  fireEvent.click(button);
+  await screen.findByText('Não foi possível salvar.');
+  expect(button).toHaveAttribute('aria-pressed', 'false');
+  expect(button.querySelector('.is-rumbling')).not.toBeInTheDocument();
+  failWrite = 0;
+  fireEvent.click(button);
+  await waitFor(() => expect(button.querySelector('.is-rumbling')).toBeInTheDocument());
+  expect(button).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(button);
+  await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'));
+  expect(button.querySelector('.is-rumbling')).not.toBeInTheDocument();
+});
+
+it('esconde Jogar mais tarde enquanto a API não oferece a lista', async () => {
+  user = { id: 1, name: 'Ana', favorites: [], ratings: {} };
+  renderLater();
+  await waitFor(() => expect(screen.queryByRole('button', { name: /Jogar mais tarde/ })).not.toBeInTheDocument());
 });
 
 it('valida, mostra senha, preserva e-mail no erro e autentica sem duplicar envio; permite ações na conta', async () => {

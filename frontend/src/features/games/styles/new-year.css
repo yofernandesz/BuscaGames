@@ -49,6 +49,8 @@
 .ny-spotlight .ny-button.btn-details:is(:hover, :focus-visible) { box-shadow: 0 8px 34px #f2c14e99; }
 .ny-spotlight .ny-button.btn-ghost { color: var(--ny-gold-light); background: #171008d9; text-decoration: none; }
 .ny-spotlight .ny-button.btn-ghost:is(:hover, :focus-visible, :active) { color: #fff; background: #33230c; border-color: var(--ny-gold); }
+.ny-spotlight .later-button { color: var(--ny-gold-light); background: #171008d9; border-color: var(--ny-bronze); }
+.ny-spotlight .later-button:is(:hover:not(:disabled), [aria-pressed="true"]) { background: #33230c; border-color: var(--ny-gold); }
 .ny-spotlight :is(a, button):focus-visible { outline: 2px solid var(--ny-gold-light); outline-offset: 4px; }
 /* Halo that leaves the button: says "press me" without moving the label. */
 .ny-button.btn-details::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--ny-gold); border-radius: inherit; opacity: 0; pointer-events: none; }

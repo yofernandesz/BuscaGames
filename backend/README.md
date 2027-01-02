@@ -280,6 +280,9 @@ o perfil inclui `favorites` e `googleLinked`. Favoritos são idempotentes e isol
 por usuário. Registros antigos do navegador são preservados apenas para leitura,
 sem atribuição automática a uma conta.
 
+`PUT /api/games/igdb-ID/play-later` recebe `{playLater: true|false}` e segue as mesmas
+regras. A lista `playLater` só aparece no perfil da própria sessão, nunca em `/api/users`.
+
 Para habilitar Google:
 
 1. Crie um cliente OAuth **Aplicativo da Web** no Google Cloud e configure a tela

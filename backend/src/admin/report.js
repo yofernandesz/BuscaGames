@@ -33,6 +33,7 @@ function readHistory(db) {
 
 const features = {
   'Favoritar jogos': 'SELECT user_id FROM user_favorites',
+  'Guardar para jogar mais tarde': 'SELECT user_id FROM user_play_later',
   'Dar notas': 'SELECT user_id FROM user_ratings',
   'Comentar ou responder': 'SELECT user_id FROM comments UNION SELECT user_id FROM comment_replies',
   'Seguir jogadores': 'SELECT follower_id FROM user_follows',

@@ -67,6 +67,15 @@ it("conta jogos únicos e calcula a média apenas das notas positivas persistida
   expect(screen.getByRole("heading", { name: "Sua biblioteca neste navegador" })).toBeInTheDocument();
 });
 
+it("mostra quantos jogos estão guardados para mais tarde", async () => {
+  communityApi.mockResolvedValueOnce({ user: { id: 1, name: "Ana", favorites: ["igdb-1"], playLater: ["igdb-1", "igdb-2"] } });
+  openProfile();
+  await screen.findByRole("heading", { name: "Ana" });
+  expect(statistic("Jogar mais tarde")).toHaveTextContent("2");
+  expect(statistic("Jogos na biblioteca")).toHaveTextContent("2");
+  expect(screen.getByRole("link", { name: /Ver lista/ })).toHaveAttribute("href", "/biblioteca?filtro=jogar-mais-tarde");
+});
+
 it("exibe a foto recebida no login diretamente no cartão de jogador", async () => {
   const avatarUrl = "https://lh3.googleusercontent.com/foto";
   communityApi.mockResolvedValueOnce({ user: { id: 1, name: "Ana", googleLinked: true, avatarUrl } });

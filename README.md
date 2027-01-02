@@ -28,7 +28,7 @@ O **BuscaGames** reúne um catálogo sincronizado diariamente com a IGDB, uma bi
 | **Catálogo** | Buscar por título, gênero ou modo de jogo e explorar jogos em alta, clássicos, retrô e lançamentos. |
 | **Roleta Gamer** | Sortear um jogo quando estiver em dúvida sobre o que jogar. |
 | **Radar Gamer** | Descobrir o jogo escondido em uma capa pixelada, escolhendo quais pistas abrir. |
-| **Biblioteca e perfil** | Guardar favoritos, avaliar jogos e personalizar seu perfil público. |
+| **Biblioteca e perfil** | Guardar favoritos, separar jogos para mais tarde, avaliar jogos e personalizar seu perfil público. |
 | **Comunidade** | Descobrir outros jogadores, acompanhar perfis e conversar nos comentários. |
 
 A versão no [GitHub Pages](https://yofernandesz.github.io/BuscaGames/) é uma apresentação estática da interface. Para usar o catálogo e as contas, execute o frontend com a API. [Guia de publicação e acesso](docs/GITHUB-PAGES.md)

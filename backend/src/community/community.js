@@ -66,6 +66,10 @@ export function initializeCommunity(db) {
       user_id INTEGER NOT NULL REFERENCES users(id), game_id INTEGER NOT NULL REFERENCES games(id),
       PRIMARY KEY(user_id, game_id)
     );
+    CREATE TABLE IF NOT EXISTS user_play_later (
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, game_id INTEGER NOT NULL REFERENCES games(id),
+      PRIMARY KEY(user_id, game_id)
+    );
     CREATE TABLE IF NOT EXISTS user_ratings (
       user_id INTEGER NOT NULL REFERENCES users(id), game_id INTEGER NOT NULL REFERENCES games(id),
       rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), PRIMARY KEY(user_id, game_id)
@@ -177,6 +181,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
       reviewed: Boolean(db.prepare('SELECT 1 FROM admin_reviews WHERE user_id=?').get(id)),
       googleLinked: Boolean(db.prepare('SELECT 1 FROM google_accounts WHERE user_id=?').get(id)),
       favorites: db.prepare('SELECT game_id FROM user_favorites WHERE user_id=?').all(id).map((r) => `igdb-${r.game_id}`),
+      playLater: db.prepare('SELECT game_id FROM user_play_later WHERE user_id=?').all(id).map((r) => `igdb-${r.game_id}`),
       commentCount: db.prepare('SELECT COUNT(*) AS n FROM comments WHERE user_id=?').get(id).n,
       commentGameIds: db.prepare('SELECT game_id FROM comments WHERE user_id=?').all(id).map((r) => `igdb-${r.game_id}`),
       ratings: Object.fromEntries(db.prepare('SELECT game_id, rating FROM user_ratings WHERE user_id=?').all(id).map((r) => [`igdb-${r.game_id}`, r.rating])),
@@ -186,7 +191,7 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
   const handleRadar = radarHandler(db);
   return async (req, res, url) => {
     const emailRoute = url.pathname.startsWith('/api/auth/') && url.pathname.slice('/api/auth/'.length);
-    const gameRoute = /^\/api\/games\/igdb-(\d+)\/(comments|rating|favorite)$/.exec(url.pathname);
+    const gameRoute = /^\/api\/games\/igdb-(\d+)\/(comments|rating|favorite|play-later)$/.exec(url.pathname);
     const commentRoute = /^\/api\/comments\/(\d+)$/.exec(url.pathname);
     const replyRoute = /^\/api\/comments\/(\d+)\/replies$/.exec(url.pathname);
     const photoRoute = /^\/api\/avatars\/(\d+)\/[a-f0-9]{64}\.png$/.exec(url.pathname);
@@ -543,6 +548,12 @@ export function communityHandler(db, deliver = accountEmailDelivery()) {
           if (typeof data.favorite !== 'boolean') fail(400, 'Favorito inválido.');
           if (data.favorite) db.prepare('INSERT OR IGNORE INTO user_favorites VALUES (?,?)').run(userId, gameId);
           else db.prepare('DELETE FROM user_favorites WHERE user_id=? AND game_id=?').run(userId, gameId);
+          send(200, { user: profile(userId) }); return true;
+        }
+        if (gameRoute[2] === 'play-later' && req.method === 'PUT') {
+          if (typeof data.playLater !== 'boolean') fail(400, 'Escolha inválida.');
+          if (data.playLater) db.prepare('INSERT OR IGNORE INTO user_play_later VALUES (?,?)').run(userId, gameId);
+          else db.prepare('DELETE FROM user_play_later WHERE user_id=? AND game_id=?').run(userId, gameId);
           send(200, { user: profile(userId) }); return true;
         }
         if (gameRoute[2] === 'rating' && req.method === 'PUT') {

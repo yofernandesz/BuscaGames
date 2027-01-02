@@ -29,10 +29,10 @@ function ProfileConnections({ id }) {
 export default function Perfil({ onCookieSettings }) {
   const heading = useRef(null);
   const [showInstallTutorial, setShowInstallTutorial] = useState(false);
-  const { favorites, ratings, user, accountLoading } = useGames();
+  const { favorites, playLater, ratings, user, accountLoading } = useGames();
   const rated = Object.entries(ratings).filter(([, rating]) => rating > 0);
   const favoriteCount = new Set(favorites).size;
-  const total = new Set([...favorites, ...rated.map(([id]) => id), ...(user?.commentGameIds || [])]).size;
+  const total = new Set([...favorites, ...playLater, ...rated.map(([id]) => id), ...(user?.commentGameIds || [])]).size;
   const average = rated.length
     ? (rated.reduce((sum, [, rating]) => sum + rating, 0) / rated.length).toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })
     : "—";
@@ -86,10 +86,11 @@ export default function Perfil({ onCookieSettings }) {
       {user && <OwnPlaying key={`playing:${user.id}`} />}
 
       <section className="profile-collection" aria-labelledby="collection-title">
-        <div className="profile-section-heading"><h2 id="collection-title">Sua marca no catálogo</h2><span>{user ? "Favoritos e avaliações da conta" : "Registros antigos deste navegador"}</span></div>
+        <div className="profile-section-heading"><h2 id="collection-title">Sua marca no catálogo</h2><span>{user ? "Salvos na sua conta" : "Registros antigos deste navegador"}</span></div>
         <dl className="profile-stats">
           <div><dt>Jogos na biblioteca</dt><dd>{total.toLocaleString("pt-BR")}</dd><Link to="/biblioteca">Ver todos os jogos <span aria-hidden="true">↗</span></Link></div>
           <div><dt>Favoritos</dt><dd>{favoriteCount.toLocaleString("pt-BR")}<span aria-hidden="true">♡</span></dd><Link to="/biblioteca?filtro=favoritos">Ver favoritos <span aria-hidden="true">↗</span></Link></div>
+          <div><dt>Jogar mais tarde</dt><dd>{playLater.length.toLocaleString("pt-BR")}<span aria-hidden="true">🎮</span></dd><Link to="/biblioteca?filtro=jogar-mais-tarde">Ver lista <span aria-hidden="true">↗</span></Link></div>
           <div><dt>Jogos avaliados</dt><dd>{rated.length.toLocaleString("pt-BR")}<span aria-hidden="true">☆</span></dd><Link to="/biblioteca?filtro=avaliados">Ver avaliações <span aria-hidden="true">↗</span></Link></div>
           <div><dt>Sua nota média</dt><dd>{average}<small>/ 5</small></dd><Link to="/biblioteca?filtro=avaliados&ordem=nota">Ver jogos por nota <span aria-hidden="true">↗</span></Link></div>
         </dl>

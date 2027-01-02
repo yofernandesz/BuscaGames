@@ -1,6 +1,7 @@
 import Skeleton from "../../../components/ui/Skeleton";
 import Comments from "../components/Comments";
 import FavoriteButton from "../components/FavoriteButton";
+import PlayLaterButton from "../components/PlayLaterButton";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useGames } from "../hooks/useGames";
@@ -187,6 +188,7 @@ function GameDetails({ game, rateGame }) {
             <h1 className="details-title" ref={heading} tabIndex={-1}>{game.title}</h1>
             <FavoriteButton game={game} />
             <GenreTags game={game} />
+            <PlayLaterButton game={game} showLabel />
             <ShareButton key={game.id} to={`/jogo/${encodeURIComponent(game.id)}`} title={game.title} label="Compartilhar jogo" />
           </header>
           <div className="details-overview">

@@ -61,6 +61,13 @@ test('auth: favorites ownership, Google PKCE/state, replay, linking and callback
     assert.equal((await request('/api/games/igdb-1/favorite', 'PUT', { favorite: true }, cookie)).status, 200);
     assert.deepEqual((await request('/api/games/igdb-1/favorite', 'PUT', { favorite: true }, cookie)).data.user.favorites, ['igdb-1']);
     assert.equal((await request('/api/games/igdb-1/favorite', 'PUT', { favorite: 'yes' }, cookie)).status, 400);
+    const later = (playLater, session = cookie) => request('/api/games/igdb-1/play-later', 'PUT', { playLater }, session);
+    assert.equal((await later(true, '')).status, 401);
+    assert.equal((await later('yes')).status, 400);
+    await later(true);
+    assert.deepEqual((await later(true)).data.user.playLater, ['igdb-1']);
+    assert.deepEqual((await later(false)).data.user.playLater, []);
+    await later(true);
     assert.equal((await request('/api/auth/google/start', 'POST', { link: true })).status, 401);
 
     let flow = await start({ returnTo: '/biblioteca?q=Teste#jogos' });
@@ -95,6 +102,7 @@ test('auth: favorites ownership, Google PKCE/state, replay, linking and callback
     assert.equal((await request(avatar, 'PUT', { photo: null }, googleCookie)).data.user.avatarUrl, identity.picture);
     assert.equal(await publicAvatar(), identity.picture);
     assert.deepEqual(googleUser.favorites, []);
+    assert.deepEqual(googleUser.playLater, []);
     assert.match((await request(flow.path, 'GET', undefined, flow.cookie)).location, /google_failed/);
     assert.equal((await request('/api/auth/login', 'POST', { email: identity.email, password: 'no-google-password' })).status, 401);
 

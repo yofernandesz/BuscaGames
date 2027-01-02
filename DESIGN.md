@@ -238,6 +238,14 @@ ciano, sem deslocar o layout. `prefers-reduced-motion: reduce` desativa todo o e
 O rosa existente #ff6b9d é centralizado no token local `--favorite-accent` em
 `games.css`; partículas alternam esse rosa e `--text-hi`. Não há som nem dependência.
 
+### Jogar mais tarde
+
+`PlayLaterButton.jsx` usa o emoji 🎮 no catálogo, ficha, destaque editorial, Radar
+e biblioteca. Ao confirmar na API, o controle vibra e solta △ ○ ✕ □ por 720ms.
+Fora da lista, o emoji fica em cinza; `aria-pressed` e o rótulo informam o estado.
+Movimento reduzido desativa o efeito. Com sessão, o botão só aparece quando a API
+envia `user.playLater`. A lista é privada: fica na biblioteca e em `/perfil`.
+
 ### Aviso de cookies
 
 `App.jsx` salva aceitação e recusa em `buscagames:cookie-choice` no localStorage.

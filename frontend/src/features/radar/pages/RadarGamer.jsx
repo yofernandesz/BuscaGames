@@ -5,6 +5,7 @@ import ShareButton from '../../../components/ui/ShareButton';
 import Skeleton from '../../../components/ui/Skeleton';
 import { communityApi } from '../../../lib/communityApi';
 import FavoriteButton from '../../games/components/FavoriteButton';
+import PlayLaterButton from '../../games/components/PlayLaterButton';
 import GameImage from '../../games/components/GameImage';
 import { useGames } from '../../games/hooks/useGames';
 import GuessField from '../components/GuessField';
@@ -235,7 +236,7 @@ export default function RadarGamer() {
                     <strong>{round.answer.title}</strong>
                     <p>{[round.answer.year, ...round.answer.genres].join(', ')}</p>
                   </div>
-                  <FavoriteButton game={round.answer} />
+                  <div className="game-actions"><PlayLaterButton game={round.answer} /><FavoriteButton game={round.answer} /></div>
                 </div>
                 {won ? <p className="radar-score"><strong>{points(round.score)}</strong> pontos{stats.streak > 1
                   && <span>{stats.streak} acertos seguidos: bônus de {Math.min(stats.streak - 1, 10) * 5}%</span>}</p>

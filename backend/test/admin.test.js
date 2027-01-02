@@ -89,6 +89,7 @@ test('administration requires independent authorized login, rechecks roles and p
       INSERT INTO user_follows VALUES (1,2),(2,1);
       INSERT INTO user_ratings VALUES (2,1,5);
       INSERT INTO user_favorites VALUES (2,1);
+      INSERT INTO user_play_later VALUES (2,1);
       INSERT INTO admin_reviews VALUES (2,1);
     `);
     db.prepare("INSERT INTO profile_photos(user_id,custom_png,custom_url) VALUES (2,X'00',?)").run('/api/' + avatar);
@@ -123,6 +124,7 @@ test('administration requires independent authorized login, rechecks roles and p
     assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
     assert.equal(db.prepare('SELECT COUNT(*) AS total FROM user_ratings WHERE user_id=2').get().total, 0);
     assert.equal(db.prepare('SELECT COUNT(*) AS total FROM user_favorites WHERE user_id=2').get().total, 0);
+    assert.equal(db.prepare('SELECT COUNT(*) AS total FROM user_play_later WHERE user_id=2').get().total, 0);
     assert.doesNotMatch(JSON.stringify((await (await call('admin/registros', cookie)).json()).rows), /Segunda conta \(#2\)/);
     await call('admin/logout', cookie, {});
     assert.equal(db.prepare('SELECT event FROM account_events ORDER BY id DESC LIMIT 1').get().event, 'Saída do painel');

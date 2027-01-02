@@ -35,6 +35,8 @@ test('discovery uses private interests, excludes known games and leaves communit
   assert.equal(privateResponse.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await ids(privateResponse), ['igdb-4']);
   assert.deepEqual(await ids(await get('/auth/recommendations', 2)), ['igdb-6']);
+  db.exec('INSERT INTO user_play_later VALUES (2,6)');
+  assert.deepEqual(await ids(await get('/auth/recommendations', 2)), []);
   assert.deepEqual(await (await get('/auth/recommendations', 3)).json(), { games: [], hasInterests: false });
   assert.deepEqual(await ids(await get('/games/igdb-1/related')), ['igdb-2', 'igdb-3', 'igdb-4']);
   assert.deepEqual(await ids(await get('/games/igdb-7/related')), []);

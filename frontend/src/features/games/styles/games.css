@@ -1074,8 +1074,71 @@ button.offer-source[aria-disabled="true"] { color: var(--text-lo); cursor: defau
   outline: 2px solid var(--neon-cyan);
   outline-offset: 3px;
 }
-.card-cover .favorite-button {
+.card-cover :is(.favorite-button, .later-button) {
   position: absolute;
   top: 10px;
   right: 10px;
+}
+.card-cover .later-button { top: 62px; }
+.game-actions { display: flex; flex-shrink: 0; gap: 8px; }
+
+.later-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(11, 10, 18, 0.9);
+  color: var(--text-hi);
+  font: 600 1rem var(--font-body);
+  cursor: pointer;
+}
+.later-button:has(.later-label) { min-height: 48px; padding-inline: 16px 20px; }
+.details-heading .later-button { grid-column: 1 / -1; justify-self: start; }
+.later-button:hover:not(:disabled) { border-color: var(--neon-cyan); background: color-mix(in srgb, var(--neon-cyan) 12%, var(--bg-0)); }
+.later-button[aria-pressed="true"] { border-color: var(--neon-cyan); background: color-mix(in srgb, var(--neon-cyan) 22%, var(--bg-0)); }
+.later-button:disabled { cursor: not-allowed; }
+.later-button:disabled:not([aria-busy="true"]) { opacity: .5; }
+.later-button[aria-busy="true"] { cursor: progress; }
+.later-button:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+.later-visual { position: relative; display: grid; place-items: center; width: 24px; height: 24px; pointer-events: none; }
+/* Windows draws this emoji very dark. */
+.later-emoji { font-size: 22px; line-height: 1; filter: brightness(1.7); }
+.later-button[aria-pressed="false"] .later-emoji { filter: grayscale(1) brightness(1.9); }
+.later-symbol { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .later-button { transition: border-color 160ms ease, background-color 160ms ease; }
+  .later-emoji { transition: rotate 200ms var(--motion-ease), scale 200ms var(--motion-ease), filter 200ms ease; }
+  .later-button:hover:not(:disabled) .later-emoji { rotate: -12deg; scale: 1.12; }
+  .later-button:active:not(:disabled) .later-emoji { scale: .86; }
+  /* The controller rumbles while its four buttons fly out. */
+  .is-rumbling .later-emoji { animation: later-rumble 720ms linear both; }
+  .is-rumbling .later-symbol {
+    position: absolute;
+    display: block;
+    color: var(--symbol-color);
+    font: 700 16px/1 var(--font-body);
+    text-shadow: 0 0 4px var(--bg-0), 0 0 2px var(--bg-0);
+    opacity: 0;
+    animation: later-symbol 720ms var(--motion-ease) both;
+  }
+}
+@keyframes later-rumble {
+  0%, 100% { transform: none; }
+  15% { transform: translateY(-5px) scale(1.3); }
+  25%, 45%, 65% { transform: translateX(-2px) rotate(-14deg) scale(1.25); }
+  35%, 55%, 75% { transform: translateX(2px) rotate(14deg) scale(1.25); }
+  88% { transform: scale(.94); }
+}
+@keyframes later-symbol {
+  0%, 15% { transform: scale(.3); opacity: 0; }
+  35%, 65% { opacity: 1; }
+  100% { transform: translate(var(--symbol-x), var(--symbol-y)) scale(1.1); opacity: 0; }
 }

@@ -8,11 +8,12 @@ function picks(db, genres, { gameId = 0, userId = 0 } = {}) {
     FROM games g INDEXED BY games_search_rank
     WHERE g.id<>? AND instr(json_extract(g.data, '$.genres'), ?)>0
       AND NOT EXISTS (SELECT 1 FROM user_favorites WHERE user_id=? AND game_id=g.id)
+      AND NOT EXISTS (SELECT 1 FROM user_play_later WHERE user_id=? AND game_id=g.id)
       AND NOT EXISTS (SELECT 1 FROM user_ratings WHERE user_id=? AND game_id=g.id)
       AND NOT EXISTS (SELECT 1 FROM user_top_five WHERE user_id=? AND game_id=g.id)
     ORDER BY g.rating_count DESC, g.id LIMIT 3
   `);
-  const groups = storedGenres.map((genre) => section.all(gameId, JSON.stringify(genre), userId, userId, userId)
+  const groups = storedGenres.map((genre) => section.all(gameId, JSON.stringify(genre), userId, userId, userId, userId)
     .map((row) => ({ ...row, genre: label(genre) })));
   const matches = new Map();
   for (let rank = 0; rank < 3; rank++) {

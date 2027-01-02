@@ -1,4 +1,5 @@
 import FavoriteButton from "./FavoriteButton";
+import PlayLaterButton from "./PlayLaterButton";
 import { Link } from "react-router-dom";
 import Price from "./Price";
 import { useGames } from "../hooks/useGames";
@@ -34,6 +35,7 @@ export default function GameCard({ game, heading: Heading = "h2" }) {
           <span className="card-cover-arrow" aria-hidden="true">↗</span>
         </Link>
         <FavoriteButton game={game} />
+        <PlayLaterButton game={game} />
         {game.source && game.sourceRating != null && <span className="card-score" aria-hidden="true">
           {Math.round(game.sourceRating)}<small>IGDB</small>
         </span>}

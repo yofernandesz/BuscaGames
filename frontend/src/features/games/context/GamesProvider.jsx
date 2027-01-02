@@ -5,7 +5,7 @@ import { GamesContext } from "./GamesContext";
 import { communityApi } from "../../../lib/communityApi";
 import LoginDialog from '../../account/components/LoginDialog';
 const EMPTY_RATINGS = {};
-const EMPTY_FAVORITES = [];
+const EMPTY_IDS = [];
 
 function readStored(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -36,7 +36,7 @@ export function GamesProvider({ children }) {
   const updateUser = useCallback((next, expectedId, ratingsOnly = false) => {
     accountGeneration.current++;
     if (!expectedId) sessionUserId.current = next?.id || null;
-    setUser((current) => expectedId && current?.id !== expectedId ? current : ratingsOnly ? { ...current, ratings: next.ratings, favorites: next.favorites } : next);
+    setUser((current) => expectedId && current?.id !== expectedId ? current : ratingsOnly ? { ...current, ratings: next.ratings, favorites: next.favorites, playLater: next.playLater } : next);
     setAccountLoading(false);
     setRevision((value) => value + 1);
   }, []);
@@ -74,7 +74,8 @@ export function GamesProvider({ children }) {
     }
   });
 
-  const favorites = user ? user.favorites || EMPTY_FAVORITES : localFavorites;
+  const favorites = user ? user.favorites || EMPTY_IDS : localFavorites;
+  const playLater = user?.playLater || EMPTY_IDS;
   const savePersonal = useCallback(async (id, kind, body) => {
     if (accountLoading) return;
     if (!user) { requestLogin(kind); return; }
@@ -94,10 +95,11 @@ export function GamesProvider({ children }) {
   }, [user, updateUser, requestLogin, accountLoading]);
   const rateGame = useCallback((id, rating) => savePersonal(id, 'rating', { rating: normalizeRating(rating) }), [savePersonal]);
   const toggleFavorite = useCallback((id) => savePersonal(id, 'favorite', { favorite: !favorites.includes(id) }), [favorites, savePersonal]);
+  const togglePlayLater = useCallback((id) => savePersonal(id, 'play-later', { playLater: !playLater.includes(id) }), [playLater, savePersonal]);
 
   const value = useMemo(
-    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin }),
-    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin]
+    () => ({ games, rememberGames, ratings, rateGame, favorites, toggleFavorite, playLater, togglePlayLater, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin }),
+    [games, rememberGames, ratings, rateGame, favorites, toggleFavorite, playLater, togglePlayLater, user, updateUser, finishTopFive, accountLoading, accountError, refreshAccount, revision, googleEnabled, radarEnabled, loginRequest, requestLogin, closeLogin]
   );
 
   return <GamesContext.Provider value={value}>{accountError && <div className="catalog-note" role="alert">{accountError} <button className="btn-ghost" onClick={refreshAccount}>Consultar conta novamente</button></div>}{children}<LoginDialog /></GamesContext.Provider>;

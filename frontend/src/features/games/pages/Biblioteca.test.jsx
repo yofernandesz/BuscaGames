@@ -52,6 +52,16 @@ it("recupera todos os IDs salvos, filtra, ordena e mantém notas ao reabrir", as
   expect(screen.getAllByRole("article")).toHaveLength(2);
 });
 
+it("reúne e filtra os jogos guardados para jogar mais tarde", async () => {
+  account = { id: 1, name: "Ana", ratings: {}, favorites: ["igdb-99"], playLater: ["igdb-42"] };
+  open();
+  await screen.findByRole("heading", { name: "Aventura" });
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "Jogar mais tarde 1" }));
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.getByRole("button", { name: "Remover Aventura de Jogar mais tarde" })).toHaveAttribute("aria-pressed", "true");
+});
+
 it("preserva notas e favoritos em falha parcial e permite tentar novamente", async () => {
   localStorage.setItem("buscagames:favorites", JSON.stringify(["igdb-42", "igdb-99"]));
   localStorage.setItem("buscagames:ratings", JSON.stringify({ "igdb-99": 4 }));

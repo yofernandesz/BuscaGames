@@ -4,6 +4,7 @@ import { useCatalog } from "../hooks/useCatalog";
 import { RELEASES, countdown, daysUntil } from "../model/newYear";
 import Fireworks from "./Fireworks";
 import GameImage from "./GameImage";
+import PlayLaterButton from "./PlayLaterButton";
 import "../styles/new-year.css";
 
 const coverUrl = (cover) => `https://images.igdb.com/igdb/image/upload/t_cover_big/${cover}.jpg`;
@@ -53,6 +54,7 @@ export default function FeaturedGame({ cookiesAccepted = false, onCookieSettings
             {trailerOpen ? "Fechar trailer" : "Assistir ao trailer"}
           </button>
           <Link className="btn-ghost ny-button" to={`/jogo/${game.id}`}>Ver ficha do jogo</Link>
+          <PlayLaterButton game={game} showLabel />
         </div>
       </div>
       <div id="ny-trailer" className="ny-trailer">

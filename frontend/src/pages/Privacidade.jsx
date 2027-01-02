@@ -34,7 +34,7 @@ export default function Privacidade({ onCookieSettings }) {
         <p className="privacy-eyebrow">BuscaGames · Transparência</p>
         <h1 ref={title} tabIndex={-1}>Política de Privacidade</h1>
         <p>Entenda quais dados são usados, o que fica no seu navegador e como controlar suas escolhas.</p>
-        <p className="privacy-updated">Última atualização: <time dateTime="2026-12-28">28 de dezembro de 2026</time></p>
+        <p className="privacy-updated">Última atualização: <time dateTime="2027-01-01">1º de janeiro de 2027</time></p>
       </header>
       <aside className="privacy-summary" aria-label="Resumo de privacidade">
         <h2>Antes de explorar</h2>
@@ -64,6 +64,7 @@ export default function Privacidade({ onCookieSettings }) {
             <li><strong>Biblioteca pessoal:</strong> identificadores dos favoritos e notas escolhidas permitem montar sua coleção e suas estatísticas. Para exibir jogos salvos, o navegador consulta seus identificadores na API; novos favoritos e avaliações são vinculados à conta no servidor.</li>
             <li><strong>Conta e comentários:</strong> guardamos nome, e-mail e, no cadastro por senha, um resumo criptográfico da senha para autenticação. Se você escolher Google, recebemos nome, e-mail verificado e o identificador da conta Google para criar a conta ou vinculá-la à sessão que você já iniciou. Não recebemos sua senha do Google. Comentários, nome de exibição, data e nota ficam públicos nas páginas de jogos. Você pode editar ou excluir seus comentários; sair da conta não os apaga.</li>
             <li><strong>Radar Gamer:</strong> guardamos os jogos sorteados, palpites, pistas abertas, pontos e horários das partidas para evitar repetições e montar suas estatísticas. Com login, ficam na conta. Sem login, ficam ligados a um código aleatório do navegador e são apagados do servidor após 90 dias, quando uma nova partida é iniciada no site.</li>
+            <li><strong>Jogar mais tarde:</strong> os jogos que você guarda nesta lista são salvos na conta e não aparecem no seu perfil público. Você pode remover cada jogo quando quiser.</li>
             <li><strong>Jogando agora:</strong> os jogos que você informa, com plataforma e horas de jogo, são salvos na conta e aparecem no seu perfil público. Você pode alterar ou remover esses dados quando quiser.</li>
             <li><strong>Contato:</strong> ao enviar um e-mail, você fornece seu endereço, o conteúdo da mensagem e eventuais anexos para que sua solicitação seja atendida. Envie apenas o necessário.</li>
             <li><strong>Comunidade:</strong> nome, foto de perfil, plano de fundo, jogos favoritos, notas e listas de seguidores e pessoas seguidas podem ser consultados por visitantes. O plano de fundo enviado é salvo na conta e pode ser trocado ou removido no perfil. Relações de seguir e curtidas em comentários são armazenadas na conta; a interface mostra o total de curtidas e a sua própria escolha. Você pode deixar de seguir, descurtir, remover favoritos e ajustar ou remover notas. Registros antigos que existem apenas no navegador não são publicados.</li>

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { GamesContext } from "../context/GamesContext";
 import { countdown } from "../model/newYear";
 import FeaturedGame from "./FeaturedGame";
 
@@ -10,7 +11,7 @@ vi.mock("../hooks/useCatalog", () => ({ useCatalog: () => catalog }));
 beforeEach(() => { catalog.data = null; vi.useFakeTimers({ toFake: ["Date"], now: new Date(2027, 0, 1, 12) }); });
 afterEach(() => vi.useRealTimers());
 
-const renderFeatured = (props) => render(<MemoryRouter><FeaturedGame {...props} /></MemoryRouter>);
+const renderFeatured = (props) => render(<MemoryRouter><GamesContext value={{ playLater: [] }}><FeaturedGame {...props} /></GamesContext></MemoryRouter>);
 
 it("conta os dias do calendário local até o lançamento", () => {
   expect(countdown("2027-01-15", new Date(2027, 0, 1, 23, 59))).toBe("Faltam 14 dias");
@@ -27,7 +28,7 @@ it("abre no próximo lançamento sem depender da API e troca de jogo pela linha 
   fireEvent.click(screen.getByRole("button", { name: /Fable/ }));
   expect(screen.getByRole("heading", { name: "Fable" })).toBeInTheDocument();
   expect(screen.getByText("Faltam 53 dias")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /Fable/ })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: /Fable$/ })).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByRole("link", { name: "Ver ficha do jogo" })).toHaveAttribute("href", "/jogo/igdb-92550");
 });
 
