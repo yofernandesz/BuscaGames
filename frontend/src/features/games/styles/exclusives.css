@@ -1,0 +1,31 @@
+/* Three endless rows of covers. Each track holds the list twice and travels half its width. */
+.exclusives { --gap: 14px; margin-block: 40px; }
+.exclusives .shelf-intro { margin-bottom: 18px; }
+.exclusives-row { overflow: hidden; padding-block: 7px; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.exclusives-row.is-playstation { --brand: #0a51c2; --duration: 62s; }
+.exclusives-row.is-xbox { --brand: #107c10; --duration: 74s; --direction: reverse; }
+.exclusives-row.is-nintendo { --brand: #c8001a; --duration: 67s; }
+.exclusives-track { display: flex; width: max-content; }
+/* The trailing gap belongs to each list, so half the track is exactly one loop. */
+.exclusives-track ul { display: flex; gap: var(--gap); margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
+.exclusives-track a { position: relative; display: block; width: clamp(6.6rem, 14vw, 10.5rem); border-radius: 12px; }
+.exclusives-track :is(img, .game-image-empty) { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: inherit; background: var(--bg-2); }
+.exclusives-track a:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+.exclusive-badge { position: absolute; bottom: 8px; left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--brand); color: #fff; font-size: .75rem; font-weight: 700; line-height: 1.5; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .exclusives-track { animation: exclusives-slide var(--duration) linear infinite var(--direction, normal); }
+  .exclusives[data-paused] .exclusives-track { animation-play-state: paused; }
+  /* Keyboard: back to the resting position, where the browser can scroll to the focused cover. */
+  .exclusives-row:has(:focus-visible) .exclusives-track { animation: none; }
+  @media (hover: hover) {
+    .exclusives-row:hover .exclusives-track { animation-play-state: paused; }
+    .exclusives-track a { transition: translate .25s var(--motion-ease); }
+    .exclusives-track a:hover { translate: 0 -5px; }
+  }
+  @keyframes exclusives-slide { to { translate: -50% 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exclusives-toggle, .exclusives-track ul[aria-hidden] { display: none; }
+  .exclusives-row { overflow-x: auto; scrollbar-width: thin; }
+}

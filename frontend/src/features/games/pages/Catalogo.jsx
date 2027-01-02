@@ -2,6 +2,7 @@ import InstallReminder from "../../pwa/components/InstallReminder";
 import Skeleton from "../../../components/ui/Skeleton";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import ExclusiveGames from "../components/ExclusiveGames";
 import FeaturedGame from "../components/FeaturedGame";
 import { useGames } from "../hooks/useGames";
 import { readCatalog, useCatalog } from "../hooks/useCatalog";
@@ -279,6 +280,7 @@ export default function Catalogo({ cookiesAccepted = false, onCookieSettings, sh
         </section>
         {!searching && user && <GameDiscovery key={user.id} />}
         {!searching && <FeaturedGame cookiesAccepted={cookiesAccepted} onCookieSettings={onCookieSettings} />}
+        {!searching && <ExclusiveGames />}
         {data && <details className="catalog-sync"><summary>
           <span className="sync-indicator" aria-hidden="true" />
           {data.status.lastSuccess ? `Catálogo atualizado · ${new Date(data.status.lastSuccess).toLocaleDateString("pt-BR")}` : "Preparando seu catálogo"}

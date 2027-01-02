@@ -144,6 +144,15 @@ animações CSS. Botões dourados têm brilho e halo em laço de 3,4 s, exceçã
 edição. Movimento reduzido oculta o céu e seus controles. Os tokens `--ny-*` e as regras
 ficam em `new-year.css`. Ao trocar de edição, substitua os dados, o CSS e os fogos.
 
+### Jogos exclusivos
+
+`ExclusiveGames.jsx` mostra três fileiras de capas em laço horizontal, uma por família de
+console, em sentidos alternados e velocidades próprias (`exclusives.css`). A lista curada fica
+em `model/exclusives.js`: só entra jogo que, no catálogo, saiu em uma única família (PC é
+permitido). Cada faixa repete a lista para o laço não ter emenda; a cópia fica fora da
+tabulação e dos leitores de tela. Mouse sobre a fileira, foco por teclado e “Pausar
+movimento” interrompem o laço. Movimento reduzido troca o laço por rolagem manual.
+
 ### Ação primária
 
 `.btn-details` usa `--action-primary` (ciano) em todas as telas; o destaque editorial e
